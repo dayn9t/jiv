@@ -1,0 +1,29 @@
+[tool.poetry]
+name = "jiv"
+version = "0.1.0"
+description = ""
+authors = ["dayn9t <>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.10"
+loguru = "*"
+dataclasses-json = "*"
+rustshed = "*"
+pydantic = "*"
+arrow = "*"
+numpy = "*"
+
+opencv_contrib_python = "*"
+opencv_python = "*"
+Pillow = "*"
+imageio = "*"
+
+pytest = "*"
+mypy = "*"
+pre-commit = "*"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
