@@ -1,10 +1,10 @@
 from math import isclose
 
-import cv2  # type: ignore
+import cv2
 import numpy as np
+
 from jiv.drawing.color import Color
 from jiv.image.image_nda import ImageNda
-from matplotlib import pyplot as plt  # type: ignore
 
 
 def value_map(img_1c: ImageNda) -> dict[int, float]:
@@ -39,12 +39,18 @@ def hist_vector(image: ImageNda, bins: int = 256) -> np.ndarray:
     return hist
 
 
+'''
+from matplotlib import pyplot as plt
+
 def show_hist(hist: np.ndarray, edge: np.ndarray, width_factor: float = 0.7) -> None:
-    """绘制直方图"""
+    """
+绘制直方图
+"""
     width = width_factor * (edge[1] - edge[0])
     center = (edge[:-1] + edge[1:]) / 2
     plt.bar(center, hist, align='center', width=width)
     plt.show()
+"""
 
 
 def calc_show_hist(image: ImageNda, bins: int = 128, width_factor: float = 0.7) -> None:
@@ -53,9 +59,10 @@ def calc_show_hist(image: ImageNda, bins: int = 128, width_factor: float = 0.7) 
     hist, edge = np.histogram(image.data(), bins, (0, 255), density=True)
 
     show_hist(hist, edge, width_factor)
+'''
 
 
-def top_color_3c(image: ImageNda, ratio: float = 0.9) -> list[tuple[Color, float]]:
+def top_color_3c(_image: ImageNda, _ratio: float = 0.9) -> list[tuple[Color, float]]:
     """获取3通道图像前ratio颜色"""
 
     return []

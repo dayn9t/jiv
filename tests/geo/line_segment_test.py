@@ -2,7 +2,7 @@ from jiv.geo.line_segment import *
 from jiv.geo.point2d import rect_vertexes
 
 
-def test_intersects():
+def test_intersects() -> None:
     p = rect_vertexes(0, 0, 1, 1)
 
     # 平行
@@ -20,7 +20,7 @@ def test_intersects():
     assert LineSegment(p[0], p[2]).intersects(LineSegment(p[2], p[1]))
 
 
-def test_intersects_polyline():
+def test_intersects_polyline() -> None:
     polyline = rect_vertexes(0, 0, 10, 10)
 
     point_pairs = [

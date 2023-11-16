@@ -5,13 +5,13 @@ from jiv.image.image_nda import *
 from jiv.image.trace import trace_image
 
 
-def grid_test():
+def grid_test() -> None:
     img = ImageNda(Size(256, 256))
     grid(img, Size(16, 16), colors=COLORS7)
     trace_image(img)
 
 
-def rect_test():
+def rect_test() -> None:
     im = ImageNda(SIZE_HD, color=WHITE)
     r = Rect(100, 100, 100, 100)
     rectangle(im, r, RED)

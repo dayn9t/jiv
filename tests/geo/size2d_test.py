@@ -2,7 +2,7 @@ from jcx.text.txt_json import to_json, from_json
 from jiv.geo.size2d import *
 
 
-def test_size():
+def test_size() -> None:
     s1 = Size(10, 10)
     s2 = Size(20, 20)
     s21 = Size(20, 10)
@@ -15,7 +15,7 @@ def test_size():
     assert s42.scale_in(s23) == s21
 
 
-def test_normalize_absolutize():
+def test_normalize_absolutize() -> None:
     size = Size(16, 16)
     s1 = Size(4, 4)
     s2 = s1.normalize(size)

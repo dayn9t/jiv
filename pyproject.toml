@@ -7,11 +7,11 @@ readme = "README.md"
 
 [tool.poetry.dependencies]
 python = "^3.10"
+rustshed = "*"
+pydantic = "*"
 jcx = "*"
 loguru = "*"
 dataclasses-json = "*"
-rustshed = "*"
-pydantic = "*"
 arrow = "*"
 numpy = "*"
 
@@ -19,6 +19,7 @@ opencv_contrib_python = "*"
 opencv_python = "*"
 Pillow = "*"
 imageio = "*"
+types-Pillow = "*"
 
 pytest = "*"
 mypy = "*"

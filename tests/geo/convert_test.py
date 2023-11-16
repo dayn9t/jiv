@@ -1,7 +1,7 @@
 from jiv.geo.convert import *
 
 
-def test_point():
+def test_point() -> None:
     # 有效值测试
     p11 = Point(1, 1)
     ps = [p11, [1, 1], (1, 1)]
@@ -17,7 +17,7 @@ def test_point():
         assert r.is_err()
 
 
-def test_points():
+def test_points() -> None:
     # 有效值测试
     ps1 = [Point(1, 1), Point(1, 2)]
     pss = [

@@ -51,7 +51,7 @@ class IntBox:
     content: int
 
 
-def takes_box(box: Box) -> None:
+def takes_box(_box: Box) -> None:
     pass
 
 
@@ -85,21 +85,21 @@ def test_tree() -> None:
 def test_gg() -> None:
     m: dict[int, str] = {}
     for i in range(5):
-        m[i] = i
+        m[i] = str(i)
 
 
-T = TypeVar('T')
+T1 = TypeVar('T1')
 
 
-class Stack(Generic[T]):
+class Stack(Generic[T1]):
     def __init__(self) -> None:
-        # Create an empty list with items of type T
-        self.items: list[T] = []
+        # Create an empty list with items of type T1
+        self.items: list[T1] = []
 
-    def push(self, item: T) -> None:
+    def push(self, item: T1) -> None:
         self.items.append(item)
 
-    def pop(self) -> T:
+    def pop(self) -> T1:
         return self.items.pop()
 
     def empty(self) -> bool:
@@ -113,7 +113,7 @@ def test_stack() -> None:
     stack = StackI()
     stack.push(2)
     stack.pop()
-    stack.push('x')
+    stack.push(5)
 
 
 def test_self() -> None:
@@ -134,5 +134,5 @@ def test_self() -> None:
             self.width = w
             return self
 
-    circle: Circle = Circle().set_scale(0.5).set_radius(2.7)
-    square: Square = Square().set_scale(0.5).set_width(3.2)
+    _circle: Circle = Circle().set_scale(0.5).set_radius(2.7)
+    _square: Square = Square().set_scale(0.5).set_width(3.2)

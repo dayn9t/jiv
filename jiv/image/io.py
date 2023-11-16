@@ -41,7 +41,7 @@ def save_images(images: ImageNdas, path: StrPath, fps: float, size: Size = Size(
     """保存图片集合成动画/视频文件"""
     assert images, '没有待保存的图片'
     path = Path(path)
-    print(path.suffix)
+    # print(path.suffix)
     match path.suffix:
         case '.mp4':
             fun = _save_images_iio
@@ -107,23 +107,3 @@ class Capture:
     def position(self) -> float:
         """获取位置, 单位秒"""
         return self._capture.get(cv2.CAP_PROP_POS_MSEC) / 1000
-
-
-def capture_test() -> None:
-    file = '/data/site-g/film/video/没事偷着乐.rmvb'
-
-    capture = Capture(file)
-    image = capture.at(3000)
-    assert image
-    image.save('a.jpg')
-    image = capture.at(3060)
-    assert image
-    image.save('a.jpg')
-    image = capture.at(3100)
-    assert image
-    image.save('a.jpg')
-    print(image, capture.position())
-
-
-if __name__ == '__main__':
-    capture_test()

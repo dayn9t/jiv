@@ -1,4 +1,4 @@
-import cv2  # type: ignore
+import cv2
 import numpy as np
 from PIL.Image import Image as PilImage, fromarray
 from jiv.image.image_nda import ImageNda

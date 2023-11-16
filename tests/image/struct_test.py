@@ -4,7 +4,7 @@ from jiv.image.struct import *
 from jiv.image.trace import trace_image
 
 
-def show_mask_boxes():
+def show_mask_boxes() -> None:
     f = '/data/site-a/samples/label/001_0001.png'
     im_c1 = ImageNda.load(f)
     im_c3 = ImageNda.load(f, 1)

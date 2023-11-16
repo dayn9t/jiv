@@ -2,7 +2,7 @@ from jiv.geo.line_segment import line_segment
 from jiv.geo.polygon import *
 
 
-def test_insert_best():
+def test_insert_best() -> None:
     p = Polygon()
     assert len(p) == 0
 
@@ -45,8 +45,9 @@ def test_insert_best():
     # assert borders[3] == line_segment(0, 1, 0, 0)
 
 
-def test_border():
+def test_border() -> None:
     p = rect_polygon(Rect(0, 0, 1, 1))
+    assert p
     borders = p.borders()
     assert borders[0] == line_segment(0, 0, 1, 0)
     assert borders[3] == line_segment(0, 1, 0, 0)
