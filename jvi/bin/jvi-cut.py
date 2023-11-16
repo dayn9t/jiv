@@ -12,7 +12,7 @@ from jvi.image.image_nda import ImageNda
 epilog = '''
 Examples:
 
-    jiv-cut src.png dst.png -a 1:1
+    jvi-cut src.png dst.png -a 1:1
     
 '''
 

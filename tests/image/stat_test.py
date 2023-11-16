@@ -6,7 +6,7 @@ from jvi.image.proc import to_gray
 from jvi.image.stat import *
 from jvi.image.trace import trace_image
 
-LENA = '/home/jiang/py/jiv/static/lena.jpg'
+LENA = '/home/jiang/py/jvi/static/lena.jpg'
 
 
 def demo_value_map() -> None:

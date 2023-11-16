@@ -11,7 +11,7 @@ from jvi.image.image_nda import ImageNda
 epilog = '''
 Examples:
 
-    jiv-resize src.png dst.png -c 256x256
+    jvi-resize src.png dst.png -c 256x256
     
 '''
 

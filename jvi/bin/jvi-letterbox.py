@@ -13,7 +13,7 @@ from jvi.image.trace import trace_image
 epilog = '''
 Examples:
 
-    jiv-letterbox src_dir dst_dir -S 256x256
+    jvi-letterbox src_dir dst_dir -S 256x256
     
 '''
 

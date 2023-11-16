@@ -23,7 +23,7 @@ IR_ROI: Final = Rect(x=396.0, y=140.0, width=1060, height=800)
 epilog = '''
 Examples:
 
-    jiv-infrared src.png
+    jvi-infrared src.png
     
 '''
 

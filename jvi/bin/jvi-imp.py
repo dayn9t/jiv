@@ -10,7 +10,7 @@ from jvi.image.trace import trace_image
 epilog = '''
 Examples:
 
-    jiv-imp src.png dst.png
+    jvi-imp src.png dst.png
     
 '''
 
