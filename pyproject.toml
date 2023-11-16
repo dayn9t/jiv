@@ -1,6 +1,6 @@
 [tool.poetry]
-name = "jiv"
-version = "0.1.0"
+name = "jvi"
+version = "0.1.1"
 description = ""
 authors = ["dayn9t <>"]
 readme = "README.md"
