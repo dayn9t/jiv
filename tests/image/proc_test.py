@@ -1,8 +1,8 @@
-from jiv.drawing.color import WHITE, RED, BLACK, COLORS7
-from jiv.geo.point2d import Point
-from jiv.geo.size2d import SIZE_VGA
-from jiv.image.proc import *
-from jiv.image.trace import trace_image
+from jvi.drawing.color import WHITE, RED, BLACK, COLORS7
+from jvi.geo.point2d import Point
+from jvi.geo.size2d import SIZE_VGA
+from jvi.image.proc import *
+from jvi.image.trace import trace_image
 
 SIZE = Size(64, 32)
 

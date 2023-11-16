@@ -3,14 +3,14 @@ from typing import Optional, TypeAlias
 
 import cv2
 import numpy as np
-from jiv.drawing.color import random_color
-from jiv.drawing.shape import polylines
-from jiv.geo.point2d import Point, Points, array_normalize
-from jiv.geo.size2d import Size
-from jiv.image.image_nda import ImageNda
-from jiv.image.proc import to_gray, threshold_range, erode, resize, dilate, threshold
-from jiv.image.trace import trace_images
-from jiv.image.util import mat_to_points
+from jvi.drawing.color import random_color
+from jvi.drawing.shape import polylines
+from jvi.geo.point2d import Point, Points, array_normalize
+from jvi.geo.size2d import Size
+from jvi.image.image_nda import ImageNda
+from jvi.image.proc import to_gray, threshold_range, erode, resize, dilate, threshold
+from jvi.image.trace import trace_images
+from jvi.image.util import mat_to_points
 
 
 @dataclass

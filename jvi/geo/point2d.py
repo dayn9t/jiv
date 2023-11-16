@@ -7,8 +7,8 @@ import cv2
 import numpy as np
 from jcx.m import number
 from jcx.m.number import Real1_2D, real_2d
-from jiv.geo import is_normalized
-from jiv.geo.protocol import PSize2D
+from jvi.geo import is_normalized
+from jvi.geo.protocol import PSize2D
 
 Self: TypeAlias = 'Point'
 

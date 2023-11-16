@@ -5,9 +5,9 @@ from pathlib import Path
 
 import cv2  # type: ignore
 from jcx.sys.fs import files_in, stem_append
-from jiv.geo.rectangle import Rect
-from jiv.geo.size2d import Size
-from jiv.image.image_nda import ImageNda
+from jvi.geo.rectangle import Rect
+from jvi.geo.size2d import Size
+from jvi.image.image_nda import ImageNda
 
 epilog = '''
 Examples:

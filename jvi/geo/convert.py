@@ -1,7 +1,7 @@
 from collections.abc import Iterable
 
-from jiv.geo.point2d import Point, Points
-from jiv.geo.size2d import Size
+from jvi.geo.point2d import Point, Points
+from jvi.geo.size2d import Size
 from rustshed import Result, Err, Ok
 
 

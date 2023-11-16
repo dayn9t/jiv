@@ -1,4 +1,4 @@
-from jiv.geo.convert import *
+from jvi.geo.convert import *
 
 
 def test_point() -> None:

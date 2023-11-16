@@ -1,7 +1,7 @@
 from typing import Optional, Generic
 
-from jiv.geo.gp import *
-from jiv.geo.rectangle import Rect
+from jvi.geo.gp import *
+from jvi.geo.rectangle import Rect
 
 
 @dataclass

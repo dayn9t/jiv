@@ -6,10 +6,10 @@ from typing import Optional
 
 from jcx.sys.fs import files_in
 from jcx.text.txt_json import save_json
-from jiv.geo.rectangle import Rect
-from jiv.image.tile import PanoramaInfo, TileInfo
-from jiv.image.util import ndarray_size
-from jiv.match.match_template import find_template_tile
+from jvi.geo.rectangle import Rect
+from jvi.image.tile import PanoramaInfo, TileInfo
+from jvi.image.util import ndarray_size
+from jvi.match.match_template import find_template_tile
 
 '''
 从原图中查找模板（覆盖匹配），图片位置输出到到全景图数据中(JSON格式)。

@@ -3,9 +3,9 @@ from dataclasses import dataclass
 from typing import Optional
 
 from jcx.ui.key import Key
-from jiv.geo.size2d import Size, SIZE_HD
-from jiv.gui.image_win import ImageWin
-from jiv.image.image_nda import ImageNda
+from jvi.geo.size2d import Size, SIZE_HD
+from jvi.gui.image_win import ImageWin
+from jvi.image.image_nda import ImageNda
 
 
 @dataclass

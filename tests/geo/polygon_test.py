@@ -1,5 +1,5 @@
-from jiv.geo.line_segment import line_segment
-from jiv.geo.polygon import *
+from jvi.geo.line_segment import line_segment
+from jvi.geo.polygon import *
 
 
 def test_insert_best() -> None:

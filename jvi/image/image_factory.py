@@ -4,8 +4,8 @@ from typing import Optional
 
 import numpy as np
 from arrow import Arrow
-from jiv.geo.size2d import Size
-from jiv.image.image_nda import ImageNda
+from jvi.geo.size2d import Size
+from jvi.image.image_nda import ImageNda
 
 
 @dataclass

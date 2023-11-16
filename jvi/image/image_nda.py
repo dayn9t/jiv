@@ -4,7 +4,7 @@ import cv2
 import numpy as np
 from PIL import Image as ImagePIL
 from jcx.sys import fs
-from jiv.image.image import *
+from jvi.image.image import *
 from loguru import logger
 from rustshed import Result, Err, Ok
 

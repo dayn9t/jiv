@@ -4,10 +4,10 @@ from typing import Optional, TypeAlias
 
 import cv2  # type: ignore
 from jcx.sys.fs import files_in
-from jiv.geo.point2d import Point
-from jiv.geo.rectangle import Rect
-from jiv.geo.size2d import Size
-from jiv.image.image_nda import ImageNda
+from jvi.geo.point2d import Point
+from jvi.geo.rectangle import Rect
+from jvi.geo.size2d import Size
+from jvi.image.image_nda import ImageNda
 
 
 @dataclass

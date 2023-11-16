@@ -4,9 +4,9 @@ import argparse
 from pathlib import Path
 
 import cv2
-from jiv.geo.rectangle import Rect
-from jiv.geo.size2d import size_parse
-from jiv.image.image_nda import ImageNda
+from jvi.geo.rectangle import Rect
+from jvi.geo.size2d import size_parse
+from jvi.image.image_nda import ImageNda
 
 epilog = '''
 Examples:

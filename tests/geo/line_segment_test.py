@@ -1,5 +1,5 @@
-from jiv.geo.line_segment import *
-from jiv.geo.point2d import rect_vertexes
+from jvi.geo.line_segment import *
+from jvi.geo.point2d import rect_vertexes
 
 
 def test_intersects() -> None:

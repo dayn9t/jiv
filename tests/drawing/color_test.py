@@ -1,4 +1,4 @@
-from jiv.drawing.color import *
+from jvi.drawing.color import *
 
 
 def test_rgb() -> None:

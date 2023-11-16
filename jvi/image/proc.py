@@ -3,12 +3,12 @@ from typing import Optional
 import cv2
 import numpy as np
 from jcx.m.number import Real1_2D
-from jiv.drawing.color import Color
-from jiv.geo.point2d import Points
-from jiv.geo.rectangle import Rect
-from jiv.geo.size2d import Size
-from jiv.image.image_nda import ImageNda, ImageNdas
-from jiv.image.util import make_mask, copy_mask
+from jvi.drawing.color import Color
+from jvi.geo.point2d import Points
+from jvi.geo.rectangle import Rect
+from jvi.geo.size2d import Size
+from jvi.image.image_nda import ImageNda, ImageNdas
+from jvi.image.util import make_mask, copy_mask
 
 
 def resize(src: ImageNda,

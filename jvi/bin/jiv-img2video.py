@@ -4,7 +4,7 @@ import argparse
 from pathlib import Path
 
 import cv2
-from jiv.geo.size2d import size_parse
+from jvi.geo.size2d import size_parse
 
 
 def main():

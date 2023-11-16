@@ -4,12 +4,12 @@ from typing import Any
 import cv2
 from jcx.sys.fs import StrPath
 from jcx.ui.key import Key
-from jiv.drawing.color import RED, Color
-from jiv.drawing.shape import polylines
-from jiv.geo.point2d import Point, Points
-from jiv.geo.size2d import Size, SIZE_HD
-from jiv.image.image_nda import ImageNda
-from jiv.image.proc import resize
+from jvi.drawing.color import RED, Color
+from jvi.drawing.shape import polylines
+from jvi.geo.point2d import Point, Points
+from jvi.geo.size2d import Size, SIZE_HD
+from jvi.image.image_nda import ImageNda
+from jvi.image.proc import resize
 
 
 def mouse_callback(event: int, x: int, y: int, flags: int, me: Any) -> None:

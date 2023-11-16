@@ -5,12 +5,12 @@ from typing import Optional, TypeAlias
 import cv2
 import numpy as np
 from jcx.sys.fs import files_in
-from jiv.drawing.color import LIME
-from jiv.geo.gp import dist_tuple
-from jiv.geo.rectangle import Rect, Rects
-from jiv.geo.size2d import Size, SIZE_HD
-from jiv.image.image_nda import ImageNda
-from jiv.image.proc import resize
+from jvi.drawing.color import LIME
+from jvi.geo.gp import dist_tuple
+from jvi.geo.rectangle import Rect, Rects
+from jvi.geo.size2d import Size, SIZE_HD
+from jvi.image.image_nda import ImageNda
+from jvi.image.proc import resize
 from loguru import logger
 
 DMatches: TypeAlias = list[cv2.DMatch]

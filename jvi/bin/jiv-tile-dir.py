@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Optional
 
 from jcx.text.txt_json import save_json
-from jiv.image.tile import panorama_from_dir
+from jvi.image.tile import panorama_from_dir
 
 
 def main():

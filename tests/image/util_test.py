@@ -1,7 +1,7 @@
-from jiv.geo.point2d import Point
-from jiv.geo.size2d import SIZE_VGA
-from jiv.image.trace import trace_image
-from jiv.image.util import *
+from jvi.geo.point2d import Point
+from jvi.geo.size2d import SIZE_VGA
+from jvi.image.trace import trace_image
+from jvi.image.util import *
 
 
 def test_np_shape() -> None:

@@ -4,9 +4,9 @@ from typing import TypeAlias, TypeVar, Protocol
 
 from jcx.m.number import Real
 from jcx.sys.fs import StrPath
-from jiv.drawing.color import Color
-from jiv.geo.rectangle import Rect
-from jiv.geo.size2d import Size
+from jvi.drawing.color import Color
+from jvi.geo.rectangle import Rect
+from jvi.geo.size2d import Size
 
 Self = TypeVar('Self', bound='Image')
 

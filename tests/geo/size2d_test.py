@@ -1,5 +1,5 @@
 from jcx.text.txt_json import to_json, from_json
-from jiv.geo.size2d import *
+from jvi.geo.size2d import *
 
 
 def test_size() -> None:

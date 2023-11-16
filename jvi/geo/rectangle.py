@@ -4,9 +4,9 @@ from random import uniform
 from typing import TypeAlias, Any, Protocol
 
 from jcx.m.number import align_down, Real
-from jiv.geo import to_zero
-from jiv.geo.point2d import Point, Points
-from jiv.geo.size2d import Size
+from jvi.geo import to_zero
+from jvi.geo.point2d import Point, Points
+from jvi.geo.size2d import Size
 from rustshed import Option, Null, Some
 
 Self: TypeAlias = 'Rect'  # TODO: WAIT FOR 3.11

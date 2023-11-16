@@ -1,10 +1,10 @@
 from pathlib import Path
 
-from jiv.drawing.color import RED
-from jiv.geo.size2d import Size
-from jiv.image.proc import to_gray
-from jiv.image.stat import *
-from jiv.image.trace import trace_image
+from jvi.drawing.color import RED
+from jvi.geo.size2d import Size
+from jvi.image.proc import to_gray
+from jvi.image.stat import *
+from jvi.image.trace import trace_image
 
 LENA = '/home/jiang/py/jiv/static/lena.jpg'
 

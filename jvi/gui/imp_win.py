@@ -1,11 +1,11 @@
 import cv2
 from jcx.ui.key import Key
-from jiv.drawing.color import RED, YOLO_GRAY
-from jiv.drawing.shape import polylines
-from jiv.geo.point2d import Point
-from jiv.geo.size2d import Size
-from jiv.gui.image_win import ImageWin
-from jiv.image.image_nda import ImageNda
+from jvi.drawing.color import RED, YOLO_GRAY
+from jvi.drawing.shape import polylines
+from jvi.geo.point2d import Point
+from jvi.geo.size2d import Size
+from jvi.gui.image_win import ImageWin
+from jvi.image.image_nda import ImageNda
 
 
 class ImpWin(ImageWin):

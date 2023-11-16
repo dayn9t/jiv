@@ -2,7 +2,7 @@ from copy import copy
 from dataclasses import field, dataclass
 from typing import TypeAlias
 
-from jiv.geo.point2d import Point, Points
+from jvi.geo.point2d import Point, Points
 
 Self: TypeAlias = 'LineSegment'  # TODO: WAIT FOR 3.11
 

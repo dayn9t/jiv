@@ -1,8 +1,8 @@
 from typing import Iterable
 
-from jiv.geo.point2d import Point, Points
-from jiv.geo.rectangle import Rect
-from jiv.geo.size2d import Size
+from jvi.geo.point2d import Point, Points
+from jvi.geo.rectangle import Rect
+from jvi.geo.size2d import Size
 
 
 def point_cs_trans_in_size(point: Point, src_cs: Size, dst_cs: Size) -> Point:

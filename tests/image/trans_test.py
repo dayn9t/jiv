@@ -1,5 +1,5 @@
-from jiv.geo.size2d import SIZE_HD
-from jiv.image.trans import *
+from jvi.geo.size2d import SIZE_HD
+from jvi.image.trans import *
 
 
 def test_bgr_to_pil() -> None:

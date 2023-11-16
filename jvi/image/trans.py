@@ -1,7 +1,7 @@
 import cv2
 import numpy as np
 from PIL.Image import Image as PilImage, fromarray
-from jiv.image.image_nda import ImageNda
+from jvi.image.image_nda import ImageNda
 
 
 def bgr_to_pil(bgr: np.ndarray) -> PilImage:

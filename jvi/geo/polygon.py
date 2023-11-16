@@ -3,10 +3,10 @@ from copy import copy
 from dataclasses import field, dataclass
 from typing import TypeAlias, Optional
 
-from jiv.geo.line_segment import LineSegments, LineSegment
-from jiv.geo.point2d import Point, Points
-from jiv.geo.rectangle import Rect
-from jiv.geo.size2d import Size
+from jvi.geo.line_segment import LineSegments, LineSegment
+from jvi.geo.point2d import Point, Points
+from jvi.geo.rectangle import Rect
+from jvi.geo.size2d import Size
 
 Self: TypeAlias = 'Polygon'  # TODO: WAIT FOR 3.11
 

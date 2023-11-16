@@ -4,8 +4,8 @@ from dataclasses import dataclass
 from typing import Optional, TypeAlias, Final
 
 from jcx.m.number import real_2d, Real1_2D, Real
-from jiv.geo import is_normalized
-from jiv.geo.point2d import Points, Point
+from jvi.geo import is_normalized
+from jvi.geo.point2d import Points, Point
 
 Self: TypeAlias = 'Size'  # TODO: WAIT FOR 3.11
 

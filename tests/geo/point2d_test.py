@@ -1,5 +1,5 @@
-from jiv.geo.point2d import *
-from jiv.geo.size2d import SIZE_8K
+from jvi.geo.point2d import *
+from jvi.geo.size2d import SIZE_8K
 
 
 def test_clone() -> None:
@@ -47,7 +47,7 @@ def test_insert_closest() -> None:
 
 
 def test_inside() -> None:
-    from jiv.geo.rectangle import Rect
+    from jvi.geo.rectangle import Rect
     p = Point(0.5, 0.5)
     ps = Rect.one().vertexes()
     assert (p.inside(ps))

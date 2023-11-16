@@ -3,9 +3,9 @@ from typing import Optional
 import cv2  # type: ignore
 from numpy import ndarray
 
-from jiv.geo.point2d import Point
-from jiv.geo.size2d import Size
-from jiv.gui.image_viewer import ImageViewer
+from jvi.geo.point2d import Point
+from jvi.geo.size2d import Size
+from jvi.gui.image_viewer import ImageViewer
 
 
 class VideoViewer(ImageViewer):

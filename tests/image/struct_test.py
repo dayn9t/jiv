@@ -1,7 +1,7 @@
-from jiv.drawing.color import random_color
-from jiv.drawing.shape import polylines
-from jiv.image.struct import *
-from jiv.image.trace import trace_image
+from jvi.drawing.color import random_color
+from jvi.drawing.shape import polylines
+from jvi.image.struct import *
+from jvi.image.trace import trace_image
 
 
 def show_mask_boxes() -> None:

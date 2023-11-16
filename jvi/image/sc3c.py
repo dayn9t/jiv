@@ -2,11 +2,11 @@ from dataclasses import dataclass
 from typing import Optional
 
 import numpy as np
-from jiv.geo.rectangle import Rect
-from jiv.geo.size2d import Size
-from jiv.image.image_nda import ImageNda, ImageNdas
-from jiv.image.proc import to_gray, merge, split
-from jiv.image.tile_set import TileSet
+from jvi.geo.rectangle import Rect
+from jvi.geo.size2d import Size
+from jvi.image.image_nda import ImageNda, ImageNdas
+from jvi.image.proc import to_gray, merge, split
+from jvi.image.tile_set import TileSet
 
 
 # args = /data/site-a/sources/camera-id-0000 -v

@@ -3,9 +3,9 @@
 import argparse
 from pathlib import Path
 
-from jiv.image.image_nda import ImageNda
-from jiv.image.stat import value_map
-from jiv.image.trace import trace_image
+from jvi.image.image_nda import ImageNda
+from jvi.image.stat import value_map
+from jvi.image.trace import trace_image
 
 epilog = '''
 Examples:

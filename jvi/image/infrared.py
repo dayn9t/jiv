@@ -3,7 +3,7 @@ from typing import Optional, TypeAlias
 import cv2
 import numpy as np
 from jcx.sys.fs import StrPath
-from jiv.image.image_nda import ImageNda
+from jvi.image.image_nda import ImageNda
 
 
 def map_color(src: ImageNda, colormap: int | np.ndarray, dst: Optional[ImageNda] = None) -> ImageNda:

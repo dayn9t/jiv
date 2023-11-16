@@ -3,10 +3,10 @@ from pathlib import Path
 from typing import TypeAlias, Protocol
 
 from jcx.sys.fs import StrPath
-from jiv.geo.point2d import Point
-from jiv.geo.size2d import Size, SIZE_HD
-from jiv.gui.image_viewer import ImageViewer
-from jiv.image.image_nda import ImageNda
+from jvi.geo.point2d import Point
+from jvi.geo.size2d import Size, SIZE_HD
+from jvi.gui.image_viewer import ImageViewer
+from jvi.image.image_nda import ImageNda
 from rustshed import Option, Null
 
 

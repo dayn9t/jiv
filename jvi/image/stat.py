@@ -3,8 +3,8 @@ from math import isclose
 import cv2
 import numpy as np
 
-from jiv.drawing.color import Color
-from jiv.image.image_nda import ImageNda
+from jvi.drawing.color import Color
+from jvi.image.image_nda import ImageNda
 
 
 def value_map(img_1c: ImageNda) -> dict[int, float]:

@@ -2,11 +2,11 @@ from typing import Optional
 
 import cv2
 import numpy as np
-from jiv.drawing.color import Color
-from jiv.geo.point2d import Points, Point
-from jiv.geo.rectangle import Rect
-from jiv.geo.size2d import absolutize_points, Size
-from jiv.image.image_nda import ImageNda, new_gray, ImageNdas
+from jvi.drawing.color import Color
+from jvi.geo.point2d import Points, Point
+from jvi.geo.rectangle import Rect
+from jvi.geo.size2d import absolutize_points, Size
+from jvi.image.image_nda import ImageNda, new_gray, ImageNdas
 
 
 def np_shape(size: Size) -> tuple[int, int]:

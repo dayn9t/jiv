@@ -1,5 +1,5 @@
-from jiv.drawing.color import COLORS7
-from jiv.image.io import *
+from jvi.drawing.color import COLORS7
+from jvi.image.io import *
 
 
 def test_save_images() -> None:

@@ -1,4 +1,4 @@
-from jiv.geo.rectangle import *
+from jvi.geo.rectangle import *
 
 
 def test_rect_bounding() -> None:

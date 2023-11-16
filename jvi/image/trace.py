@@ -1,9 +1,9 @@
 from typing import Optional
 
 import cv2
-from jiv.geo.size2d import Size
-from jiv.image.image_nda import ImageNda, ImageNdas
-from jiv.image.proc import tile
+from jvi.geo.size2d import Size
+from jvi.image.image_nda import ImageNda, ImageNdas
+from jvi.image.proc import tile
 
 
 def trace_image(image: ImageNda, title: Optional[str] = None, delay: int = 0, box_size: Optional[Size] = None,

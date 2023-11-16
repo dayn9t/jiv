@@ -2,11 +2,11 @@ import itertools
 
 import cv2  # type: ignore
 import numpy as np
-from jiv.drawing.color import Color, Colors
-from jiv.geo.point2d import array_is_normalized, array_absolutize, Points, Point
-from jiv.geo.rectangle import Rect
-from jiv.geo.size2d import Size
-from jiv.image.image_nda import ImageNda
+from jvi.drawing.color import Color, Colors
+from jvi.geo.point2d import array_is_normalized, array_absolutize, Points, Point
+from jvi.geo.rectangle import Rect
+from jvi.geo.size2d import Size
+from jvi.image.image_nda import ImageNda
 from typing import Optional
 
 

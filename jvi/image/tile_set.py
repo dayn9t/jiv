@@ -1,9 +1,9 @@
 from typing import Optional
 
-from jiv.geo.rectangle import Rect
-from jiv.geo.size2d import Size, SIZE_HD
-from jiv.image.image_nda import ImageNda, ImageNdas
-from jiv.image.trace import trace_image
+from jvi.geo.rectangle import Rect
+from jvi.geo.size2d import Size, SIZE_HD
+from jvi.image.image_nda import ImageNda, ImageNdas
+from jvi.image.trace import trace_image
 
 
 class TileSet:
@@ -44,7 +44,7 @@ class TileSet:
 
 
 def show_tile():
-    from jiv.drawing.color import COLORS7
+    from jvi.drawing.color import COLORS7
 
     size = Size(30, 20)
     tile_size = Size(10, 10)

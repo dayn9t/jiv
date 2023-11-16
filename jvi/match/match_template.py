@@ -2,9 +2,9 @@
 
 import cv2
 import numpy as np
-from jiv.geo.point2d import Point
-from jiv.geo.rectangle import Rect
-from jiv.image.util import ndarray_rect, ndarray_size
+from jvi.geo.point2d import Point
+from jvi.geo.rectangle import Rect
+from jvi.image.util import ndarray_rect, ndarray_size
 from numpy import uint8
 
 

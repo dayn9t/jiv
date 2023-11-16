@@ -4,11 +4,11 @@ import argparse
 from pathlib import Path
 
 from jcx.text.txt_json import load_json, save_json
-from jiv.drawing.color import COLORS7
-from jiv.drawing.shape import grid
-from jiv.geo.size2d import size_parse
-from jiv.image.tile import PanoramaInfo, divide_sparse
-from jiv.image.io import trace_image, save_image
+from jvi.drawing.color import COLORS7
+from jvi.drawing.shape import grid
+from jvi.geo.size2d import size_parse
+from jvi.image.tile import PanoramaInfo, divide_sparse
+from jvi.image.io import trace_image, save_image
 
 
 def main():

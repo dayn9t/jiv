@@ -1,8 +1,8 @@
-from jiv.drawing.color import COLORS7, RED, WHITE
-from jiv.drawing.shape import *
-from jiv.geo.size2d import SIZE_HD
-from jiv.image.image_nda import *
-from jiv.image.trace import trace_image
+from jvi.drawing.color import COLORS7, RED, WHITE
+from jvi.drawing.shape import *
+from jvi.geo.size2d import SIZE_HD
+from jvi.image.image_nda import *
+from jvi.image.trace import trace_image
 
 
 def grid_test() -> None:

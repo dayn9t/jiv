@@ -5,17 +5,17 @@ from pathlib import Path
 
 import arrow
 from jcx.sys.fs import files_in, stem_append
-from jiv.common import JIV_STATIC
-from jiv.drawing.color import *
-from jiv.drawing.shape import polylines, cross, rectangle
-from jiv.geo.point2d import array_normalize
-from jiv.geo.rectangle import Rect
-from jiv.geo.size2d import Size
-from jiv.geo.trans import points_cs_trans_in_rect
-from jiv.image.infrared import *
-from jiv.image.proc import resize
-from jiv.image.struct import OscrDetector, OscrParams
-from jiv.image.trace import trace_image
+from jvi.common import JIV_STATIC
+from jvi.drawing.color import *
+from jvi.drawing.shape import polylines, cross, rectangle
+from jvi.geo.point2d import array_normalize
+from jvi.geo.rectangle import Rect
+from jvi.geo.size2d import Size
+from jvi.geo.trans import points_cs_trans_in_rect
+from jvi.image.infrared import *
+from jvi.image.proc import resize
+from jvi.image.struct import OscrDetector, OscrParams
+from jvi.image.trace import trace_image
 
 IR_ROI: Final = Rect(x=396.0, y=140.0, width=1060, height=800)
 """红外ROI"""

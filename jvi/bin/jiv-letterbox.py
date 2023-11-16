@@ -4,11 +4,11 @@ import argparse
 from pathlib import Path
 
 from jcx.sys.fs import files_in
-from jiv.drawing.color import YOLO_GRAY
-from jiv.geo.rectangle import Rect
-from jiv.geo.size2d import size_parse
-from jiv.image.image_nda import ImageNda
-from jiv.image.trace import trace_image
+from jvi.drawing.color import YOLO_GRAY
+from jvi.geo.rectangle import Rect
+from jvi.geo.size2d import size_parse
+from jvi.image.image_nda import ImageNda
+from jvi.image.trace import trace_image
 
 epilog = '''
 Examples:

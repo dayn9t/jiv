@@ -1,4 +1,4 @@
-from jiv.geo.trans import *
+from jvi.geo.trans import *
 
 
 def test_point_cs_trans_in_size() -> None:

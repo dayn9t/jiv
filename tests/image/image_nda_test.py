@@ -1,5 +1,5 @@
-from jiv.drawing.color import RED, GREEN, BLUE, YELLOW
-from jiv.image.image_nda import *
+from jvi.drawing.color import RED, GREEN, BLUE, YELLOW
+from jvi.image.image_nda import *
 
 
 def test_new() -> None:

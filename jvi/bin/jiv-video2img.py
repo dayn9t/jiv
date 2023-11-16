@@ -10,9 +10,9 @@ from numpy import ndarray
 
 from jcx.sys.fs import time_to_file, make_parents
 from jcx.ui.key import Key
-from jiv.geo.point2d import Point
-from jiv.geo.size2d import size_parse, Size
-from jiv.gui.video_viewer import VideoViewer
+from jvi.geo.point2d import Point
+from jvi.geo.size2d import size_parse, Size
+from jvi.gui.video_viewer import VideoViewer
 
 TITLE = 'video2image'
 

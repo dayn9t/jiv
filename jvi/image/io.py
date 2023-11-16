@@ -4,10 +4,10 @@ from typing import Optional
 import cv2
 import imageio.v2 as iio
 from jcx.sys.fs import StrPath, make_parents, files_in
-from jiv.geo.size2d import Size
-from jiv.image.image_nda import ImageNda, ImageNdas
-from jiv.image.proc import resize
-from jiv.image.trans import bgr_to_pil
+from jvi.geo.size2d import Size
+from jvi.image.image_nda import ImageNda, ImageNdas
+from jvi.image.proc import resize
+from jvi.image.trans import bgr_to_pil
 
 
 # 参考: [PIL Image file formats](https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html)

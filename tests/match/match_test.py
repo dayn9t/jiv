@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from jiv.image.trace import close_all_windows, trace_image
-from jiv.match.match import *
+from jvi.image.trace import close_all_windows, trace_image
+from jvi.match.match import *
 
 
 def demo2() -> None:
