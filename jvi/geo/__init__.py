@@ -4,8 +4,8 @@
 
 
 def is_normalized(v: float) -> bool:
-    """判断坐标是否被归一化"""
-    return 0 <= v <= 1
+    """判断坐标是否被归一化, 允许稍微越界, 这在绘图中常见"""
+    return -0.01 <= v <= 1.01
 
 
 def to_zero(v: float) -> float:
