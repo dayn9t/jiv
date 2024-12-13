@@ -1,15 +1,14 @@
 from copy import copy
 from dataclasses import dataclass
 from random import uniform
-from typing import TypeAlias, Any, Protocol
+from typing import Any, Protocol, Self
 
 from jcx.m.number import align_down, Real
+from rustshed import Option, Null, Some
+
 from jvi.geo import to_zero
 from jvi.geo.point2d import Point, Points
 from jvi.geo.size2d import Size
-from rustshed import Option, Null, Some
-
-Self: TypeAlias = 'Rect'  # TODO: WAIT FOR 3.11
 
 
 @dataclass
@@ -333,7 +332,7 @@ class Rect:
         return r.to_tiles(size=size)
 
 
-Rects: TypeAlias = list[Rect]
+type Rects = list[Rect]
 """长方形组"""
 
 

@@ -2,9 +2,7 @@ import inspect
 import sys
 from dataclasses import dataclass
 from random import randint
-from typing import TypeAlias, Final, Optional
-
-Self: TypeAlias = 'Color'
+from typing import Final, Optional, Self
 
 
 @dataclass
@@ -60,7 +58,7 @@ class Color:
         return 3
 
 
-Colors: TypeAlias = list[Color]
+type Colors = list[Color]
 """颜色组"""
 
 # 颜色定义

@@ -1,14 +1,12 @@
 import sys
 from copy import copy
 from dataclasses import field, dataclass
-from typing import TypeAlias, Optional
+from typing import Optional, Self
 
 from jvi.geo.line_segment import LineSegments, LineSegment
 from jvi.geo.point2d import Point, Points
 from jvi.geo.rectangle import Rect
 from jvi.geo.size2d import Size
-
-Self: TypeAlias = 'Polygon'  # TODO: WAIT FOR 3.11
 
 
 @dataclass
@@ -126,5 +124,5 @@ def rect_polygon(rect: Rect) -> Optional[Polygon]:
     return Polygon(rect.vertexes())
 
 
-Polygons: TypeAlias = list[Polygon]
+type Polygons = list[Polygon]
 """多边形集合"""

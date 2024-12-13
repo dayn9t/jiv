@@ -1,10 +1,8 @@
 from copy import copy
 from dataclasses import field, dataclass
-from typing import TypeAlias
+from typing import Self
 
 from jvi.geo.point2d import Point, Points
-
-Self: TypeAlias = 'LineSegment'  # TODO: WAIT FOR 3.11
 
 
 @dataclass
@@ -44,4 +42,4 @@ def line_segment(x1, y1, x2, y2) -> LineSegment:
     return LineSegment(Point(x1, y1), Point(x2, y2))
 
 
-LineSegments: TypeAlias = list[LineSegment]
+type LineSegments = list[LineSegment]

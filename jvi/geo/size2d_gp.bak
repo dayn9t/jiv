@@ -7,7 +7,6 @@ from jcx.rs.proto import Cloned
 from jvi.geo import is_normalized
 from jvi.geo.point2d import Points, Point
 
-Self: TypeAlias = 'Size2D'
 
 T = TypeVar("T", int, float)
 

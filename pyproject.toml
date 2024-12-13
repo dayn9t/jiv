@@ -6,21 +6,27 @@ authors = ["dayn9t <>"]
 readme = "README.md"
 
 [tool.poetry.dependencies]
-python = "^3.10"
+python = "~3.12"
+
 rustshed = "*"
 pydantic = "*"
-jcx = "*"
 loguru = "*"
-dataclasses-json = "*"
 arrow = "*"
+
+jcx = "*"
+
+dataclasses-json = "*"
+
 numpy = "*"
 
 opencv_contrib_python = "*"
 opencv_python = "*"
 Pillow = "*"
-imageio = "*"
 types-Pillow = "*"
 
+imageio = "*"
+
+[tool.poetry.group.test.dependencies]
 pytest = "*"
 mypy = "*"
 pre-commit = "*"

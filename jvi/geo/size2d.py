@@ -1,13 +1,12 @@
 import re
 from copy import copy
 from dataclasses import dataclass
-from typing import Optional, TypeAlias, Final
+from typing import Optional, Final, Self
 
 from jcx.m.number import real_2d, Real1_2D, Real
+
 from jvi.geo import is_normalized
 from jvi.geo.point2d import Points, Point
-
-Self: TypeAlias = 'Size'  # TODO: WAIT FOR 3.11
 
 
 @dataclass

@@ -4,11 +4,10 @@ import cv2
 import numpy as np
 from PIL import Image as ImagePIL
 from jcx.sys import fs
-from jvi.image.image import *
 from loguru import logger
 from rustshed import Result, Err, Ok
 
-Self: TypeAlias = 'ImageNda'  # type: ignore
+from jvi.image.image import *
 
 type_map: Final = {
     DType.U8: np.uint8,
@@ -172,7 +171,7 @@ def is_image(f: StrPath) -> bool:
     """判断文件是否是图片"""
     r = ImageNda.try_load(f)
     match r:
-        case Err(s):
+        case Err(_s):
             return False
     return True
 
@@ -181,7 +180,7 @@ def correct_image(f: StrPath) -> bool:
     """更正图片文件错误(CRC), FIXME: 好像没用"""
     r = ImageNda.try_load(f)
     match r:
-        case Err(s):
+        case Err(_s):
             image = ImagePIL.open(f)
             image.save(f)
             logger.info(f"Correct image: {f}")

@@ -1,20 +1,20 @@
 import math
 from copy import copy
 from dataclasses import dataclass
-from typing import TypeAlias, Sequence, Iterable, Protocol
+from typing import Sequence, Iterable, Protocol, Self
 
 import cv2
 import numpy as np
 from jcx.m import number
 from jcx.m.number import Real1_2D, real_2d
+from pydantic import BaseModel
+
 from jvi.geo import is_normalized
 from jvi.geo.protocol import PSize2D
 
-Self: TypeAlias = 'Point'
-
 
 @dataclass
-class Point:
+class Point(BaseModel):
     """二维点"""
     x: float = 0
     y: float = 0
@@ -142,7 +142,7 @@ class Point:
         return self.dist_polygon(polygon) < 0
 
 
-Points: TypeAlias = list[Point]
+type Points = list[Point]
 """点集定义"""
 
 
