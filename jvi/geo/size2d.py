@@ -41,7 +41,7 @@ class Size:
 
     def center(self) -> Point:
         """获取中心坐标"""
-        return Point(self.width / 2, self.height / 2)
+        return Point(x=self.width / 2, y=self.height / 2)
 
     def aspect_ratio(self) -> float:
         """纵横比"""
@@ -94,7 +94,7 @@ class Size:
 
     def to_point(self) -> Point:
         """转换为Point"""
-        return Point(self.width, self.height)
+        return Point(x=self.width, y=self.height)
 
     def normalize_me(self, size: Self) -> None:
         """绝对坐标归一化"""

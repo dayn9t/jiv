@@ -1,6 +1,5 @@
 import math
 from copy import copy
-from dataclasses import dataclass
 from typing import Sequence, Iterable, Protocol, Self
 
 import cv2
@@ -13,7 +12,6 @@ from jvi.geo import is_normalized
 from jvi.geo.protocol import PSize2D
 
 
-@dataclass
 class Point(BaseModel):
     """二维点"""
     x: float = 0
@@ -25,7 +23,7 @@ class Point(BaseModel):
 
     @classmethod
     def one(cls) -> Self:
-        return Point(1, 1)
+        return Point(x=1, y=1)
 
     def __bool__(self) -> bool:
         """判定是否存在非零属性"""
@@ -115,15 +113,15 @@ class Point(BaseModel):
 
     def __add__(self, p: Self) -> Self:
         """点相加"""
-        return Point(self.x + p.x, self.y + p.y)
+        return Point(x=self.x + p.x, y=self.y + p.y)
 
     def __sub__(self, p: Self) -> Self:
         """点相减"""
-        return Point(self.x - p.x, self.y - p.y)
+        return Point(x=self.x - p.x, y=self.y - p.y)
 
     def __mul__(self, p: Self) -> Self:
         """点相乘"""
-        return Point(self.x * p.x, self.y * p.y)
+        return Point(x=self.x * p.x, y=self.y * p.y)
 
     def dist_polygon(self, polygon: Sequence[Self]) -> float:
         """点到多边形距离, 返回值: 正数-点在多边形**内部**, 0-点在多边形边上, 负数-点在多边形**外部**"""
@@ -148,7 +146,7 @@ type Points = list[Point]
 
 def rect_vertexes(x1: float, y1: float, x2: float, y2: float) -> Points:
     """生成矩形顶点点集"""
-    return [Point(x1, y1), Point(x2, y1), Point(x2, y2), Point(x1, y2)]
+    return [Point(x=x1, y=y1), Point(x=x2, y=y1), Point(x=x2, y=y2), Point(x=x1, y=y2)]
 
 
 class Normalized(Protocol):

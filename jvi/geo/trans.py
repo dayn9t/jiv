@@ -9,7 +9,7 @@ def point_cs_trans_in_size(point: Point, src_cs: Size, dst_cs: Size) -> Point:
     """点变换坐标系-坐标系缩放, 点未归一化"""
     x = point.x * dst_cs.width / src_cs.width
     y = point.y * dst_cs.height / src_cs.height
-    return Point(x, y)
+    return Point(x=x, y=y)
 
 
 def point_cs_trans_in_rect(point: Point, src_cs: Rect, dst_cs: Rect) -> Point:

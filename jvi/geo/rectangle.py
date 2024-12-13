@@ -58,7 +58,7 @@ class Rect:
     @classmethod
     def from_oi(cls, outer: Size, inner: Size) -> Self:
         """以外部长方形的中心为中心-以及内部尺寸为尺寸+尺寸构建"""
-        center = Point(outer.width / 2, outer.height / 2)
+        center = Point(x=outer.width / 2, y=outer.height / 2)
         return Rect.from_cs(center, inner)
 
     def cs(self) -> tuple[Point, Size]:
@@ -99,7 +99,7 @@ class Rect:
 
     def center(self) -> Point:
         """获取中心坐标"""
-        return Point(self.x + self.width / 2, self.y + self.height / 2)
+        return Point(x=self.x + self.width / 2, y=self.y + self.height / 2)
 
     def center_rect(self, size: Size) -> Self:
         """获取同心矩形"""
@@ -127,19 +127,19 @@ class Rect:
 
     def lt(self) -> Point:
         """获取左上点"""
-        return Point(self.x, self.y)
+        return Point(x=self.x, y=self.y)
 
     def rt(self) -> Point:
         """获取右上点"""
-        return Point(self.x + self.width, self.y)
+        return Point(x=self.x + self.width, y=self.y)
 
     def rb(self) -> Point:
         """获取右下点"""
-        return Point(self.x + self.width, self.y + self.height)
+        return Point(x=self.x + self.width, y=self.y + self.height)
 
     def lb(self) -> Point:
         """获取左下点"""
-        return Point(self.x, self.y + self.height)
+        return Point(x=self.x, y=self.y + self.height)
 
     def ltrb(self) -> tuple[Point, Point]:
         """获取左上右下两点坐标"""
@@ -364,7 +364,7 @@ def point_trans(p: Point, r: Rect) -> Point:
     """点坐标变换到目标区域内归一化坐标"""
     x = (p.x - r.x) / r.width
     y = (p.y - r.y) / r.height
-    return Point(x, y)
+    return Point(x=x, y=y)
 
 
 def points_trans(ps: Points, r: Rect) -> Points:
@@ -382,4 +382,4 @@ def random_point(range_: Size | Rect) -> Point:
         raise 'Invalid range type'
     x = uniform(r.x, r.right())
     y = uniform(r.y, r.bottom())
-    return Point(x, y)
+    return Point(x=x, y=y)
