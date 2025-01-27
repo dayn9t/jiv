@@ -1,14 +1,12 @@
 from abc import abstractmethod
 from enum import IntEnum
-from typing import TypeAlias, TypeVar, Protocol
+from typing import TypeAlias, Protocol, Self
 
 from jcx.m.number import Real
 from jcx.sys.fs import StrPath
 from jvi.drawing.color import Color
 from jvi.geo.rectangle import Rect
 from jvi.geo.size2d import Size
-
-Self = TypeVar("Self", bound="Image")
 
 Shape2D: TypeAlias = tuple[int, int]
 """三维形状"""

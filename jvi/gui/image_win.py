@@ -14,7 +14,7 @@ from jvi.image.proc import resize
 
 def mouse_callback(event: int, x: int, y: int, flags: int, me: Any) -> None:
     if me:
-        me.on_mouse(event, Point(x, y), flags)
+        me.on_mouse(event, Point(x=x, y=y), flags)
 
 
 class ImageWin(ABC):
@@ -168,16 +168,3 @@ class PolylinesWin(ImageWin):
         self.counter += 1
         if self.counter % 20 == 0:
             print("#%d idle" % self.counter)
-
-
-def main() -> None:
-    file = "../../assets/black_flower.jpg"
-    image = ImageNda.load(file)
-    win = PolylinesWin(file, Size(640, 640))
-    win.set_background(image)
-
-    win.run()
-
-
-if __name__ == "__main__":
-    main()

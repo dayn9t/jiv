@@ -49,7 +49,7 @@ class ImageNda(Image):
         channel: int = 0,
         dtype=None,
         color: Optional[ImageColor] = None,
-    ) -> "ImageNda":
+    ) -> Self:
         """创建图片，缺省参数与指定图片相同"""
         s = size or image.size()
         c = channel or image.channel_num()
@@ -65,7 +65,7 @@ class ImageNda(Image):
         return Ok(cls(data=data))
 
     @classmethod
-    def load(cls, path: StrPath, flag: int = -1) -> "ImageNda":
+    def load(cls, path: StrPath, flag: int = -1) -> Self:
         """加载图片, 失败抛出异常"""
         return cls.try_load(path, flag).unwrap()
 
@@ -115,10 +115,10 @@ class ImageNda(Image):
     def channel_num(self) -> int:
         return self._data.shape[2] if len(self.shape()) > 2 else 1
 
-    def channel_at(self, idx: int) -> "ImageNda":
+    def channel_at(self, idx: int) -> Self:
         return ImageNda(data=self._data[..., idx])
 
-    def channels(self) -> list["ImageNda"]:
+    def channels(self) -> list[Self]:
         """获取图像所有通道"""
         return [self.channel_at(i) for i in range(self.channel_num())]
 
@@ -128,7 +128,7 @@ class ImageNda(Image):
     def dtype(self) -> DType:
         return name_map.get(self._data.dtype.name)
 
-    def clone(self) -> "ImageNda":
+    def clone(self) -> Self:
         return ImageNda(data=self._data.copy())
 
     def copy_to(self, other: Self) -> None:
@@ -147,7 +147,7 @@ class ImageNda(Image):
             assert len(color) == self.channel_num()
         self._data[:] = color
 
-    def roi(self, rect: Rect) -> "ImageNda":
+    def roi(self, rect: Rect) -> Self:
         rect = rect.clone()
         if rect.is_normalized():
             rect = rect.absolutize(self.size())
@@ -161,7 +161,7 @@ class ImageNda(Image):
     def __eq__(self, other: Self) -> bool:
         return (self.data() == other.data()).all()
 
-    def to_tiles(self, cols: int, rows: int) -> list["ImageNda"]:
+    def to_tiles(self, cols: int, rows: int) -> list[Self]:
         """图像切成块, 各个块与原图像共享数据"""
         rects = Rect.from_size(self.size()).to_tiles(cols, rows)
         return [self.roi(r) for r in rects]
