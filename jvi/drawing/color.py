@@ -9,6 +9,10 @@ from pydantic import BaseModel
 class Color(BaseModel):
     """RGB颜色"""
 
+    r: int = 0
+    g: int = 0
+    b: int = 0
+
     @classmethod
     def try_parse(cls, name: str) -> Optional[Self]:
         """从颜色名称或者#RGB建立颜色"""
@@ -35,10 +39,6 @@ class Color(BaseModel):
     def new(cls, r: int, g: int, b: int) -> Self:
         """从RGB建立颜色"""
         return Color(r=r, g=g, b=b)
-
-    r: int = 0
-    g: int = 0
-    b: int = 0
 
     def rgb(self) -> tuple[int, int, int]:
         """获取RGB"""

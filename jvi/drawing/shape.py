@@ -49,11 +49,12 @@ def points_to_contour(points: Points):
     return contours.reshape((-1, 1, 2))
 
 
-def in_polygon(p: Point, polygon: Points) -> int:
-    """判定点在多边形内"""
+def in_polygon(p: Point, polygon: Points) -> float:
+    """判定点在多边形内，返回值：正数-在内部，负数-在外部，0-在边界上"""
 
     contour = points_to_contour(polygon)
-    return cv2.pointPolygonTest(contour, (p.x, p.y), False)
+    d = cv2.pointPolygonTest(contour, (int(p.x), int(p.y)), False)
+    return d
 
 
 def line(
@@ -94,14 +95,14 @@ def cross(
     if center.is_normalized():
         center = center.absolutize(canvas.size())
 
-    p1 = center + Point(-radius, 0)
-    p2 = center + Point(radius, 0)
+    p1 = center + Point.new(-radius, 0)
+    p2 = center + Point.new(radius, 0)
     cv2.line(
         canvas.data(), p1.to_tuple_int(), p2.to_tuple_int(), color.bgr(), thickness
     )
 
-    p1 = center + Point(0, -radius)
-    p2 = center + Point(0, radius)
+    p1 = center + Point.new(0, -radius)
+    p2 = center + Point.new(0, radius)
     cv2.line(
         canvas.data(), p1.to_tuple_int(), p2.to_tuple_int(), color.bgr(), thickness
     )
@@ -112,7 +113,7 @@ def grid(
     tile_size: Size,
     color: Optional[Color] = None,
     thickness: int = 1,
-    colors: Colors = [],
+    colors: Optional[Colors] = None,
 ) -> None:
     """绘制网格"""
 
@@ -123,13 +124,13 @@ def grid(
     colors1 = itertools.cycle([color] if color else colors)
     for x in range(0, int(canvas_size.width), int(tile_size.width)):
         color1 = next(colors1)
-        p1 = Point(x, 0)
-        p2 = Point(x, canvas_size.height)
+        p1 = Point.new(x, 0)
+        p2 = Point.new(x, canvas_size.height)
         line(canvas, p1, p2, color1, thickness)
 
     colors1 = itertools.cycle([color] if color else colors)
     for y in range(0, int(canvas_size.height), int(tile_size.height)):
         color1 = next(colors1)
-        p1 = Point(0, y)
-        p2 = Point(canvas_size.width, y)
+        p1 = Point.new(0, y)
+        p2 = Point.new(canvas_size.width, y)
         line(canvas, p1, p2, color1, thickness)

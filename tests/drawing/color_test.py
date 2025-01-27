@@ -2,18 +2,18 @@ from jvi.drawing.color import *
 
 
 def test_rgb() -> None:
-    c = Color(0, 0, 0)
+    c = Color.new(0, 0, 0)
     assert c == BLACK
 
-    r = Color(255, 0, 0)
+    r = Color.new(255, 0, 0)
     assert r == RED
 
 
 def test_as_int() -> None:
-    c = Color(0, 0, 0)
+    c = Color.new(0, 0, 0)
     assert c.as_int() == 0
 
-    r = Color(1, 2, 3)
+    r = Color.new(1, 2, 3)
     assert r.as_int() == 0x010203
 
 
