@@ -5,7 +5,7 @@ from tests.consts import ASSETS_DIR, LENA_PATH, LENA_SIZE
 
 def test_load_image() -> None:
     file = LENA_PATH
-    #file = "/data/site-c/dates/2024-11-08/image/1_0_14-57-20.003.jpg"
+    # file = "/data/site-c/dates/2024-11-08/image/1_0_14-57-20.003.jpg"
     image = ImageNda.load(file)
     assert image.size() == LENA_SIZE
     print(image.size())

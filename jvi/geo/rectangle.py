@@ -20,29 +20,34 @@ class Rect(BaseModel):
     height: float = 0
 
     @classmethod
+    def new(cls, x: float, y: float, width: float, height: float) -> Self:
+        """长方形-构造函数"""
+        return Rect(x=x, y=y, width=width, height=height)
+
+    @classmethod
     def zero(cls) -> Self:
         """长方形-空"""
-        return Rect(0, 0, 0, 0)
+        return Rect.new(0, 0, 0, 0)
 
     @classmethod
     def one(cls) -> Self:
         """长方形-归一化全图"""
-        return Rect(0.0, 0.0, 1.0, 1.0)
+        return Rect.new(0.0, 0.0, 1.0, 1.0)
 
     @classmethod
     def from_size(cls, s: Size) -> Self:
         """长方形-以Size构建"""
-        return Rect(0, 0, s.width, s.height)
+        return Rect.new(0, 0, s.width, s.height)
 
     @classmethod
     def from_ps(cls, p: Point, s: Size) -> Self:
         """长方形-以左上角和尺寸构建"""
-        return Rect(p.x, p.y, s.width, s.height)
+        return Rect(x=p.x, y=p.y, width=s.width, height=s.height)
 
     @classmethod
     def from_ltrb(cls, p1: Point, p2: Point) -> Self:
         """长方形-以左上右下两点构建"""
-        return Rect(p1.x, p1.y, p2.x - p1.x, p2.y - p1.y)
+        return Rect.new(p1.x, p1.y, p2.x - p1.x, p2.y - p1.y)
 
     @classmethod
     def from_cs(cls, center: Point, size: Size) -> Self:
@@ -52,7 +57,9 @@ class Rect(BaseModel):
     @classmethod
     def from_cs_list(cls, cx: float, cy: float, width: float, height: float) -> Self:
         """长方形-以中心坐标+尺寸构建"""
-        return Rect(to_zero(cx - width / 2), to_zero(cy - height / 2), width, height)
+        return Rect.new(
+            to_zero(cx - width / 2), to_zero(cy - height / 2), width, height
+        )
 
     @classmethod
     def from_oi(cls, outer: Size, inner: Size) -> Self:
@@ -76,7 +83,7 @@ class Rect(BaseModel):
     @classmethod
     def from_ltrb_list(cls, ll: list) -> Self:
         """长方形-以左上右下两点坐标列表构建，即：[x1, y1, x2, y2]"""
-        return Rect(ll[0], ll[1], ll[2] - ll[0], ll[3] - ll[1])
+        return Rect.new(ll[0], ll[1], ll[2] - ll[0], ll[3] - ll[1])
 
     @classmethod
     def try_bounding(cls, points: Points) -> Option[Self]:
@@ -111,7 +118,7 @@ class Rect(BaseModel):
 
     def size(self) -> Size:
         """获取尺寸"""
-        return Size(self.width, self.height)
+        return Size(width=self.width, height=self.height)
 
     def area(self) -> Real:
         """获取面积"""
@@ -270,9 +277,9 @@ class Rect(BaseModel):
         p = r.rb()
         rb = self.rb()
         return (
-                self.contains_point(r.lt())
-                and self.x <= p.x <= rb.x
-                and self.y <= p.y <= rb.y
+            self.contains_point(r.lt())
+            and self.x <= p.x <= rb.x
+            and self.y <= p.y <= rb.y
         )
 
     def contains(self, v: Any) -> bool:
@@ -306,11 +313,11 @@ class Rect(BaseModel):
         return Rect.from_ltrb_list([x1, y1, x2, y2])
 
     def to_tiles(
-            self,
-            cols: int = 0,
-            rows: int = 0,
-            size: Size = Size(),
-            need_round: bool = False,
+        self,
+        cols: int = 0,
+        rows: int = 0,
+        size: Size = Size(),
+        need_round: bool = False,
     ) -> list[Self]:
         """把长方形切成瓦片"""
         assert (not cols) == (not rows)  # col/row 存在性一致
@@ -329,7 +336,7 @@ class Rect(BaseModel):
         rs = []
         for y in range(rows):
             for x in range(cols):
-                r = Rect(self.x + x * dx, self.y + y * dy, dx, dy)
+                r = Rect(x=self.x + x * dx, y=self.y + y * dy, width=dx, height=dy)
                 if need_round:
                     r.round_me()
                 rs.append(r)
@@ -341,7 +348,7 @@ class Rect(BaseModel):
         assert not size.is_normalized()
         w = align_down(int(self.width), int(size.width))
         h = align_down(int(self.height), int(size.height))
-        r = Rect.from_cs(self.center(), Size(w, h))
+        r = Rect.from_cs(self.center(), Size(width=w, height=h))
         return r.to_tiles(size=size)
 
 
@@ -370,7 +377,7 @@ def center_tile_rect(size: Size, tile_side: int, row: int, col: int) -> Rect:
     x = (size.width - col * tile_side) / 2
     y = (size.height - row * tile_side) / 2
 
-    return Rect(x, y, col * tile_side, row * tile_side)
+    return Rect(x=x, y=y, width=col * tile_side, height=row * tile_side)
 
 
 def point_trans(p: Point, r: Rect) -> Point:

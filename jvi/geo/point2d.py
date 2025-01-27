@@ -19,6 +19,10 @@ class Point(BaseModel):
     y: float = 0
 
     @classmethod
+    def new(cls, x: float, y: float) -> Self:
+        return Point(x=x, y=y)
+
+    @classmethod
     def zero(cls) -> Self:
         return Point()
 

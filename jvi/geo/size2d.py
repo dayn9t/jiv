@@ -15,6 +15,11 @@ class Size(BaseModel):
     width: float = 0
     height: float = 0
 
+    @classmethod
+    def new(cls, width: float, height: float) -> Self:
+        """长方形-构造函数"""
+        return Size(width=width, height=height)
+
     def size(self) -> Self:
         """实现ISize2D"""
         return self
