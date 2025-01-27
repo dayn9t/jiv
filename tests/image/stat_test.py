@@ -1,16 +1,13 @@
-from pathlib import Path
-
 from jvi.drawing.color import RED
-from jvi.geo.size2d import Size
+from jvi.geo.size2d import SIZE_IM
 from jvi.image.proc import to_gray
 from jvi.image.stat import *
 from jvi.image.trace import trace_image
-
-LENA = "/home/jiang/py/jvi/assets/lena.jpg"
+from tests.consts import LENA_PATH, LENA_SIZE
 
 
 def demo_value_map() -> None:
-    im0 = ImageNda.load(LENA)
+    im0 = ImageNda.load(LENA_PATH)
     trace_image(im0)
     im1 = to_gray(im0)
     trace_image(im1)
@@ -29,8 +26,8 @@ def test_show() -> None:
 
 def test_hue_hist() -> None:
     """色度直方图测试"""
-    im0 = ImageNda.load(LENA)
-    assert im0.size() == Size(240, 224)
+    im0 = ImageNda.load(LENA_PATH)
+    assert im0.size() == LENA_SIZE
     bins = 32
     hist, edge = hue_hist(im0, bins)
     assert hist.shape == (bins,)
@@ -43,7 +40,7 @@ def test_hue_hist() -> None:
 
 def test_dist_vector() -> None:
     """色度直方图测试"""
-    im = ImageNda(Size(224, 224), color=RED)
+    im = ImageNda(SIZE_IM, color=RED)
 
     bins = 4
     v1 = hist_vector(im, bins)
@@ -59,7 +56,7 @@ def test_dist_vector() -> None:
 def demo_hsv() -> None:
     """测试 HSV 中色度变化的影响"""
 
-    im0 = ImageNda.load(LENA)
+    im0 = ImageNda.load(LENA_PATH)
     ims = []
     for i in range(4):
         hsv = cv2.cvtColor(im0.data(), cv2.COLOR_BGR2HSV)

@@ -2,11 +2,12 @@ from jvi.drawing.color import random_color
 from jvi.drawing.shape import polylines
 from jvi.image.struct import *
 from jvi.image.trace import trace_image
+from tests.consts import LENA_PATH
 
 
 def show_mask_boxes() -> None:
-    f = "/data/site-a/samples/label/001_0001.png"
-    im_c1 = ImageNda.load(f)
+    f = LENA_PATH
+    im_c1 = ImageNda.load(f, cv2.IMREAD_GRAYSCALE)
     im_c3 = ImageNda.load(f, 1)
     print(im_c1.shape())
     print(im_c3.shape())

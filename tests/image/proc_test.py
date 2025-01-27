@@ -4,14 +4,14 @@ from jvi.geo.size2d import SIZE_VGA
 from jvi.image.proc import *
 from jvi.image.trace import trace_image
 
-SIZE = Size(64, 32)
+SIZE = Size.new(64, 32)
 
 
 def test_resize() -> None:
-    s1 = Size(10, 10)
-    s2 = Size(20, 20)
-    s3 = Size(30, 30)
-    s23 = Size(20, 30)
+    s1 = Size.new(10, 10)
+    s2 = Size.new(20, 20)
+    s3 = Size.new(30, 30)
+    s23 = Size.new(20, 30)
 
     src = ImageNda(s1)
 
@@ -31,27 +31,27 @@ def test_resize() -> None:
 
 
 def test_resize_to_box() -> None:
-    im48 = ImageNda(Size(4, 8))
-    im84 = ImageNda(Size(8, 4))
-    im66 = ImageNda(Size(6, 6), color=RED)
-    im44 = ImageNda(Size(4, 4), color=RED)
+    im48 = ImageNda(Size.new(4, 8))
+    im84 = ImageNda(Size.new(8, 4))
+    im66 = ImageNda(Size.new(6, 6), color=RED)
+    im44 = ImageNda(Size.new(4, 4), color=RED)
 
     resize_to_box(im66, im48)
     resize_to_box(im66, im84)
-    r1 = im48.roi(Rect(0, 2, 4, 4))
-    r2 = im84.roi(Rect(2, 0, 4, 4))
+    r1 = im48.roi(Rect.new(0, 2, 4, 4))
+    r2 = im84.roi(Rect.new(2, 0, 4, 4))
     assert r1 == im44
     assert r2 == im44
 
     r1.set_to(BLACK)
     r2.set_to(BLACK)
-    assert im48 == ImageNda(Size(4, 8))
-    assert im84 == ImageNda(Size(8, 4))
+    assert im48 == ImageNda(Size.new(4, 8))
+    assert im84 == ImageNda(Size.new(8, 4))
 
 
 def test_combine() -> None:
     # 测试相同尺寸的
-    size = Size(32, 24)
+    size = Size.new(32, 24)
     ims1 = [ImageNda(size, color=c) for c in COLORS7]
     dst = tile(ims1)
     # trace_image(dst)
@@ -96,7 +96,7 @@ def test_alpha_blend() -> None:
 
 def show_get_roi_image() -> None:
     im = ImageNda(SIZE_VGA, color=RED)
-    region = [Point(), Point(100, 300), Point(300, 100)]
+    region = [Point(), Point.new(100, 300), Point.new(300, 100)]
     im2 = get_roi_image(im, region)
     trace_image(im2)
 
@@ -105,7 +105,7 @@ def test_threshold() -> None:
     data = np.array([[0, 1, 2]]).astype(np.uint8)
     src = ImageNda(data=data)
     assert src.channel_num() == 1
-    assert src.size() == Size(3, 1)
+    assert src.size() == Size.new(3, 1)
 
     data2 = np.array([[0, 0, 255]]).astype(np.uint8)
     dst = threshold(src, 1)

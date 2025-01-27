@@ -1,11 +1,12 @@
 from typing import Optional, Generic
 
+from pydantic import BaseModel
+
 from jvi.geo.gp import *
 from jvi.geo.rectangle import Rect
 
 
-@dataclass
-class Size1:
+class Size1(BaseModel):
     width: int
     height: int
 
@@ -17,7 +18,7 @@ class Size1:
 class Foo:
     @staticmethod
     def size() -> ISize2D:
-        return Size1(0, 0)
+        return Size1(width=0, height=0)
 
 
 def test_size() -> None:

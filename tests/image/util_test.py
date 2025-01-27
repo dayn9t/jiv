@@ -1,7 +1,7 @@
-from jvi.geo.point2d import Point
 from jvi.geo.size2d import SIZE_VGA
 from jvi.image.trace import trace_image
 from jvi.image.util import *
+from tests.consts import LENA_PATH
 
 
 def test_np_shape() -> None:
@@ -9,7 +9,7 @@ def test_np_shape() -> None:
 
 
 def test_points_to_mat() -> None:
-    ps1 = [Point(1, 2), Point(3, 4), Point(5, 6)]
+    ps1 = [Point.new(1, 2), Point.new(3, 4), Point.new(5, 6)]
     mat1 = points_to_mat(ps1)
     assert mat1.shape == (1, 3, 2)
 
@@ -19,7 +19,7 @@ def test_points_to_mat() -> None:
 
 
 def test_mat_to_points() -> None:
-    ps1 = [Point(1, 2), Point(3, 4), Point(5, 6)]
+    ps1 = [Point.new(1, 2), Point.new(3, 4), Point.new(5, 6)]
     mat1 = points_to_mat(ps1)
     ps2 = mat_to_points(mat1)
     assert ps1 == ps2
@@ -31,7 +31,7 @@ def show_mask_test() -> None:
 
     trace_image(src)
 
-    roi = [Point(0.0, 0.0), Point(0.5, 0.5), Point(0.0, 0.5)]
+    roi = [Point.new(0.0, 0.0), Point.new(0.5, 0.5), Point.new(0.0, 0.5)]
     print("roi0", roi)
     mask = make_mask(size, roi)
     trace_image(mask)
@@ -41,11 +41,11 @@ def show_mask_test() -> None:
 
 
 def show_make_roi_surround() -> None:
-    file = "../../assets/lena.jpg"
+    file = LENA_PATH
     im1 = ImageNda.load(file)
     trace_image(im1)
 
-    roi = Rect(0.25, 0.25, 0.5, 0.5).vertexes()
+    roi = Rect.new(0.25, 0.25, 0.5, 0.5).vertexes()
     make_roi_surround_color(im1, roi, 1)
     trace_image(im1)
 

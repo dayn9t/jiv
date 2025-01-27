@@ -24,7 +24,7 @@ def points_to_mat(roi: Points) -> np.ndarray:
 def mat_to_points(mat: np.ndarray) -> Points:
     """mat转换为点集"""
     mat = mat.reshape(-1, 2)
-    return [Point(p[0], p[1]) for p in mat]
+    return [Point.new(p[0], p[1]) for p in mat]
 
 
 def make_mask(size: Size, roi: Points, mask: Optional[ImageNda] = None) -> ImageNda:

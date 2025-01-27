@@ -1,6 +1,6 @@
 from jvi.drawing.color import COLORS7
 from jvi.image.io import *
-from tests.consts import ASSETS_DIR, LENA_PATH, LENA_SIZE
+from tests.consts import LENA_PATH, LENA_SIZE
 
 
 def test_load_image() -> None:
@@ -12,7 +12,7 @@ def test_load_image() -> None:
 
 
 def test_save_images() -> None:
-    images = [ImageNda(Size(352, 288), color=c) for c in COLORS7]
+    images = [ImageNda(Size.new(352, 288), color=c) for c in COLORS7]
     # exts = ['.mp4', '.gif', '.png', '.webp']
     exts = [".gif", ".png", ".webp"]
     file = Path("/data/scratch/test_save_images")

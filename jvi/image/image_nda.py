@@ -78,7 +78,7 @@ class ImageNda(Image):
 
     def __init__(
         self,
-        size: Size = Size(),
+        size: Size = Size.zero(),
         channel: int = 3,
         shape: Optional[tuple] = None,
         dtype: DType = DType.U8,
@@ -110,12 +110,15 @@ class ImageNda(Image):
         return self._data is not None
 
     def size(self) -> Size:
-        return Size(self._data.shape[1], self._data.shape[0])
+        """获取图像尺寸"""
+        return Size.new(self._data.shape[1], self._data.shape[0])
 
     def channel_num(self) -> int:
+        """获取通道数"""
         return self._data.shape[2] if len(self.shape()) > 2 else 1
 
     def channel_at(self, idx: int) -> Self:
+        """获取图像指定通道"""
         return ImageNda(data=self._data[..., idx])
 
     def channels(self) -> list[Self]:
@@ -123,42 +126,50 @@ class ImageNda(Image):
         return [self.channel_at(i) for i in range(self.channel_num())]
 
     def shape(self) -> Shape3D:
+        """获取图像形状"""
         return self._data.shape
 
     def dtype(self) -> DType:
+        """获取数据类型"""
         return name_map.get(self._data.dtype.name)
 
     def clone(self) -> Self:
+        """克隆图片对象"""
         return ImageNda(data=self._data.copy())
 
     def copy_to(self, other: Self) -> None:
+        """复制数据到目标图像"""
         cv2.copyTo(self._data, None, other.data())
 
     def convert_to(self, other: Self) -> None:
         raise NotImplementedError()
 
     def set_to(self, color: ImageColor) -> None:
+        """设置颜色"""
         if isinstance(color, Color):
             color = color.bgr()
 
-        if isinstance(color, Real):
+        if isinstance(color, int | float):
             assert self.channel_num() == 1
         else:
             assert len(color) == self.channel_num()
         self._data[:] = color
 
     def roi(self, rect: Rect) -> Self:
+        """获取感兴趣区域"""
         rect = rect.clone()
         if rect.is_normalized():
             rect = rect.absolutize(self.size())
         rect.round_me()
         a, b = rect.ltrb()
-        return ImageNda(data=self._data[a.y : b.y, a.x : b.x])
+        return ImageNda(data=self._data[int(a.y) : int(b.y), int(a.x) : int(b.x)])
 
     def data(self) -> np.ndarray:
+        """获取数据"""
         return self._data
 
     def __eq__(self, other: Self) -> bool:
+        """判断是否相等"""
         return (self.data() == other.data()).all()
 
     def to_tiles(self, cols: int, rows: int) -> list[Self]:

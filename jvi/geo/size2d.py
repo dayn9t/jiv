@@ -20,6 +20,11 @@ class Size(BaseModel):
         """长方形-构造函数"""
         return Size(width=width, height=height)
 
+    @classmethod
+    def zero(cls) -> Self:
+        """长方形-构造函数"""
+        return Size()
+
     def size(self) -> Self:
         """实现ISize2D"""
         return self

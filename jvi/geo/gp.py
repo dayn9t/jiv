@@ -1,4 +1,3 @@
-from dataclasses import dataclass
 from math import sqrt
 from typing import Protocol, TypeVar, runtime_checkable
 
@@ -66,13 +65,3 @@ def dist_tuple(p1: tuple[float, float], p2: tuple[float, float]) -> float:
     x1, y1 = p1
     x2, y2 = p2
     return sqrt((x1 - x2) ** 2 + (y1 - y2) ** 2)
-
-
-if __name__ == "__main__":
-
-    @dataclass
-    class P1:
-        x: int
-        y: int
-
-    p = P1(0, 1)
