@@ -171,7 +171,7 @@ class PolylinesWin(ImageWin):
 
 
 def main() -> None:
-    file = '../../static/black_flower.jpg'
+    file = '../../assets/black_flower.jpg'
     image = ImageNda.load(file)
     win = PolylinesWin(file, Size(640, 640))
     win.set_background(image)

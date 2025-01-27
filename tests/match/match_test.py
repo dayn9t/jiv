@@ -5,7 +5,7 @@ from jvi.match.match import *
 
 
 def demo2() -> None:
-    files = sorted(Path('../../static/images').glob('*.jpg'))
+    files = sorted(Path('../../assets/images').glob('*.jpg'))
 
     print(files)
 
@@ -31,7 +31,7 @@ def demo2() -> None:
 
 
 def show_demo3() -> None:
-    files = sorted(Path('../../static/images').glob('*.jpg'))
+    files = sorted(Path('../../assets/images').glob('*.jpg'))
     params = ImageMatchParams(256, 10, 0.7, Size(640, 360))
     matcher = ImageMatcher(params)
 

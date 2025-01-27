@@ -41,7 +41,7 @@ def show_mask_test() -> None:
 
 
 def show_make_roi_surround() -> None:
-    file = '../../static/lena.jpg'
+    file = '../../assets/lena.jpg'
     im1 = ImageNda.load(file)
     trace_image(im1)
 
