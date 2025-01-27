@@ -5,8 +5,9 @@ from tests.consts import BLACK_FLOWER_PATH
 
 
 def main() -> None:
-
-    image = ImageNda.load(BLACK_FLOWER_PATH)
+    file = "/data/site-c/dates/2024-11-08/image/1_0_14-57-20.003.jpg"
+    #file = BLACK_FLOWER_PATH
+    image = ImageNda.load(file)
     win = PolylinesWin("win1", Size(640, 640))
     win.set_background(image)
 

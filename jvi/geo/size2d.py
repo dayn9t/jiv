@@ -1,16 +1,15 @@
 import re
 from copy import copy
-from dataclasses import dataclass
 from typing import Optional, Final, Self
 
 from jcx.m.number import real_2d, Real1_2D, Real
+from pydantic import BaseModel
 
 from jvi.geo import is_normalized
 from jvi.geo.point2d import Points, Point
 
 
-@dataclass
-class Size:
+class Size(BaseModel):
     """二维尺寸"""
 
     width: float = 0
@@ -137,19 +136,19 @@ class Size:
 
     def __mul__(self, s: Self) -> Self:
         """尺寸相乘"""
-        return Size(self.width * s.width, self.height * s.height)
+        return Size(width=self.width * s.width, height=self.height * s.height)
 
     def __truediv__(self, s: Self) -> Self:
         """尺寸相除"""
-        return Size(self.width / s.width, self.height / s.height)
+        return Size(width=self.width / s.width, height=self.height / s.height)
 
     def __or__(self, s: Self) -> Self:
         """尺寸并集"""
-        return Size(max(self.width, s.width), max(self.height, s.height))
+        return Size(width=max(self.width, s.width), height=max(self.height, s.height))
 
     def __and__(self, s: Self) -> Self:
         """尺寸并集"""
-        return Size(min(self.width, s.width), min(self.height, s.height))
+        return Size(width=min(self.width, s.width), height=min(self.height, s.height))
 
     def scale_in(self, box_size: Self) -> Self:
         """保证宽高比缩放到指定尺寸以内"""
@@ -170,27 +169,27 @@ def absolutize_points(points: Points, size: Size) -> Points:
 
 # 参考：https://zh.wikipedia.org/wiki/%E6%98%BE%E7%A4%BA%E5%88%86%E8%BE%A8%E7%8E%87%E5%88%97%E8%A1%A8
 
-SIZE_8K: Final = Size(8192, 4320)
-SIZE_8K_UHD: Final = Size(7680, 4320)
-SIZE_DCI_4K: Final = Size(4096, 2160)
-SIZE_4K_UHD: Final = Size(3840, 2160)
-SIZE_3K: Final = Size(2880, 1620)
-SIZE_2K: Final = Size(2048, 1080)
-SIZE_FHD: Final = Size(1920, 1080)
-SIZE_qHD: Final = Size(960, 540)
-SIZE_HD_PLUS: Final = Size(1600, 900)
-SIZE_HD: Final = Size(1280, 720)
-SIZE_nHD: Final = Size(640, 360)
-SIZE_VGA: Final = Size(640, 480)
-SIZE_QVGA: Final = Size(320, 240)
-SIZE_PAL: Final = Size(768, 576)
-SIZE_IM: Final = Size(224, 224)
+SIZE_8K: Final = Size(width=8192, height=4320)
+SIZE_8K_UHD: Final = Size(width=7680, height=4320)
+SIZE_DCI_4K: Final = Size(width=4096, height=2160)
+SIZE_4K_UHD: Final = Size(width=3840, height=2160)
+SIZE_3K: Final = Size(width=2880, height=1620)
+SIZE_2K: Final = Size(width=2048, height=1080)
+SIZE_FHD: Final = Size(width=1920, height=1080)
+SIZE_qHD: Final = Size(width=960, height=540)
+SIZE_HD_PLUS: Final = Size(width=1600, height=900)
+SIZE_HD: Final = Size(width=1280, height=720)
+SIZE_nHD: Final = Size(width=640, height=360)
+SIZE_VGA: Final = Size(width=640, height=480)
+SIZE_QVGA: Final = Size(width=320, height=240)
+SIZE_PAL: Final = Size(width=768, height=576)
+SIZE_IM: Final = Size(width=224, height=224)
 
-SIZE_640: Final = Size(640, 640)
+SIZE_640: Final = Size(width=640, height=640)
 """深度学习检测器常规尺寸"""
-SIZE_720: Final = Size(720, 720)
+SIZE_720: Final = Size(width=720, height=720)
 """深度学习检测器常规尺寸"""
-SIZE_1280: Final = Size(1280, 1280)
+SIZE_1280: Final = Size(width=1280, height=1280)
 """深度学习检测器常规尺寸"""
 
 resolutions: Final = {
