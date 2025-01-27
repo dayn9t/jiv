@@ -158,7 +158,7 @@ class Size(BaseModel):
 
         w = self.width * r
         h = self.height * r
-        return Size(w, h)
+        return Size(width=w, height=h)
 
 
 def absolutize_points(points: Points, size: Size) -> Points:
@@ -223,7 +223,7 @@ def size_parse(s: str) -> Optional[Size]:
     if m:
         w = int(m.groups()[0])
         h = int(m.groups()[1])
-        size = Size(w, h)
+        size = Size(width=w, height=h)
     else:
         size = None
     return size
