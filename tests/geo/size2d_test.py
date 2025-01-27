@@ -56,11 +56,11 @@ def test_scale() -> None:
 
 
 def test_parse() -> None:
-    assert resolutions['FHD'] == Size(1920, 1080)
+    assert resolutions["FHD"] == Size(1920, 1080)
 
-    s0 = size_parse('1920x1080')
+    s0 = size_parse("1920x1080")
     assert s0 == Size(1920, 1080)
-    s1 = size_parse('640X480')
+    s1 = size_parse("640X480")
     assert s1 == Size(640, 480)
 
 

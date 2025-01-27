@@ -30,7 +30,9 @@ def mat_to_points(mat: np.ndarray) -> Points:
 def make_mask(size: Size, roi: Points, mask: Optional[ImageNda] = None) -> ImageNda:
     """制造指定ROI掩码图"""
     shape = (size.height, size.width)
-    if isinstance(mask, ImageNda) and mask.shape() == shape:  # 已经存在尺寸合适mark,则返回
+    if (
+        isinstance(mask, ImageNda) and mask.shape() == shape
+    ):  # 已经存在尺寸合适mark,则返回
         return mask
 
     mask = new_gray(size)
@@ -55,8 +57,12 @@ def make_roi_surround_color(img: ImageNda, roi: Points, channel: int = 0) -> Non
     copy_mask(blue, mask, img)
 
 
-def copy_mask(src: ImageNda, mask: ImageNda, dst: Optional[ImageNda] = None,
-              bg_color: Optional[Color] = None) -> ImageNda:
+def copy_mask(
+    src: ImageNda,
+    mask: ImageNda,
+    dst: Optional[ImageNda] = None,
+    bg_color: Optional[Color] = None,
+) -> ImageNda:
     """根据mask复制"""
     if dst is None or not src.same_shape_type(dst):
         dst = ImageNda.new_as(src, color=bg_color)

@@ -12,6 +12,7 @@ from jvi.geo.point2d import Points, Point
 @dataclass
 class Size:
     """二维尺寸"""
+
     width: float = 0
     height: float = 0
 
@@ -193,21 +194,21 @@ SIZE_1280: Final = Size(1280, 1280)
 """深度学习检测器常规尺寸"""
 
 resolutions: Final = {
-    '8K': SIZE_8K,
-    '8K_UHD': SIZE_8K_UHD,
-    'DCI_4K': SIZE_DCI_4K,
-    '4K_UHD': SIZE_4K_UHD,
-    '3K': SIZE_3K,
-    '2K': SIZE_2K,
-    'FHD': SIZE_FHD,
-    'qHD': SIZE_qHD,
-    'HD+': SIZE_HD_PLUS,
-    'HD': SIZE_HD,
-    'nHD': SIZE_nHD,
-    'VGA': SIZE_VGA,
-    'QVGA': SIZE_QVGA,
-    'PAL': SIZE_PAL,
-    'IM': SIZE_IM,
+    "8K": SIZE_8K,
+    "8K_UHD": SIZE_8K_UHD,
+    "DCI_4K": SIZE_DCI_4K,
+    "4K_UHD": SIZE_4K_UHD,
+    "3K": SIZE_3K,
+    "2K": SIZE_2K,
+    "FHD": SIZE_FHD,
+    "qHD": SIZE_qHD,
+    "HD+": SIZE_HD_PLUS,
+    "HD": SIZE_HD,
+    "nHD": SIZE_nHD,
+    "VGA": SIZE_VGA,
+    "QVGA": SIZE_QVGA,
+    "PAL": SIZE_PAL,
+    "IM": SIZE_IM,
 }
 
 

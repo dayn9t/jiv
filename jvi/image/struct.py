@@ -34,8 +34,13 @@ BoxObjects: TypeAlias = list[BoxObject]
 """盒子目标集定义"""
 
 
-def find_polygons(mask: ImageNda, min_area: float = 0, min_area_ratio: float = 0, epsilon: int = 13,
-                  make_box: bool = False) -> BoxObjects:
+def find_polygons(
+    mask: ImageNda,
+    min_area: float = 0,
+    min_area_ratio: float = 0,
+    epsilon: int = 13,
+    make_box: bool = False,
+) -> BoxObjects:
     """
     图像中获取目标的外包多边形.
 
@@ -62,7 +67,9 @@ def find_polygons(mask: ImageNda, min_area: float = 0, min_area_ratio: float = 0
     assert min_area >= 1
     # print('min_area:', min_area)
 
-    contours, hierarchy = cv2.findContours(mask.data(), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    contours, hierarchy = cv2.findContours(
+        mask.data(), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
+    )
     objects: BoxObjects = []
     for contour in contours:
         area = cv2.contourArea(contour)
@@ -85,6 +92,7 @@ def find_polygons(mask: ImageNda, min_area: float = 0, min_area_ratio: float = 0
 @dataclass
 class OscrParams:
     """多边形"""
+
     color_range: tuple[int, int] = (0, 0)
     """颜色范围, 默认使用OTSU自动阈值(目前全图范围效果不好, 可以实施ROI)"""
     ksize: tuple[int, int] = (7, 7)
@@ -119,9 +127,17 @@ class OscrDetector:
         self._im_gray = to_gray(self._im_color, self._im_gray)
 
         if self._color_range == (0, 0):
-            self._im_bin = threshold(self._im_gray, 0, self._im_bin, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+            self._im_bin = threshold(
+                self._im_gray,
+                0,
+                self._im_bin,
+                255,
+                cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU,
+            )
         else:
-            self._im_bin = threshold_range(self._im_gray, self._color_range, self._im_bin)
+            self._im_bin = threshold_range(
+                self._im_gray, self._color_range, self._im_bin
+            )
         erode(self._im_bin, self._im_bin, self._ksize)
         dilate(self._im_bin, self._im_bin, self._ksize)
 
@@ -136,4 +152,4 @@ class OscrDetector:
         assert self._im_color and self._im_gray and self._im_bin
         for ob in self._objects:
             polylines(self._im_color, ob.polygon, random_color())
-        trace_images([self._im_color, self._im_gray, self._im_bin], 'Infrared')
+        trace_images([self._im_color, self._im_gray, self._im_bin], "Infrared")

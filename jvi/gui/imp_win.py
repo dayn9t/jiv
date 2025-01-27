@@ -22,7 +22,7 @@ class ImpWin(ImageWin):
             if self.points:
                 self.points.pop()
         elif key > 0:
-            print('key:', key)
+            print("key:", key)
 
     def on_draw(self, canvas: ImageNda, _pos: Point):
         color = RED
@@ -33,16 +33,16 @@ class ImpWin(ImageWin):
         # print(flags)
         self.points.append(p)
         if flags & cv2.EVENT_FLAG_CTRLKEY:
-            print('CTRL')
+            print("CTRL")
         if flags & cv2.EVENT_FLAG_ALTKEY:
-            print('ALT')
+            print("ALT")
         if flags & cv2.EVENT_FLAG_SHIFTKEY:
-            print('SHIFT')
+            print("SHIFT")
         # cv2.setWindowTitle()
 
 
 def main():
-    file = './black_flower.jpg'
+    file = "./black_flower.jpg"
     image = ImageNda.load(file)
     size = Size(1280, 720)
     win = ImpWin(file, size)
@@ -53,5 +53,5 @@ def main():
     win.run()
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

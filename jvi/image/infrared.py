@@ -6,12 +6,14 @@ from jcx.sys.fs import StrPath
 from jvi.image.image_nda import ImageNda
 
 
-def map_color(src: ImageNda, colormap: int | np.ndarray, dst: Optional[ImageNda] = None) -> ImageNda:
+def map_color(
+    src: ImageNda, colormap: int | np.ndarray, dst: Optional[ImageNda] = None
+) -> ImageNda:
     """灰度图转换为彩色图"""
     # 参考: https://docs.opencv.org/4.x/d3/d50/group__imgproc__colormap.html
     # assert src.channel_num() == 1, '输入图像必须为灰度图'
     if dst:
-        assert dst.same_size(src), '输出图片必须与输入图片尺寸相同'
+        assert dst.same_size(src), "输出图片必须与输入图片尺寸相同"
     dd = cv2.applyColorMap(src.data(), colormap, dst and dst.data())
     assert isinstance(dd, np.ndarray)
     return ImageNda(data=dd)
@@ -36,13 +38,15 @@ def load_palette_hs(path: StrPath) -> PaletteHS:
     return [(h, s) for h, s in palette.tolist()]
 
 
-def extract_image_ir(palette: PaletteHS, im_src: ImageNda, im_dst: Optional[ImageNda] = None) -> ImageNda:
+def extract_image_ir(
+    palette: PaletteHS, im_src: ImageNda, im_dst: Optional[ImageNda] = None
+) -> ImageNda:
     """利用调色版从伪彩色热图中分类单通道热图"""
     im_dst = im_dst or ImageNda.new_as(im_src, channel=1)  # 同尺寸灰度图
 
-    assert im_src.same_size(im_dst), '图像尺寸不一致'
-    assert im_src.channel_num() == 3, '输入图像必须为BGR格式'
-    assert im_dst.channel_num() == 1, '输入图像必须为单通'
+    assert im_src.same_size(im_dst), "图像尺寸不一致"
+    assert im_src.channel_num() == 3, "输入图像必须为BGR格式"
+    assert im_dst.channel_num() == 1, "输入图像必须为单通"
 
     mat_hsv = cv2.cvtColor(im_src.data(), cv2.COLOR_BGR2HLS_FULL)  # 转成HSV图
     mat_hs = mat_hsv[:, :, 0:2]  # 只取H和S通道
@@ -64,7 +68,7 @@ def extract_image_ir(palette: PaletteHS, im_src: ImageNda, im_dst: Optional[Imag
 
 def to_color(src: ImageNda, dst: Optional[ImageNda] = None) -> ImageNda:
     """灰度图转换为彩色图"""
-    '''
+    """
     
     rainbow_file = JIV_STATIC / 'infrared/rainbow.jpg'
     rainbow = ImageNda.load(rainbow_file)
@@ -82,5 +86,5 @@ def to_color(src: ImageNda, dst: Optional[ImageNda] = None) -> ImageNda:
     trace_images([src, dst], 'Infrared', box_size=Size(1920, 540))
     close_all_windows()
 
-    '''
+    """
     return map_color(src, cv2.COLORMAP_JET, dst)

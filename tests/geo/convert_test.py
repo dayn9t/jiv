@@ -31,11 +31,7 @@ def test_points() -> None:
         assert ps == ps1
 
     # 无效值测试
-    pss = [
-        [[1, 1], "str"],
-        "strs",
-        1
-    ]
+    pss = [[[1, 1], "str"], "strs", 1]
     for ps in pss:
         r = to_points(ps)
         assert r.is_err()

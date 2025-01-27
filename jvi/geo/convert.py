@@ -13,13 +13,13 @@ def to_point(p: Point | Size | list | tuple) -> Result[Point, str]:
         return Ok(Point(p.width, p.height))
     if (isinstance(p, list) or isinstance(p, tuple)) and len(p) == 2:
         return Ok(Point(p[0], p[1]))
-    return Err('[ERR] type %s cannot convert to Point' % type(p))
+    return Err("[ERR] type %s cannot convert to Point" % type(p))
 
 
 def to_points(points: Iterable) -> Result[Points, str]:
     """转换成点集"""
     if not isinstance(points, Iterable):
-        return Err('[ERR] type %s is not iterable' % type(points))
+        return Err("[ERR] type %s is not iterable" % type(points))
     ps = []
     for p in points:
         p = to_point(p)
@@ -37,4 +37,4 @@ def to_size(s: Size | Point | list | tuple) -> Result[Size, str]:
         return Ok(Size(s.x, s.y))
     if (isinstance(s, list) or isinstance(s, tuple)) and len(s) == 2:
         return Ok(Size(s[0], s[1]))
-    return Err('[ERR] type %s cannot convert to Size' % type(s))
+    return Err("[ERR] type %s cannot convert to Size" % type(s))

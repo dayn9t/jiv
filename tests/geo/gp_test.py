@@ -63,19 +63,19 @@ class TreeLike(Protocol):
     value: int
 
     @property
-    def left(self) -> Optional['TreeLike']:
+    def left(self) -> Optional["TreeLike"]:
         return None
 
     @property
-    def right(self) -> Optional['TreeLike']:
+    def right(self) -> Optional["TreeLike"]:
         return None
 
 
 class SimpleTree:
     def __init__(self, value: int) -> None:
         self.value = value
-        self.left: Optional['SimpleTree'] = None
-        self.right: Optional['SimpleTree'] = None
+        self.left: Optional["SimpleTree"] = None
+        self.right: Optional["SimpleTree"] = None
 
 
 def test_tree() -> None:
@@ -88,7 +88,7 @@ def test_gg() -> None:
         m[i] = str(i)
 
 
-T1 = TypeVar('T1')
+T1 = TypeVar("T1")
 
 
 class Stack(Generic[T1]):
@@ -117,7 +117,7 @@ def test_stack() -> None:
 
 
 def test_self() -> None:
-    T = TypeVar('T', bound='Shape')
+    T = TypeVar("T", bound="Shape")
 
     class Shape:
         def set_scale(self: T, scale: float) -> T:
@@ -125,12 +125,12 @@ def test_self() -> None:
             return self
 
     class Circle(Shape):
-        def set_radius(self, r: float) -> 'Circle':
+        def set_radius(self, r: float) -> "Circle":
             self.radius = r
             return self
 
     class Square(Shape):
-        def set_width(self, w: float) -> 'Square':
+        def set_width(self, w: float) -> "Square":
             self.width = w
             return self
 

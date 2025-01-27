@@ -117,12 +117,14 @@ def test_threshold() -> None:
 
 
 def test_laplacian() -> None:
-    a = np.array([
-        [0, 255, 127, 0],
-        [0, 255, 127, 0],
-        [0, 255, 127, 0],
-        [0, 255, 127, 0],
-    ]).astype(np.uint8)
+    a = np.array(
+        [
+            [0, 255, 127, 0],
+            [0, 255, 127, 0],
+            [0, 255, 127, 0],
+            [0, 255, 127, 0],
+        ]
+    ).astype(np.uint8)
     print(a.shape, a.dtype, a)
     lap = cv2.Laplacian(a, cv2.CV_8U)
     print(lap.shape, lap.dtype, lap)
@@ -130,5 +132,5 @@ def test_laplacian() -> None:
     # calc_show_hist(ImageNda(data=lap), 16)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     test_resize()

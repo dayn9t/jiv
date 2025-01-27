@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "jvi"
-version = "0.2.7"
+version = "0.3.1"
 description = ""
 authors = ["dayn9t <>"]
 readme = "README.md"
@@ -31,6 +31,9 @@ pytest = "*"
 mypy = "*"
 pre-commit = "*"
 
+[tool.poetry.group.dev.dependencies]
+black = "*"
+pyinstaller = "*"
 
 [build-system]
 requires = ["poetry-core"]

@@ -58,7 +58,9 @@ class ImageMatcher:
         self.im1 = ImageNda(self.params.size)
         self.im2 = ImageNda(self.params.size)
 
-    def match(self, image1: ImageNda, image2: ImageNda, match_im: Optional[ImageNda] = None) -> float:
+    def match(
+        self, image1: ImageNda, image2: ImageNda, match_im: Optional[ImageNda] = None
+    ) -> float:
         """匹配两幅图像，获取平均匹配距离(相对)"""
         size = self.params.size
         resize(image1, self.im1)
@@ -72,7 +74,7 @@ class ImageMatcher:
         except cv2.error:
             # 因为图像内容突变或平坦触发异常，暂时无解
             # 参考：http://5.9.10.113/66064786/opencv-python-sift-crashing
-            logger.error('flann.knnMatch error')
+            logger.error("flann.knnMatch error")
             return 0
 
         good_matches = self.get_good_matches(matches)
@@ -93,18 +95,29 @@ class ImageMatcher:
                 good_matches.append([m])
         return good_matches
 
-    def draw_match_image(self, dist: float, good: DMatches, kp1: KeyPoints, kp2: KeyPoints,
-                         match_im: ImageNda, size: Size) -> None:
+    def draw_match_image(
+        self,
+        dist: float,
+        good: DMatches,
+        kp1: KeyPoints,
+        kp2: KeyPoints,
+        match_im: ImageNda,
+        size: Size,
+    ) -> None:
         """画出匹配图, 用于调试"""
         out_size = match_im.size()
         in_size = size.scale((2, 1))
         r = Rect.from_oi(out_size, in_size)
         img_center = match_im.roi(r)
-        cv2.drawMatchesKnn(self.im1.data(), kp1, self.im2.data(), kp2, good, img_center.data())
-        label = 'matches=%d dist=%d' % (len(good), dist)
+        cv2.drawMatchesKnn(
+            self.im1.data(), kp1, self.im2.data(), kp2, good, img_center.data()
+        )
+        label = "matches=%d dist=%d" % (len(good), dist)
         cv2.putText(match_im.data(), label, (8, 16), 0, 0.5, LIME.bgr())
 
-    def match_dist(self, good_matches: DMatchMat, kp1: KeyPoints, kp2: KeyPoints, max_dist: float) -> float:
+    def match_dist(
+        self, good_matches: DMatchMat, kp1: KeyPoints, kp2: KeyPoints, max_dist: float
+    ) -> float:
         """计算良好匹配的距离"""
         dist = max_dist
         if len(good_matches) > self.params.min_match_count:
@@ -116,7 +129,9 @@ class ImageMatcher:
             dist = dists[len(dists) // 2]  # 取中位数作为距离
         return dist
 
-    def match_tiles(self, image1: ImageNda, image2: ImageNda, tiles: Rects) -> list[float]:
+    def match_tiles(
+        self, image1: ImageNda, image2: ImageNda, tiles: Rects
+    ) -> list[float]:
         """按瓦片区域分块匹配"""
 
         dists = []

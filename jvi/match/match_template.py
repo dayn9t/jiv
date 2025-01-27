@@ -23,13 +23,13 @@ def find_template(src: np.ndarray, templ: np.ndarray) -> tuple[Point, float]:
     w = templ.shape[1]
     h_max = src.shape[0] - h + 1
     w_max = src.shape[1] - w + 1
-    var_min = float('inf')
+    var_min = float("inf")
     pos = Point(0, 0)
     for y in range(h_max + 1):
         # if y % 100 == 0:
-        print('搜索行：', y)
+        print("搜索行：", y)
         for x in range(w_max + 1):
-            print('搜索列：', x, var_min)
+            print("搜索列：", x, var_min)
             r = Rect(x, y, w, h)
             roi = ndarray_rect(src, r)
             v = np.var(roi - templ)
@@ -67,7 +67,7 @@ def find_template_tile(src: np.ndarray, templ: np.ndarray) -> tuple[Point, float
     rect = Rect.from_size(ndarray_size(src))
     size = ndarray_size(templ)
 
-    var_min = float('inf')
+    var_min = float("inf")
     pos = Point(0, 0)
     rects = rect.to_tiles(size=size, need_round=True)
     for r in rects:
@@ -88,12 +88,12 @@ def find_template_test():
     temp = np.ones([2, 2, 1], dtype=uint8)
     temp[1, 1] = 11
 
-    print('img:', img)
-    print('temp:', temp)
+    print("img:", img)
+    print("temp:", temp)
 
     p, v = find_template2(img, temp)
     print(p, v)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     find_template_test()

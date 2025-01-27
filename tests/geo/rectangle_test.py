@@ -55,7 +55,7 @@ def test_rect_normalize() -> None:
     print(r3)
     print(r1)
     r4 = Rect.from_ltrb(Point(0, 0), Point(1, 1))
-    print('r4:', r4)
+    print("r4:", r4)
 
 
 def test_to_tiles() -> None:

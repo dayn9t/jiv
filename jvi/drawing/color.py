@@ -12,8 +12,8 @@ class Color(BaseModel):
     @classmethod
     def try_parse(cls, name: str) -> Optional[Self]:
         """从颜色名称或者#RGB建立颜色"""
-        if name.startswith('#'):
-            s = name.replace('#', '0x')
+        if name.startswith("#"):
+            s = name.replace("#", "0x")
             i = int(s, 16)
             b = i % 256
             i = i // 256
@@ -21,14 +21,14 @@ class Color(BaseModel):
             r = i // 256
             return Color.new(r, g, b)
         else:
-            name = name.upper().replace(' ', '_')
+            name = name.upper().replace(" ", "_")
             return colors.get(name, None)
 
     @classmethod
     def parse(cls, name: str) -> Self:
         """从颜色名称或者#RGB建立颜色"""
         c = cls.try_parse(name)
-        assert c, f'Invalid color: {name}'
+        assert c, f"Invalid color: {name}"
         return c
 
     @classmethod
@@ -352,8 +352,24 @@ YOLO_GRAY: Final = Color.new(114, 114, 114)  # /opt/ias/env/lib/yolo5/utils/gene
 COLORS7: Final = [RED, ORANGE, YELLOW, GREEN, CYAN, BLUE, PURPLE]
 """七色"""
 
-W3C16: Final = [BLACK, GREEN, SILVER, LIME, GRAY, OLIVE, WHITE, YELLOW,
-                MAROON, NAVY, RED, BLUE, PURPLE, TEAL, FUCHSIA, AQUA]
+W3C16: Final = [
+    BLACK,
+    GREEN,
+    SILVER,
+    LIME,
+    GRAY,
+    OLIVE,
+    WHITE,
+    YELLOW,
+    MAROON,
+    NAVY,
+    RED,
+    BLUE,
+    PURPLE,
+    TEAL,
+    FUCHSIA,
+    AQUA,
+]
 """W3C16色"""
 
 

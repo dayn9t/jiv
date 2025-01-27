@@ -12,12 +12,13 @@ Protocol问题:
 - 提供的函数体无意义, 不能作为缺省实现
 """
 
-T = TypeVar('T', int, float)
+T = TypeVar("T", int, float)
 
 
 @runtime_checkable
 class ISize2D(Protocol):
     """二维尺寸类型协议"""
+
     width: T
     height: T
 
@@ -45,7 +46,7 @@ def area(s: ISize2D | IHasSize2D) -> Real:
         return size_area(s)
     elif isinstance(s, IHasSize2D):
         return size_area(s.size())
-    raise 'Invalid type'
+    raise "Invalid type"
 
 
 def same_size(s1: IHasSize2D, s2: IHasSize2D) -> bool:
@@ -67,11 +68,11 @@ def dist_tuple(p1: tuple[float, float], p2: tuple[float, float]) -> float:
     return sqrt((x1 - x2) ** 2 + (y1 - y2) ** 2)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
+
     @dataclass
     class P1:
         x: int
         y: int
-
 
     p = P1(0, 1)

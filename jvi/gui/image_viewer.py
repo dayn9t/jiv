@@ -11,7 +11,8 @@ from jvi.image.image_nda import ImageNda
 @dataclass
 class ImageRecord:
     """传感器参数"""
-    file: str = ''
+
+    file: str = ""
     image: Optional[ImageNda] = None
 
 
@@ -20,12 +21,7 @@ class ImageViewer(ImageWin):
 
     def __init__(self, title: str, size: Size = SIZE_HD):
         super().__init__(title, size)
-        self.key_tab = {
-            ord("a"): -1,
-            ord("d"): 1,
-            ord("w"): 10,
-            ord("s"): -10
-        }
+        self.key_tab = {ord("a"): -1, ord("d"): 1, ord("w"): 10, ord("s"): -10}
         self._src_dir = None  # 派生类使用
         self._index = 0
         self._pre_index = -1

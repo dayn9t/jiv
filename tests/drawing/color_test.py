@@ -24,7 +24,7 @@ def test_parse() -> None:
     assert c == CORAL
     print(c)
 
-    name = 'dark SALMON'
+    name = "dark SALMON"
     c = Color.parse(name)
     assert c == DARK_SALMON
     print(c)

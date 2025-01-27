@@ -6,8 +6,13 @@ from jvi.image.image_nda import ImageNda, ImageNdas
 from jvi.image.proc import tile
 
 
-def trace_image(image: ImageNda, title: Optional[str] = None, delay: int = 0, box_size: Optional[Size] = None,
-                auto_close: bool = True) -> tuple[int, ImageNda]:
+def trace_image(
+    image: ImageNda,
+    title: Optional[str] = None,
+    delay: int = 0,
+    box_size: Optional[Size] = None,
+    auto_close: bool = True,
+) -> tuple[int, ImageNda]:
     """跟踪显示图片，自动缩放"""
     assert isinstance(image, ImageNda)
 
@@ -26,8 +31,13 @@ def trace_image(image: ImageNda, title: Optional[str] = None, delay: int = 0, bo
     return key, ImageNda(data=img_dst)
 
 
-def trace_images(images: ImageNdas, title: Optional[str] = None, delay: int = 0, box_size: Size = Size(),
-                 auto_close: bool = True) -> tuple[int, ImageNda]:
+def trace_images(
+    images: ImageNdas,
+    title: Optional[str] = None,
+    delay: int = 0,
+    box_size: Size = Size(),
+    auto_close: bool = True,
+) -> tuple[int, ImageNda]:
     """跟踪显示多张图片(并列)"""
     image = tile(images, box_size=box_size)
     return trace_image(image, title, delay, box_size, auto_close)

@@ -10,10 +10,25 @@ from jvi.image.image_nda import ImageNda
 from typing import Optional
 
 
-def put_text(canvas: ImageNda, text: str, left_bottom: Point, color: Color, thickness: int = 1,
-             scale: float = 0.7) -> None:
+def put_text(
+    canvas: ImageNda,
+    text: str,
+    left_bottom: Point,
+    color: Color,
+    thickness: int = 1,
+    scale: float = 0.7,
+) -> None:
     """显示文字"""
-    cv2.putText(canvas.data(), text, left_bottom.to_tuple_int(), 0, scale, color.bgr(), thickness, lineType=cv2.LINE_AA)
+    cv2.putText(
+        canvas.data(),
+        text,
+        left_bottom.to_tuple_int(),
+        0,
+        scale,
+        color.bgr(),
+        thickness,
+        lineType=cv2.LINE_AA,
+    )
 
 
 def rectangle(canvas: ImageNda, rect: Rect, color: Color, thickness: int = 1) -> None:
@@ -41,7 +56,9 @@ def in_polygon(p: Point, polygon: Points) -> int:
     return cv2.pointPolygonTest(contour, (p.x, p.y), False)
 
 
-def line(canvas: ImageNda, p1: Point, p2: Point, color: Color, thickness: int = 1) -> None:
+def line(
+    canvas: ImageNda, p1: Point, p2: Point, color: Color, thickness: int = 1
+) -> None:
     """绘制直线"""
     canvas_size = canvas.size()
     if p1.is_normalized():
@@ -49,10 +66,14 @@ def line(canvas: ImageNda, p1: Point, p2: Point, color: Color, thickness: int = 
     if p2.is_normalized():
         p2 = p2.absolutize(canvas_size)
 
-    cv2.line(canvas.data(), p1.to_tuple_int(), p2.to_tuple_int(), color.bgr(), thickness)
+    cv2.line(
+        canvas.data(), p1.to_tuple_int(), p2.to_tuple_int(), color.bgr(), thickness
+    )
 
 
-def polylines(canvas: ImageNda, points: Points, color: Color, thickness: int = 1) -> None:
+def polylines(
+    canvas: ImageNda, points: Points, color: Color, thickness: int = 1
+) -> None:
     """绘制多边形"""
 
     if array_is_normalized(points):
@@ -65,7 +86,9 @@ def polylines(canvas: ImageNda, points: Points, color: Color, thickness: int = 1
 # [opencv-python3 | cv2.findContours()检测图像中物体轮廓](https://blog.csdn.net/Just_do_myself/article/details/124215020)
 
 
-def cross(canvas: ImageNda, center: Point, radius: int, color: Color, thickness: int = 1) -> None:
+def cross(
+    canvas: ImageNda, center: Point, radius: int, color: Color, thickness: int = 1
+) -> None:
     """绘制十字"""
 
     if center.is_normalized():
@@ -73,15 +96,24 @@ def cross(canvas: ImageNda, center: Point, radius: int, color: Color, thickness:
 
     p1 = center + Point(-radius, 0)
     p2 = center + Point(radius, 0)
-    cv2.line(canvas.data(), p1.to_tuple_int(), p2.to_tuple_int(), color.bgr(), thickness)
+    cv2.line(
+        canvas.data(), p1.to_tuple_int(), p2.to_tuple_int(), color.bgr(), thickness
+    )
 
     p1 = center + Point(0, -radius)
     p2 = center + Point(0, radius)
-    cv2.line(canvas.data(), p1.to_tuple_int(), p2.to_tuple_int(), color.bgr(), thickness)
+    cv2.line(
+        canvas.data(), p1.to_tuple_int(), p2.to_tuple_int(), color.bgr(), thickness
+    )
 
 
-def grid(canvas: ImageNda, tile_size: Size, color: Optional[Color] = None, thickness: int = 1,
-         colors: Colors = []) -> None:
+def grid(
+    canvas: ImageNda,
+    tile_size: Size,
+    color: Optional[Color] = None,
+    thickness: int = 1,
+    colors: Colors = [],
+) -> None:
     """绘制网格"""
 
     canvas_size = canvas.size()

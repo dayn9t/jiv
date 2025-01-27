@@ -67,7 +67,12 @@ class Rect:
 
     def cs_list(self) -> list[Real]:
         """获取中心+尺寸"""
-        return [self.x + self.width / 2, self.y + self.height / 2, self.width, self.height]
+        return [
+            self.x + self.width / 2,
+            self.y + self.height / 2,
+            self.width,
+            self.height,
+        ]
 
     @classmethod
     def from_ltrb_list(cls, ll: list) -> Self:
@@ -265,7 +270,11 @@ class Rect:
         """判定矩形是否包含矩形"""
         p = r.rb()
         rb = self.rb()
-        return self.contains_point(r.lt()) and self.x <= p.x <= rb.x and self.y <= p.y <= rb.y
+        return (
+            self.contains_point(r.lt())
+            and self.x <= p.x <= rb.x
+            and self.y <= p.y <= rb.y
+        )
 
     def contains(self, v: Any) -> bool:
         """判定矩形是否包含对象"""
@@ -297,8 +306,13 @@ class Rect:
 
         return Rect.from_ltrb_list([x1, y1, x2, y2])
 
-    def to_tiles(self, cols: int = 0, rows: int = 0, size: Size = Size(), need_round: bool = False) \
-            -> list[Self]:
+    def to_tiles(
+        self,
+        cols: int = 0,
+        rows: int = 0,
+        size: Size = Size(),
+        need_round: bool = False,
+    ) -> list[Self]:
         """把长方形切成瓦片"""
         assert (not cols) == (not rows)  # col/row 存在性一致
         assert (not cols) != (not size)  # col/size 存在性不同
@@ -352,7 +366,7 @@ def letterbox(src: Size, dst: Size) -> Rect:
 
 
 def center_tile_rect(size: Size, tile_side: int, row: int, col: int) -> Rect:
-    """"计算瓦片所在矩形区域"""
+    """ "计算瓦片所在矩形区域"""
 
     x = (size.width - col * tile_side) / 2
     y = (size.height - row * tile_side) / 2
@@ -379,7 +393,7 @@ def random_point(range_: Size | Rect) -> Point:
     elif isinstance(range_, Rect):
         r = range_
     else:
-        raise 'Invalid range type'
+        raise "Invalid range type"
     x = uniform(r.x, r.right())
     y = uniform(r.y, r.bottom())
     return Point(x=x, y=y)

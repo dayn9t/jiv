@@ -20,22 +20,22 @@ from jvi.image.trace import trace_image
 IR_ROI: Final = Rect(x=396.0, y=140.0, width=1060, height=800)
 """红外ROI"""
 
-epilog = '''
+epilog = """
 Examples:
 
     jvi-infrared src.png
     
-'''
+"""
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description='红外图片处理工具', epilog=epilog)
-    parser.add_argument('image_file', type=Path, help='来源图片')
-    parser.add_argument('-e', '--exp', type=str, default='.jpg', help='图片文件扩展名')
-    parser.add_argument('-v', '--verbose', action='store_true', help='显示详细信息')
+    parser = argparse.ArgumentParser(description="红外图片处理工具", epilog=epilog)
+    parser.add_argument("image_file", type=Path, help="来源图片")
+    parser.add_argument("-e", "--exp", type=str, default=".jpg", help="图片文件扩展名")
+    parser.add_argument("-v", "--verbose", action="store_true", help="显示详细信息")
     opt = parser.parse_args()
 
-    assert opt.image_file.exists(), f'图片文件不存在: {opt.image_file}'
+    assert opt.image_file.exists(), f"图片文件不存在: {opt.image_file}"
 
     image = ImageNda.load(opt.image_file, cv2.IMREAD_COLOR)
 
@@ -45,7 +45,7 @@ def main() -> None:
 
     objects = detector.detect(image)
 
-    image1 = ImageNda.load('/data/scratch/a.jpg', cv2.IMREAD_COLOR)
+    image1 = ImageNda.load("/data/scratch/a.jpg", cv2.IMREAD_COLOR)
     resize(image, image1.roi(IR_ROI))
 
     for ob in objects:
@@ -54,13 +54,13 @@ def main() -> None:
         polylines(image1, polygon, random_color())
         rectangle(image1, IR_ROI, random_color())
 
-    trace_image(image1, 'test')
+    trace_image(image1, "test")
     detector.debug_images()
 
 
 def match_image() -> None:
-    a = '/data/scratch/a.jpg'
-    b = '/data/scratch/b.jpg'
+    a = "/data/scratch/a.jpg"
+    b = "/data/scratch/b.jpg"
 
     im_a = ImageNda.load(a)
     im_b = ImageNda.load(b)
@@ -74,33 +74,33 @@ def match_image() -> None:
     ry = 1.111111
 
     r = Rect.from_cs(center_b, size_b)
-    print('roi:', r)
+    print("roi:", r)
     im_roi = im_a.roi(r)
     resize(im_b, im_roi)
 
     cross(im_a, im_a.size().center(), 15, BLUE, 5)
     cross(im_roi, im_roi.size().center(), 15, PURPLE, 5)
 
-    trace_image(im_a, 'test')
+    trace_image(im_a, "test")
 
-    print('area ratio:', im_roi.size().area() / im_a.size().area())
+    print("area ratio:", im_roi.size().area() / im_a.size().area())
 
 
 def show_color() -> None:
     """尝试利用彩虹调色板分类热度图"""
-    rainbow_file = JIV_STATIC / 'infrared/rainbow.jpg'
+    rainbow_file = JIV_STATIC / "infrared/rainbow.jpg"
     palette = load_palette_hs(rainbow_file)
 
-    folder = '/data/site-b/sewage/demo/rainbow/'
-    files = files_in(folder, '.jpg')
+    folder = "/data/site-b/sewage/demo/rainbow/"
+    files = files_in(folder, ".jpg")
     for file in files:
         im_src = ImageNda.load(file)
         now = arrow.now()
         im_dst = extract_image_ir(palette, im_src)
-        print('duration:', arrow.now() - now)
+        print("duration:", arrow.now() - now)
 
         # trace_image(im_dst, 'dst')
-        im_dst.save(stem_append(file, 'dst'))
+        im_dst.save(stem_append(file, "dst"))
 
 
 """
@@ -115,7 +115,7 @@ def show_color() -> None:
     close_all_windows()
 """
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     # main()
     # match_image()
     show_color()

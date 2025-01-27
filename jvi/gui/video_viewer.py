@@ -39,7 +39,7 @@ class VideoViewer(ImageViewer):
     def image_at(self, index: int) -> Optional:
         """获取指定索引的图片"""
 
-        print('index:', index)
+        print("index:", index)
 
         frame = self.__frames.get(index)
         if frame is None:
@@ -61,14 +61,14 @@ class VideoViewer(ImageViewer):
 
 
 def main():
-    file = 'file:///data/site-d/2021-08-19/1.mp4'
+    file = "file:///data/site-d/2021-08-19/1.mp4"
     # file = '/data/site-f/nano_test/data/1.h264'
 
     win = VideoViewer(file, size=Size(1280, 720))
     print("frame count:", win.image_count())
-    print('video size:', win.image_size())
+    print("video size:", win.image_size())
     win.run()
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

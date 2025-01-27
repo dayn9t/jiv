@@ -12,6 +12,7 @@ from jvi.geo.size2d import Size
 @dataclass
 class Polygon:
     """多边形"""
+
     vertexes: Points = field(default_factory=list)
 
     @classmethod
@@ -57,8 +58,7 @@ class Polygon:
     def del_neighbors(self, p: Point) -> None:
         """删除一个顶点的两个邻居"""
         i = self.vertexes.index(p)
-        neighbors = [self.vertexes[i - 1],
-                     self.vertexes[(i + 1) % len(self.vertexes)]]
+        neighbors = [self.vertexes[i - 1], self.vertexes[(i + 1) % len(self.vertexes)]]
         for v in neighbors:
             if len(self.vertexes) > 1:
                 self.vertexes.remove(v)

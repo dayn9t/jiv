@@ -68,6 +68,7 @@ class RecordViewer(ImageViewer):
 @dataclass
 class FileRecord(ImageEntry):
     """文件记录"""
+
     path: Path
     """图片路径"""
     image: Option[ImageNda] = Null
@@ -96,24 +97,24 @@ def load_dir_records(src_dir: StrPath) -> FileRecords:
     """加载目录下的图片信息记录"""
     src_dir = Path(src_dir)
     # print(src_dir)
-    files = sorted(src_dir.rglob('*.jpg'))
+    files = sorted(src_dir.rglob("*.jpg"))
 
     rs = [FileRecord(f) for f in files]
     return rs
 
 
 def main():
-    folder = '/data/site-b/dates/2023-02-25/image'
+    folder = "/data/site-b/dates/2023-02-25/image"
 
     rs = load_dir_records(folder)
     assert len(rs) > 0
 
-    win = RecordViewer('files://' + folder)
+    win = RecordViewer("files://" + folder)
     win.set_records(rs)
 
-    print('image number:', win.image_count())
+    print("image number:", win.image_count())
     win.run()
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

@@ -14,12 +14,19 @@ from jcx.ui.key import Key
 
 
 def main():
-    parser = argparse.ArgumentParser(description='图像工具箱')
-    parser.add_argument('source', type=str, help='数据源，文件/目录')
-    parser.add_argument('--img-size', type=int, default=224, help='输入图像尺寸')
-    parser.add_argument('-r', '--aspect-ratio', nargs=2, type=float, default=[0.0, 100.0], help='纵横比范围')
-    parser.add_argument('-s', '--show-hist', action='store_true', help='显示直方图')
-    parser.add_argument('-v', '--verbose', action='store_true', help='显示详细信息')
+    parser = argparse.ArgumentParser(description="图像工具箱")
+    parser.add_argument("source", type=str, help="数据源，文件/目录")
+    parser.add_argument("--img-size", type=int, default=224, help="输入图像尺寸")
+    parser.add_argument(
+        "-r",
+        "--aspect-ratio",
+        nargs=2,
+        type=float,
+        default=[0.0, 100.0],
+        help="纵横比范围",
+    )
+    parser.add_argument("-s", "--show-hist", action="store_true", help="显示直方图")
+    parser.add_argument("-v", "--verbose", action="store_true", help="显示详细信息")
     opt = parser.parse_args()
 
     if os.path.isdir(opt.source):
@@ -55,7 +62,7 @@ def main():
             if cv2.waitKey(0) == Key.ESC.value:
                 break
     if opt.show_hist:
-        matplotlib.use('TkAgg')
+        matplotlib.use("TkAgg")
         plt.hist(ratio_list, bins=100, facecolor="blue", edgecolor="black")
         plt.xlabel("aspect ratio")
         plt.ylabel("amount")
@@ -63,5 +70,5 @@ def main():
         plt.show()
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

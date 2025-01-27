@@ -18,6 +18,6 @@ def rect_test() -> None:
     trace_image(im)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     # grid_test()
     rect_test()

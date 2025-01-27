@@ -33,21 +33,21 @@ class ImageWin(ABC):
         cv2.destroyWindow(self._title)
 
     def size(self) -> Size:
-        """"获取窗口尺寸（客户区）"""
+        """ "获取窗口尺寸（客户区）"""
         return self._size
 
     def resize(self, size: Size) -> None:
-        """"改变窗口尺寸（客户区）"""
+        """ "改变窗口尺寸（客户区）"""
         if self._size != size:
             self._size = size
             self._canvas = ImageNda(size)
 
     def background(self) -> ImageNda:
-        """"获取背景图"""
+        """ "获取背景图"""
         return self._background
 
     def background_size(self) -> Size:
-        """"获取窗口尺寸（客户区）"""
+        """ "获取窗口尺寸（客户区）"""
         return self._background.size()
 
     def set_pos(self, p: Point) -> None:
@@ -68,7 +68,7 @@ class ImageWin(ABC):
         """抓图"""
         assert self
         self._canvas.save(file)
-        print(f'抓图保存: {file}')
+        print(f"抓图保存: {file}")
 
     def refresh(self) -> None:
         """刷新窗口"""
@@ -145,7 +145,7 @@ class PolylinesWin(ImageWin):
             if self.points:
                 self.points.pop()
         elif key > 0:
-            print('key:', key)
+            print("key:", key)
         return 0
 
     def on_draw(self, canvas: ImageNda, _pos: Point) -> None:
@@ -157,21 +157,21 @@ class PolylinesWin(ImageWin):
         # print(flags)
         self.points.append(p)
         if flags & cv2.EVENT_FLAG_CTRLKEY:
-            print('CTRL')
+            print("CTRL")
         if flags & cv2.EVENT_FLAG_ALTKEY:
-            print('ALT')
+            print("ALT")
         if flags & cv2.EVENT_FLAG_SHIFTKEY:
-            print('SHIFT')
+            print("SHIFT")
         # cv2.setWindowTitle()
 
     def on_idle(self) -> None:
         self.counter += 1
         if self.counter % 20 == 0:
-            print('#%d idle' % self.counter)
+            print("#%d idle" % self.counter)
 
 
 def main() -> None:
-    file = '../../assets/black_flower.jpg'
+    file = "../../assets/black_flower.jpg"
     image = ImageNda.load(file)
     win = PolylinesWin(file, Size(640, 640))
     win.set_background(image)
@@ -179,5 +179,5 @@ def main() -> None:
     win.run()
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

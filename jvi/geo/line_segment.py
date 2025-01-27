@@ -8,6 +8,7 @@ from jvi.geo.point2d import Point, Points
 @dataclass
 class LineSegment:
     """线段"""
+
     start: Point = field(default_factory=Point)
     end: Point = field(default_factory=Point)
 

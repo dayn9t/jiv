@@ -24,17 +24,17 @@ type_map: Final = {
 }
 
 name_map: Final = {
-    'uint8': DType.U8,
-    'uint16': DType.U16,
-    'uint32': DType.U32,
-    'uint64': DType.U64,
-    'int8': DType.I8,
-    'int16': DType.I16,
-    'int32': DType.I32,
-    'int64': DType.I64,
-    'float16': DType.F16,
-    'float32': DType.F32,
-    'float64': DType.F64,
+    "uint8": DType.U8,
+    "uint16": DType.U16,
+    "uint32": DType.U32,
+    "uint64": DType.U64,
+    "int8": DType.I8,
+    "int16": DType.I16,
+    "int32": DType.I32,
+    "int64": DType.I64,
+    "float16": DType.F16,
+    "float32": DType.F32,
+    "float64": DType.F64,
 }
 
 
@@ -42,8 +42,14 @@ class ImageNda(Image):
     """图片: 由numpy.ndarray实现"""
 
     @classmethod
-    def new_as(cls, image: Image, size: Optional[Size] = None, channel: int = 0, dtype=None,
-               color: Optional[ImageColor] = None) -> 'ImageNda':
+    def new_as(
+        cls,
+        image: Image,
+        size: Optional[Size] = None,
+        channel: int = 0,
+        dtype=None,
+        color: Optional[ImageColor] = None,
+    ) -> "ImageNda":
         """创建图片，缺省参数与指定图片相同"""
         s = size or image.size()
         c = channel or image.channel_num()
@@ -59,7 +65,7 @@ class ImageNda(Image):
         return Ok(cls(data=data))
 
     @classmethod
-    def load(cls, path: StrPath, flag: int = -1) -> 'ImageNda':
+    def load(cls, path: StrPath, flag: int = -1) -> "ImageNda":
         """加载图片, 失败抛出异常"""
         return cls.try_load(path, flag).unwrap()
 
@@ -70,12 +76,15 @@ class ImageNda(Image):
         assert isinstance(r, bool)
         return r
 
-    def __init__(self, size: Size = Size(),
-                 channel: int = 3,
-                 shape: Optional[tuple] = None,
-                 dtype: DType = DType.U8,
-                 data: Optional[np.ndarray] = None,
-                 color: Optional[ImageColor] = None):
+    def __init__(
+        self,
+        size: Size = Size(),
+        channel: int = 3,
+        shape: Optional[tuple] = None,
+        dtype: DType = DType.U8,
+        data: Optional[np.ndarray] = None,
+        color: Optional[ImageColor] = None,
+    ):
         """构造图像"""
         if data is not None:
             assert isinstance(data, np.ndarray)
@@ -106,10 +115,10 @@ class ImageNda(Image):
     def channel_num(self) -> int:
         return self._data.shape[2] if len(self.shape()) > 2 else 1
 
-    def channel_at(self, idx: int) -> 'ImageNda':
+    def channel_at(self, idx: int) -> "ImageNda":
         return ImageNda(data=self._data[..., idx])
 
-    def channels(self) -> list['ImageNda']:
+    def channels(self) -> list["ImageNda"]:
         """获取图像所有通道"""
         return [self.channel_at(i) for i in range(self.channel_num())]
 
@@ -119,7 +128,7 @@ class ImageNda(Image):
     def dtype(self) -> DType:
         return name_map.get(self._data.dtype.name)
 
-    def clone(self) -> 'ImageNda':
+    def clone(self) -> "ImageNda":
         return ImageNda(data=self._data.copy())
 
     def copy_to(self, other: Self) -> None:
@@ -138,13 +147,13 @@ class ImageNda(Image):
             assert len(color) == self.channel_num()
         self._data[:] = color
 
-    def roi(self, rect: Rect) -> 'ImageNda':
+    def roi(self, rect: Rect) -> "ImageNda":
         rect = rect.clone()
         if rect.is_normalized():
             rect = rect.absolutize(self.size())
         rect.round_me()
         a, b = rect.ltrb()
-        return ImageNda(data=self._data[a.y:b.y, a.x:b.x])
+        return ImageNda(data=self._data[a.y : b.y, a.x : b.x])
 
     def data(self) -> np.ndarray:
         return self._data
@@ -152,7 +161,7 @@ class ImageNda(Image):
     def __eq__(self, other: Self) -> bool:
         return (self.data() == other.data()).all()
 
-    def to_tiles(self, cols: int, rows: int) -> list['ImageNda']:
+    def to_tiles(self, cols: int, rows: int) -> list["ImageNda"]:
         """图像切成块, 各个块与原图像共享数据"""
         rects = Rect.from_size(self.size()).to_tiles(cols, rows)
         return [self.roi(r) for r in rects]

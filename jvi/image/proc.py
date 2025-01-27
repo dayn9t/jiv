@@ -11,10 +11,12 @@ from jvi.image.image_nda import ImageNda, ImageNdas
 from jvi.image.util import make_mask, copy_mask
 
 
-def resize(src: ImageNda,
-           dst: Optional[ImageNda] = None,
-           dst_size: Optional[Size] = None,
-           scale: Optional[Real1_2D] = None) -> ImageNda:
+def resize(
+    src: ImageNda,
+    dst: Optional[ImageNda] = None,
+    dst_size: Optional[Size] = None,
+    scale: Optional[Real1_2D] = None,
+) -> ImageNda:
     """缩放图片"""
 
     src_size = src.size()
@@ -28,7 +30,7 @@ def resize(src: ImageNda,
         assert isinstance(dst, ImageNda)
         size = dst.size()
     else:
-        raise RuntimeError('Invalid dst_size/scale argument')
+        raise RuntimeError("Invalid dst_size/scale argument")
 
     if dst:
         assert dst.same_channel_num(src)
@@ -37,7 +39,9 @@ def resize(src: ImageNda,
     return ImageNda(data=dst)
 
 
-def resize_roi(src: ImageNda, rect: Rect, size: Optional[Size], dst: Optional[ImageNda]) -> ImageNda:
+def resize_roi(
+    src: ImageNda, rect: Rect, size: Optional[Size], dst: Optional[ImageNda]
+) -> ImageNda:
     """获取图像区域并缩放到指定尺寸"""
     size = size or (dst and dst.size())
     roi: ImageNda = src.roi(rect)
@@ -74,7 +78,9 @@ def tile(src_images: ImageNdas, cols: int = 0, box_size: Size = Size()) -> Image
     return dst_image
 
 
-def get_roi_image(src: ImageNda, region: Optional[Points], background: Optional[Color] = None) -> ImageNda:
+def get_roi_image(
+    src: ImageNda, region: Optional[Points], background: Optional[Color] = None
+) -> ImageNda:
     """获取图片ROI图片"""
     size = src.size()
     region = region or Rect.one().vertexes()
@@ -115,7 +121,7 @@ def split(image: ImageNda) -> ImageNdas:
 def laplacian_edge(src: ImageNda, dst: Optional[ImageNda] = None) -> ImageNda:
     """获取拉普拉斯边缘图"""
     lap = cv2.Laplacian(src.data(), cv2.CV_16S)  # CV_8U 抛弃负数, 不可用
-    lap = np.absolute(lap).astype('uint8')
+    lap = np.absolute(lap).astype("uint8")
     im = ImageNda(data=lap)
     if dst is None:
         dst = im
@@ -124,7 +130,9 @@ def laplacian_edge(src: ImageNda, dst: Optional[ImageNda] = None) -> ImageNda:
     return dst
 
 
-def blur(src: ImageNda, dst: Optional[ImageNda] = None, ksize: tuple[int, int] = (3, 3)) -> ImageNda:
+def blur(
+    src: ImageNda, dst: Optional[ImageNda] = None, ksize: tuple[int, int] = (3, 3)
+) -> ImageNda:
     """图像模糊"""
     if dst is not None:
         assert src.same_shape_type(dst)
@@ -135,7 +143,9 @@ def blur(src: ImageNda, dst: Optional[ImageNda] = None, ksize: tuple[int, int] =
     return ImageNda(data=dst)
 
 
-def erode(src: ImageNda, dst: Optional[ImageNda] = None, ksize: tuple[int, int] = (3, 3)) -> ImageNda:
+def erode(
+    src: ImageNda, dst: Optional[ImageNda] = None, ksize: tuple[int, int] = (3, 3)
+) -> ImageNda:
     """图像腐蚀"""
     kernel = np.ones(ksize, np.uint8)
     if dst is not None:
@@ -147,7 +157,9 @@ def erode(src: ImageNda, dst: Optional[ImageNda] = None, ksize: tuple[int, int] 
     return ImageNda(data=dst)
 
 
-def dilate(src: ImageNda, dst: Optional[ImageNda] = None, ksize: tuple[int, int] = (3, 3)) -> ImageNda:
+def dilate(
+    src: ImageNda, dst: Optional[ImageNda] = None, ksize: tuple[int, int] = (3, 3)
+) -> ImageNda:
     """图像碰撞"""
     kernel = np.ones(ksize, np.uint8)
     if dst is not None:
@@ -159,8 +171,13 @@ def dilate(src: ImageNda, dst: Optional[ImageNda] = None, ksize: tuple[int, int]
     return ImageNda(data=dst)
 
 
-def threshold(src: ImageNda, thresh: int, dst: Optional[ImageNda] = None, max_value: int = 255,
-              thr_type: int = cv2.THRESH_BINARY) -> ImageNda:
+def threshold(
+    src: ImageNda,
+    thresh: int,
+    dst: Optional[ImageNda] = None,
+    max_value: int = 255,
+    thr_type: int = cv2.THRESH_BINARY,
+) -> ImageNda:
     """图像二值化, x > thresh"""
     if dst is not None:
         assert src.same_shape_type(dst)
@@ -171,11 +188,17 @@ def threshold(src: ImageNda, thresh: int, dst: Optional[ImageNda] = None, max_va
     return ImageNda(data=dst)
 
 
-def threshold_range(src: ImageNda, thr_range: tuple[int, int], dst: Optional[ImageNda] = None,
-                    max_value: int = 255) -> ImageNda:
+def threshold_range(
+    src: ImageNda,
+    thr_range: tuple[int, int],
+    dst: Optional[ImageNda] = None,
+    max_value: int = 255,
+) -> ImageNda:
     """图像二值化, thr_range[0] < x <= thr_range[1]"""
-    assert src.channel_num() == 1, '输入图像必须为灰度图'
-    dst = threshold(src, thr_range[1], dst, 0, cv2.THRESH_TOZERO_INV)  # 高过阈值的部分设置为0
+    assert src.channel_num() == 1, "输入图像必须为灰度图"
+    dst = threshold(
+        src, thr_range[1], dst, 0, cv2.THRESH_TOZERO_INV
+    )  # 高过阈值的部分设置为0
     dst = threshold(dst, thr_range[0], dst, max_value, cv2.THRESH_BINARY)
     return dst
 
@@ -195,7 +218,7 @@ def equalize_hist(src: ImageNda, dst: Optional[ImageNda] = None) -> ImageNda:
             yuv[:, :, 0] = cv2.equalizeHist(yuv[:, :, 0])
             data_dst = cv2.cvtColor(yuv, cv2.COLOR_YUV2BGR)
         case _:
-            raise RuntimeError('Invalid image channel number')
+            raise RuntimeError("Invalid image channel number")
     assert isinstance(data_dst, np.ndarray)
     return ImageNda(data=data_dst)
 
@@ -214,7 +237,9 @@ def alpha_blend(im_src: ImageNda, im_dst: ImageNda, alpha: ImageNda) -> None:
         c2[:, :] = c1 * a + c2 * b
 
 
-def canny(src: ImageNda, thr1: int = 100, thr2: int = 200, dst: Optional[ImageNda] = None) -> ImageNda:
+def canny(
+    src: ImageNda, thr1: int = 100, thr2: int = 200, dst: Optional[ImageNda] = None
+) -> ImageNda:
     if dst is not None:
         assert dst.channel_num() == 1
         assert dst.same_size(src)

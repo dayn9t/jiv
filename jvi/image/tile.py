@@ -13,6 +13,7 @@ from jvi.image.image_nda import ImageNda
 @dataclass
 class TileInfo:
     """瓦片信息"""
+
     file: str
     """瓦片所在文件"""
     rect: Rect
@@ -25,6 +26,7 @@ TileInfos: TypeAlias = list[TileInfo]
 @dataclass
 class PanoramaInfo:
     """全景图信息"""
+
     size: Size
     """全图尺寸"""
     background: Optional[str] = None
@@ -37,14 +39,18 @@ class PanoramaInfo:
         return self.tiles[0].rect.size()
 
     def load_tiles(self, no_background: bool) -> ImageNda:
-        """"加载图片集合"""
+        """ "加载图片集合"""
 
         assert self.background
-        pano = ImageNda.load(self.background, cv2.IMREAD_UNCHANGED) if not no_background else None
+        pano = (
+            ImageNda.load(self.background, cv2.IMREAD_UNCHANGED)
+            if not no_background
+            else None
+        )
         tile_size = None
-        print('开始加载图片:')
+        print("开始加载图片:")
         for i, tile in enumerate(self.tiles):
-            print('  #%d %s' % (i, tile.file))
+            print("  #%d %s" % (i, tile.file))
             img = ImageNda.load(tile.file, cv2.IMREAD_UNCHANGED)  # FIXME:
             assert img is not None
 
@@ -65,15 +71,21 @@ class PanoramaInfo:
         return pano
 
 
-def divide_sparse(image: ImageNda, tile_infos: TileInfos, dst_dir: Path, rows: int, cols: int,
-                  file_name_fmt: str = '%02d-%02d.png') -> PanoramaInfo:
+def divide_sparse(
+    image: ImageNda,
+    tile_infos: TileInfos,
+    dst_dir: Path,
+    rows: int,
+    cols: int,
+    file_name_fmt: str = "%02d-%02d.png",
+) -> PanoramaInfo:
     """把拼接好的图像分割稀疏块"""
 
     pano_size = image.size()
     pano_info = PanoramaInfo(pano_size, None)
 
     tile_rects = Rect.from_size(pano_size).to_tiles(rows=rows, cols=cols)
-    print('开始切分稀疏瓦片图：')
+    print("开始切分稀疏瓦片图：")
     for i, rect in enumerate(tile_rects):
         ok = False
         for t in tile_infos:
@@ -85,7 +97,7 @@ def divide_sparse(image: ImageNda, tile_infos: TileInfos, dst_dir: Path, rows: i
             x = i % cols
             y = i // rows
             file = dst_dir / (file_name_fmt % (x, y))
-            print('  #%d %s' % (i, file))
+            print("  #%d %s" % (i, file))
             roi = image.roi(rect)
             roi.save(file)
             pano_info.tiles.append(TileInfo(str(file), rect))
@@ -93,12 +105,14 @@ def divide_sparse(image: ImageNda, tile_infos: TileInfos, dst_dir: Path, rows: i
     return pano_info
 
 
-def panorama_from_dir(src_dir: Path, cols: int, rows: int = 0, ext: str = '.png', verbose=False) -> PanoramaInfo:
+def panorama_from_dir(
+    src_dir: Path, cols: int, rows: int = 0, ext: str = ".png", verbose=False
+) -> PanoramaInfo:
     """从目录文件建立全景信息"""
     assert cols > 0
 
     files = files_in(src_dir, ext)
-    assert len(files) > 0, '[ERROR] 目录中没有图片'
+    assert len(files) > 0, "[ERROR] 目录中没有图片"
 
     rows = rows or (len(files) + cols - 1) // cols
     assert rows > 0
@@ -108,7 +122,7 @@ def panorama_from_dir(src_dir: Path, cols: int, rows: int = 0, ext: str = '.png'
 
     for i, f in enumerate(files):
         img = ImageNda.load(str(f), cv2.IMREAD_UNCHANGED)
-        assert img is not None, '[ERROR] 加载文件失败:'
+        assert img is not None, "[ERROR] 加载文件失败:"
 
         size = img.size()
         if not pano_info:

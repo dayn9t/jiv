@@ -14,10 +14,15 @@ def point_cs_trans_in_size(point: Point, src_cs: Size, dst_cs: Size) -> Point:
 
 def point_cs_trans_in_rect(point: Point, src_cs: Rect, dst_cs: Rect) -> Point:
     """点变换坐标系-区域到区域, 点未归一化"""
-    return point_cs_trans_in_size(point - src_cs.lt(), src_cs.size(), dst_cs.size()) + dst_cs.lt()
+    return (
+        point_cs_trans_in_size(point - src_cs.lt(), src_cs.size(), dst_cs.size())
+        + dst_cs.lt()
+    )
 
 
-def points_cs_trans_in_rect(points: Iterable[Point], src_cs: Rect, dst_cs: Rect) -> Points:
+def points_cs_trans_in_rect(
+    points: Iterable[Point], src_cs: Rect, dst_cs: Rect
+) -> Points:
     """点变换坐标系-区域到区域, 点未归一化"""
     return [point_cs_trans_in_rect(p, src_cs, dst_cs) for p in points]
 

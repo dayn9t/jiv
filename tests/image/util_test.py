@@ -32,7 +32,7 @@ def show_mask_test() -> None:
     trace_image(src)
 
     roi = [Point(0.0, 0.0), Point(0.5, 0.5), Point(0.0, 0.5)]
-    print('roi0', roi)
+    print("roi0", roi)
     mask = make_mask(size, roi)
     trace_image(mask)
 
@@ -41,7 +41,7 @@ def show_mask_test() -> None:
 
 
 def show_make_roi_surround() -> None:
-    file = '../../assets/lena.jpg'
+    file = "../../assets/lena.jpg"
     im1 = ImageNda.load(file)
     trace_image(im1)
 
@@ -50,6 +50,6 @@ def show_make_roi_surround() -> None:
     trace_image(im1)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     # show_mask_test()
     show_make_roi_surround()

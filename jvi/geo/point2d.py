@@ -14,6 +14,7 @@ from jvi.geo.protocol import PSize2D
 
 class Point(BaseModel):
     """二维点"""
+
     x: float = 0
     y: float = 0
 
@@ -167,7 +168,9 @@ def array_absolutize(points: Iterable[Point], size: PSize2D) -> Points:
     return [e.absolutize(size) for e in points]
 
 
-def array_normalize(points: Iterable[Point], size: PSize2D, offset: Point = Point()) -> Points:
+def array_normalize(
+    points: Iterable[Point], size: PSize2D, offset: Point = Point()
+) -> Points:
     """数组元素归一化"""
     return [(p + offset).normalize(size) for p in points]
 

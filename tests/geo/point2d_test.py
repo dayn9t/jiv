@@ -48,14 +48,15 @@ def test_insert_closest() -> None:
 
 def test_inside() -> None:
     from jvi.geo.rectangle import Rect
+
     p = Point(0.5, 0.5)
     ps = Rect.one().vertexes()
-    assert (p.inside(ps))
-    assert (not p.outside(ps))
+    assert p.inside(ps)
+    assert not p.outside(ps)
 
     p = Point(1.5, 1.5)
-    assert (p.outside(ps))
-    assert (not p.inside(ps))
+    assert p.outside(ps)
+    assert not p.inside(ps)
 
 
 def test_normalize() -> None:

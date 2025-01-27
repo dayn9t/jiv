@@ -9,8 +9,14 @@ from jvi.image.trace import trace_image
 class TileSet:
     """图片分割成的瓦片集合"""
 
-    def __init__(self, tile_size: Size = Size(), rows: int = 0, cols: int = 0, size: Size = Size(),
-                 image: Optional[ImageNda] = None):
+    def __init__(
+        self,
+        tile_size: Size = Size(),
+        rows: int = 0,
+        cols: int = 0,
+        size: Size = Size(),
+        image: Optional[ImageNda] = None,
+    ):
         """构造瓦片集合"""
         if tile_size and rows * cols:
             size = Size(tile_size.width * cols, tile_size.height * rows)
@@ -63,5 +69,5 @@ def show_tile():
     trace_image(ts.image(), box_size=SIZE_HD)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     show_tile()

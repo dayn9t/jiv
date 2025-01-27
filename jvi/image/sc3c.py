@@ -11,9 +11,11 @@ from jvi.image.tile_set import TileSet
 
 # args = /data/site-a/sources/camera-id-0000 -v
 
+
 @dataclass
 class ImageItem:
     """图像条目"""
+
     image: ImageNda
     gray: ImageNda
 
@@ -93,7 +95,7 @@ class Sc3cImageFactory:
 
 
 def a_test():
-    f = '/data/site-a/samples_i3/0/camera-id-0000_003_2022-11-15_11-05-51.943.jpg'
+    f = "/data/site-a/samples_i3/0/camera-id-0000_003_2022-11-15_11-05-51.943.jpg"
     im = ImageNda.load(f)
     cs = split(im)
     print(im.shape(), cs[0].shape())
@@ -103,14 +105,13 @@ def a_test():
 
 
 def a_test1():
-    a3d = np.array([
-        [[10, 20, 30], [10, 20, 30]],
-        [[10, 20, 30], [10, 20, 30]]], dtype=np.uint8
+    a3d = np.array(
+        [[[10, 20, 30], [10, 20, 30]], [[10, 20, 30], [10, 20, 30]]], dtype=np.uint8
     )
     print(a3d)
-    print('shape:', a3d.shape)
-    print('p00:', a3d[0, 0])
-    print('c0:', a3d[..., 1])
+    print("shape:", a3d.shape)
+    print("p00:", a3d[0, 0])
+    print("c0:", a3d[..., 1])
 
     fac = Sc3cImageFactory()
     fac.push(a3d)
@@ -119,18 +120,18 @@ def a_test1():
     ims = fac.sc3c_images(Rect(0, 0, 2, 1))
 
     for i, im in enumerate(ims):
-        print('sc3cim%d' % i, im.shape, ':\n', im)
+        print("sc3cim%d" % i, im.shape, ":\n", im)
     ts = fac.t3_image(Rect(0, 0, 2, 2))
-    print('tile1x3', ts.shape, ':\n', ts)
+    print("tile1x3", ts.shape, ":\n", ts)
 
     b = 10
     g = 20
     r = 30
     gray = 0.30 * r + 0.59 * g + 0.11 * b
-    print('gray:', gray)
+    print("gray:", gray)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     # a_test1()
     a_test()
     # a_mark()

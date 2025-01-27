@@ -8,7 +8,7 @@ from jvi.drawing.color import Color
 from jvi.geo.rectangle import Rect
 from jvi.geo.size2d import Size
 
-Self = TypeVar('Self', bound='Image')
+Self = TypeVar("Self", bound="Image")
 
 Shape2D: TypeAlias = tuple[int, int]
 """三维形状"""
@@ -23,6 +23,7 @@ ImageShape: TypeAlias = tuple
 
 class DType(IntEnum):
     """数据类型"""
+
     U8 = 1
     U16 = 2
     U32 = 4
@@ -47,7 +48,13 @@ class Image(Protocol):
     def __str__(self) -> str:
         """图像描述信息"""
         s = self.size()
-        return '%s(%dx%dx%d,%s)' % (self.__class__.__name__, s.width, s.height, self.channel_num(), self.dtype())
+        return "%s(%dx%dx%d,%s)" % (
+            self.__class__.__name__,
+            s.width,
+            s.height,
+            self.channel_num(),
+            self.dtype(),
+        )
 
     @abstractmethod
     def __bool__(self) -> bool:
