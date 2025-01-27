@@ -1,9 +1,9 @@
 from copy import copy
-from dataclasses import dataclass
 from random import uniform
 from typing import Any, Protocol, Self
 
 from jcx.m.number import align_down, Real
+from pydantic import BaseModel
 from rustshed import Option, Null, Some
 
 from jvi.geo import to_zero
@@ -11,8 +11,7 @@ from jvi.geo.point2d import Point, Points
 from jvi.geo.size2d import Size
 
 
-@dataclass
-class Rect:
+class Rect(BaseModel):
     """长方形"""
 
     x: float = 0
@@ -271,9 +270,9 @@ class Rect:
         p = r.rb()
         rb = self.rb()
         return (
-            self.contains_point(r.lt())
-            and self.x <= p.x <= rb.x
-            and self.y <= p.y <= rb.y
+                self.contains_point(r.lt())
+                and self.x <= p.x <= rb.x
+                and self.y <= p.y <= rb.y
         )
 
     def contains(self, v: Any) -> bool:
@@ -307,11 +306,11 @@ class Rect:
         return Rect.from_ltrb_list([x1, y1, x2, y2])
 
     def to_tiles(
-        self,
-        cols: int = 0,
-        rows: int = 0,
-        size: Size = Size(),
-        need_round: bool = False,
+            self,
+            cols: int = 0,
+            rows: int = 0,
+            size: Size = Size(),
+            need_round: bool = False,
     ) -> list[Self]:
         """把长方形切成瓦片"""
         assert (not cols) == (not rows)  # col/row 存在性一致
