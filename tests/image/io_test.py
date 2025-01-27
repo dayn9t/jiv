@@ -1,5 +1,13 @@
 from jvi.drawing.color import COLORS7
 from jvi.image.io import *
+from tests.consts import ASSETS_DIR, LENA_PATH, LENA_SIZE
+
+
+def test_load_image() -> None:
+
+    image = ImageNda.load(LENA_PATH)
+    assert image.size() == LENA_SIZE
+    print(image.size())
 
 
 def test_save_images() -> None:

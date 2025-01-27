@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "jvi"
-version = "0.3.1"
+version = "0.3.3"
 description = ""
 authors = ["dayn9t <>"]
 readme = "README.md"
@@ -13,7 +13,7 @@ pydantic = "*"
 loguru = "*"
 arrow = "*"
 
-jcx = "*"
+jcx = { path = "/home/jiang/py/jcx" }
 
 dataclasses-json = "*"
 

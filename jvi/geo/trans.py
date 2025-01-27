@@ -34,3 +34,14 @@ def rect_cs_trans_in_size(rect: Rect, src_cs: Size, dst_cs: Size) -> Rect:
     w = rect.width * dst_cs.width / src_cs.width
     h = rect.height * dst_cs.height / src_cs.height
     return Rect(x, y, w, h)
+
+
+def point_ncs_trans_in_win(point: Point, win_cs: Rect) -> Point:
+    """点变换坐标系-到其窗口中, 归一化坐标"""
+    p = point - win_cs.lt()
+    return Point(p.x / win_cs.width, p.y / win_cs.height)
+
+
+def points_ncs_trans_in_win(points: Points, win_cs: Rect) -> Points:
+    """点集变换坐标系-到其窗口中, 归一化坐标"""
+    return [point_ncs_trans_in_win(p, win_cs) for p in points]
