@@ -40,7 +40,7 @@ class LineSegment:
 
 def line_segment(x1, y1, x2, y2) -> LineSegment:
     """从坐标值构造"""
-    return LineSegment(Point(x1, y1), Point(x2, y2))
+    return LineSegment(Point.new(x1, y1), Point.new(x2, y2))
 
 
 type LineSegments = list[LineSegment]

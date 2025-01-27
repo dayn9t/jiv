@@ -10,9 +10,9 @@ def to_point(p: Point | Size | list | tuple) -> Result[Point, str]:
     if isinstance(p, Point):
         return Ok(p)
     if isinstance(p, Size):
-        return Ok(Point(p.width, p.height))
+        return Ok(Point.new(p.width, p.height))
     if (isinstance(p, list) or isinstance(p, tuple)) and len(p) == 2:
-        return Ok(Point(p[0], p[1]))
+        return Ok(Point.new(p[0], p[1]))
     return Err("[ERR] type %s cannot convert to Point" % type(p))
 
 

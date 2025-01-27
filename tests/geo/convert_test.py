@@ -3,7 +3,7 @@ from jvi.geo.convert import *
 
 def test_point() -> None:
     # 有效值测试
-    p11 = Point(1, 1)
+    p11 = Point.new(1, 1)
     ps = [p11, [1, 1], (1, 1)]
 
     for p in ps:
@@ -19,7 +19,7 @@ def test_point() -> None:
 
 def test_points() -> None:
     # 有效值测试
-    ps1 = [Point(1, 1), Point(1, 2)]
+    ps1 = [Point.new(1, 1), Point.new(1, 2)]
     pss = [
         ps1,
         [[1, 1], (1, 2)],
