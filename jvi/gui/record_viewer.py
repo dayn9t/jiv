@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TypeAlias, Protocol
+from typing import TypeAlias, Protocol, Sequence, TypeVar, Generic, List, Optional
 
 from jcx.sys.fs import StrPath
 from jvi.geo.point2d import Point
@@ -11,14 +11,14 @@ from rustshed import Option, Null
 
 
 @dataclass
-class ImageEntry(Protocol):
+class PImageEntry(Protocol):
     """图片信息"""
 
     def load_image(self) -> ImageNda:
         """加载图片"""
         pass
 
-    def image_file(self) -> Path:
+    def image_file(self) -> Optional[Path]:
         """获取图片路径"""
         pass
 
@@ -27,16 +27,18 @@ class ImageEntry(Protocol):
         pass
 
 
-ImageEntries: TypeAlias = list[ImageEntry]
+ImageEntries: TypeAlias = Sequence[PImageEntry]
 """图片信息集合"""
 
+IE = TypeVar("IE", bound="PImageEntry")
 
-class RecordViewer(ImageViewer):
+
+class RecordViewer(ImageViewer, Generic[IE]):
     """记录图片查看窗口"""
 
     def __init__(self, title: str, size: Size = SIZE_HD):
         super().__init__(title, size)
-        self._records: ImageEntries = []
+        self._records: List[IE] = []
 
     def on_draw(self, canvas: ImageNda, pos: Point) -> None:
         """设置窗口重绘事件响应"""
@@ -46,27 +48,27 @@ class RecordViewer(ImageViewer):
         """获取指定索引的图片"""
         return self._records[index].load_image()
 
-    def cur_image_file(self) -> Path:
+    def cur_image_file(self) -> Optional[Path]:
         return self._records[self._index].image_file()
 
     def image_count(self) -> int:
         """获取图片总数"""
         return len(self._records)
 
-    def set_records(self, records: ImageEntries) -> None:
+    def set_records(self, records: List[IE]) -> None:
         """设置记录"""
         # self._records = sorted(records)
         self._records = records
         if self._records:
             self.change_background()
 
-    def record(self) -> ImageEntry:
+    def record(self) -> IE:
         """获取当前记录"""
         return self._records[self._index]
 
 
 @dataclass
-class FileRecord(ImageEntry):
+class FileRecord(PImageEntry):
     """文件记录"""
 
     path: Path
@@ -101,20 +103,3 @@ def load_dir_records(src_dir: StrPath) -> FileRecords:
 
     rs = [FileRecord(f) for f in files]
     return rs
-
-
-def main():
-    folder = "/data/site-b/dates/2023-02-25/image"
-
-    rs = load_dir_records(folder)
-    assert len(rs) > 0
-
-    win = RecordViewer("files://" + folder)
-    win.set_records(rs)
-
-    print("image number:", win.image_count())
-    win.run()
-
-
-if __name__ == "__main__":
-    main()

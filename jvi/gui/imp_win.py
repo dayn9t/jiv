@@ -3,7 +3,7 @@ from jcx.ui.key import Key
 from jvi.drawing.color import RED, YOLO_GRAY
 from jvi.drawing.shape import polylines
 from jvi.geo.point2d import Point
-from jvi.geo.size2d import Size
+from jvi.geo.size2d import Size, SIZE_HD
 from jvi.gui.image_win import ImageWin
 from jvi.image.image_nda import ImageNda
 
@@ -27,7 +27,7 @@ class ImpWin(ImageWin):
     def on_draw(self, canvas: ImageNda, _pos: Point):
         color = RED
         if self.points:
-            polylines(canvas.data(), self.points, color, 2)
+            polylines(canvas, self.points, color, 2)
 
     def on_left_button_down(self, p: Point, flags: int):
         # print(flags)
@@ -44,7 +44,7 @@ class ImpWin(ImageWin):
 def main():
     file = "./black_flower.jpg"
     image = ImageNda.load(file)
-    size = Size(1280, 720)
+    size = SIZE_HD
     win = ImpWin(file, size)
 
     win.set_backcolor(YOLO_GRAY)

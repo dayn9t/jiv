@@ -14,7 +14,7 @@ from jvi.image.proc import resize
 
 def mouse_callback(event: int, x: int, y: int, flags: int, me: Any) -> None:
     if me:
-        me.on_mouse(event, Point(x=x, y=y), flags)
+        me.on_mouse(event, Point.new(x, y), flags)
 
 
 class ImageWin(ABC):
@@ -29,25 +29,25 @@ class ImageWin(ABC):
         self._pos = Point()
 
     def __del__(self) -> None:
-        cv2.setMouseCallback(self._title, None, None)
+        # cv2.setMouseCallback(self._title, None, None)
         cv2.destroyWindow(self._title)
 
     def size(self) -> Size:
-        """ "获取窗口尺寸（客户区）"""
+        """获取窗口尺寸（客户区）"""
         return self._size
 
     def resize(self, size: Size) -> None:
-        """ "改变窗口尺寸（客户区）"""
+        """改变窗口尺寸（客户区）"""
         if self._size != size:
             self._size = size
             self._canvas = ImageNda(size)
 
     def background(self) -> ImageNda:
-        """ "获取背景图"""
+        """获取背景图"""
         return self._background
 
     def background_size(self) -> Size:
-        """ "获取窗口尺寸（客户区）"""
+        """获取窗口尺寸（客户区）"""
         return self._background.size()
 
     def set_pos(self, p: Point) -> None:

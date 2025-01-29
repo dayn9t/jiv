@@ -18,7 +18,7 @@ class VideoViewer(ImageViewer):
 
         w = int(self.__capture.get(cv2.CAP_PROP_FRAME_WIDTH))
         h = int(self.__capture.get(cv2.CAP_PROP_FRAME_HEIGHT))
-        self.__image_size = Size(w, h)
+        self.__image_size = Size.new(w, h)
 
         assert self.image_count() > 0
         self.change_background()
@@ -58,17 +58,3 @@ class VideoViewer(ImageViewer):
     def image_count(self) -> int:
         """获取图片总数，注意：实际帧数可能该值"""
         return int(self.__capture.get(cv2.CAP_PROP_FRAME_COUNT))
-
-
-def main():
-    file = "file:///data/site-d/2021-08-19/1.mp4"
-    # file = '/data/site-f/nano_test/data/1.h264'
-
-    win = VideoViewer(file, size=Size(1280, 720))
-    print("frame count:", win.image_count())
-    print("video size:", win.image_size())
-    win.run()
-
-
-if __name__ == "__main__":
-    main()
