@@ -5,7 +5,7 @@ from pathlib import Path
 
 import arrow
 from jcx.sys.fs import files_in, stem_append
-from jvi.common import JIV_STATIC
+from jvi.common import JVI_ASSERTS
 from jvi.drawing.color import *
 from jvi.drawing.shape import polylines, cross, rectangle
 from jvi.geo.point2d import array_normalize
@@ -88,7 +88,7 @@ def match_image() -> None:
 
 def show_color() -> None:
     """尝试利用彩虹调色板分类热度图"""
-    rainbow_file = JIV_STATIC / "infrared/rainbow.jpg"
+    rainbow_file = JVI_ASSERTS / "infrared/rainbow.jpg"
     palette = load_palette_hs(rainbow_file)
 
     folder = "/data/site-b/sewage/demo/rainbow/"

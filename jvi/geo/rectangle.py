@@ -125,8 +125,8 @@ class Rect(BaseModel):
         return self.width * self.height
 
     def aspect_ratio(self) -> Real:
-        """获取纵横比"""
-        return self.height / self.width
+        """获取宽高比"""
+        return self.width / self.height
 
     def right(self) -> Real:
         """获取右侧值"""

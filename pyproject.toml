@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "jvi"
-version = "0.3.5"
+version = "0.3.7"
 description = ""
 authors = ["dayn9t <>"]
 readme = "README.md"
@@ -25,6 +25,7 @@ Pillow = "*"
 types-Pillow = "*"
 
 imageio = "*"
+typer = "*"
 
 [tool.poetry.group.test.dependencies]
 pytest = "*"

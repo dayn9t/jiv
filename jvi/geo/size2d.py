@@ -54,8 +54,8 @@ class Size(BaseModel):
         return Point(x=self.width / 2, y=self.height / 2)
 
     def aspect_ratio(self) -> float:
-        """纵横比"""
-        return self.height / self.width
+        """获取宽高比"""
+        return self.width / self.height
 
     def contains(self, other: Self) -> bool:
         """是否包含目标尺寸"""

@@ -18,5 +18,6 @@ from pydantic import BaseModel, Field
 class DemoModel(BaseModel):
     ts: datetime = Field(default_factory=list)
 
+
 if __name__ == "__main__":
     print(DemoModel().ts)
