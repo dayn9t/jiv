@@ -14,8 +14,8 @@ from rustshed import Option, Null
 class PImageEntry(Protocol):
     """图片信息"""
 
-    def load_image(self) -> ImageNda:
-        """加载图片"""
+    def get_image(self) -> ImageNda:
+        """获取图片"""
         pass
 
     def image_file(self) -> Optional[Path]:
@@ -46,7 +46,7 @@ class RecordViewer(ImageViewer, Generic[IE]):
 
     def image_at(self, index: int) -> ImageNda:
         """获取指定索引的图片"""
-        return self._records[index].load_image()
+        return self._records[index].get_image()
 
     def cur_image_file(self) -> Optional[Path]:
         return self._records[self._index].image_file()
@@ -76,7 +76,7 @@ class FileRecord(PImageEntry):
     image: Option[ImageNda] = Null
     """图片对象, 内存中的图片数据"""
 
-    def load_image(self) -> ImageNda:
+    def get_image(self) -> ImageNda:
         """加载图片"""
         return ImageNda.load(self.path)
 

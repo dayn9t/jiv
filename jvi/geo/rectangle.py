@@ -312,6 +312,12 @@ class Rect(BaseModel):
 
         return Rect.from_ltrb_list([x1, y1, x2, y2])
 
+    def iou(self, other: Self) -> float:
+        """计算两个长方形交并比"""
+        s1 = max(0, self.intersect(other).area())
+        s2 = self.area() + other.area() - s1
+        return s1 / s2
+
     def to_tiles(
         self,
         cols: int = 0,
