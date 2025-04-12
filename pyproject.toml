@@ -30,12 +30,13 @@ dependencies = [
 
 [tool.poetry.group.test.dependencies]
 pytest = "*"
-mypy = "*"
-pre-commit = "*"
+
 
 [tool.poetry.group.dev.dependencies]
 black = "*"
 pyinstaller = "*"
+mypy = "*"
+pre-commit = "*"
 
 [tool.ruff]
 ignore = ["F403", "F405"]
