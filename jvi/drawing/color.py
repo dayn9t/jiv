@@ -1,7 +1,7 @@
 import inspect
 import sys
 from random import randint
-from typing import Final, Optional, Self
+from typing import Final, Optional
 
 from pydantic import BaseModel
 
@@ -14,7 +14,7 @@ class Color(BaseModel):
     b: int = 0
 
     @classmethod
-    def try_parse(cls, name: str) -> Optional[Self]:
+    def try_parse(cls, name: str) -> Optional["Color"]:
         """从颜色名称或者#RGB建立颜色"""
         if name.startswith("#"):
             s = name.replace("#", "0x")
@@ -23,20 +23,20 @@ class Color(BaseModel):
             i = i // 256
             g = i % 256
             r = i // 256
-            return Color.new(r, g, b)
+            return cls.new(r, g, b)
         else:
             name = name.upper().replace(" ", "_")
             return colors.get(name, None)
 
     @classmethod
-    def parse(cls, name: str) -> Self:
+    def parse(cls, name: str) -> "Color":
         """从颜色名称或者#RGB建立颜色"""
         c = cls.try_parse(name)
         assert c, f"Invalid color: {name}"
         return c
 
     @classmethod
-    def new(cls, r: int, g: int, b: int) -> Self:
+    def new(cls, r: int, g: int, b: int) -> "Color":
         """从RGB建立颜色"""
         return Color(r=r, g=g, b=b)
 
@@ -48,7 +48,7 @@ class Color(BaseModel):
         """获取BGR"""
         return self.b, self.g, self.r
 
-    def inverse(self) -> Self:
+    def inverse(self) -> "Color":
         """获取反色"""
         return Color(r=255 - self.r, g=255 - self.g, b=255 - self.b)
 
