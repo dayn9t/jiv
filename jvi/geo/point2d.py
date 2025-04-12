@@ -20,15 +20,15 @@ class Point(BaseModel):
 
     @classmethod
     def new(cls, x: float, y: float) -> Self:
-        return Point(x=x, y=y)
+        return cls(x=x, y=y)
 
     @classmethod
     def zero(cls) -> Self:
-        return Point()
+        return cls()
 
     @classmethod
     def one(cls) -> Self:
-        return Point(x=1, y=1)
+        return cls(x=1, y=1)
 
     def __bool__(self) -> bool:
         """判定是否存在非零属性"""
@@ -116,15 +116,15 @@ class Point(BaseModel):
         """获取点到点距离"""
         return math.sqrt(self.dist2(p))
 
-    def __add__(self, p: Self) -> Self:
+    def __add__(self, p: Self) -> "Point":
         """点相加"""
         return Point(x=self.x + p.x, y=self.y + p.y)
 
-    def __sub__(self, p: Self) -> Self:
+    def __sub__(self, p: Self) -> "Point":
         """点相减"""
         return Point(x=self.x - p.x, y=self.y - p.y)
 
-    def __mul__(self, p: Self) -> Self:
+    def __mul__(self, p: Self) -> "Point":
         """点相乘"""
         return Point(x=self.x * p.x, y=self.y * p.y)
 

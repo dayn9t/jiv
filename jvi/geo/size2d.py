@@ -18,12 +18,12 @@ class Size(BaseModel):
     @classmethod
     def new(cls, width: float, height: float) -> Self:
         """长方形-构造函数"""
-        return Size(width=width, height=height)
+        return cls(width=width, height=height)
 
     @classmethod
     def zero(cls) -> Self:
         """长方形-构造函数"""
-        return Size()
+        return cls()
 
     def size(self) -> Self:
         """实现ISize2D"""
@@ -144,23 +144,23 @@ class Size(BaseModel):
         """判断坐标是否被归一化"""
         return is_normalized(self.width) and is_normalized(self.height)
 
-    def __mul__(self, s: Self) -> Self:
+    def __mul__(self, s: Self) -> "Size":
         """尺寸相乘"""
         return Size(width=self.width * s.width, height=self.height * s.height)
 
-    def __truediv__(self, s: Self) -> Self:
+    def __truediv__(self, s: Self) -> "Size":
         """尺寸相除"""
         return Size(width=self.width / s.width, height=self.height / s.height)
 
-    def __or__(self, s: Self) -> Self:
+    def __or__(self, s: Self) -> "Size":
         """尺寸并集"""
         return Size(width=max(self.width, s.width), height=max(self.height, s.height))
 
-    def __and__(self, s: Self) -> Self:
+    def __and__(self, s: Self) -> "Size":
         """尺寸并集"""
         return Size(width=min(self.width, s.width), height=min(self.height, s.height))
 
-    def scale_in(self, box_size: Self) -> Self:
+    def scale_in(self, box_size: Self) -> "Size":
         """保证宽高比缩放到指定尺寸以内"""
         rx = box_size.width / self.width
         ry = box_size.height / self.height

@@ -22,50 +22,48 @@ class Rect(BaseModel):
     @classmethod
     def new(cls, x: float, y: float, width: float, height: float) -> Self:
         """长方形-构造函数"""
-        return Rect(x=x, y=y, width=width, height=height)
+        return cls(x=x, y=y, width=width, height=height)
 
     @classmethod
     def zero(cls) -> Self:
         """长方形-空"""
-        return Rect.new(0, 0, 0, 0)
+        return cls.new(0, 0, 0, 0)
 
     @classmethod
     def one(cls) -> Self:
         """长方形-归一化全图"""
-        return Rect.new(0.0, 0.0, 1.0, 1.0)
+        return cls.new(0.0, 0.0, 1.0, 1.0)
 
     @classmethod
     def from_size(cls, s: Size) -> Self:
         """长方形-以Size构建"""
-        return Rect.new(0, 0, s.width, s.height)
+        return cls.new(0, 0, s.width, s.height)
 
     @classmethod
     def from_ps(cls, p: Point, s: Size) -> Self:
         """长方形-以左上角和尺寸构建"""
-        return Rect(x=p.x, y=p.y, width=s.width, height=s.height)
+        return cls(x=p.x, y=p.y, width=s.width, height=s.height)
 
     @classmethod
     def from_ltrb(cls, p1: Point, p2: Point) -> Self:
         """长方形-以左上右下两点构建"""
-        return Rect.new(p1.x, p1.y, p2.x - p1.x, p2.y - p1.y)
+        return cls.new(p1.x, p1.y, p2.x - p1.x, p2.y - p1.y)
 
     @classmethod
     def from_cs(cls, center: Point, size: Size) -> Self:
         """长方形-以中心坐标+尺寸构建"""
-        return Rect.from_cs_list(center.x, center.y, size.width, size.height)
+        return cls.from_cs_list(center.x, center.y, size.width, size.height)
 
     @classmethod
     def from_cs_list(cls, cx: float, cy: float, width: float, height: float) -> Self:
         """长方形-以中心坐标+尺寸构建"""
-        return Rect.new(
-            to_zero(cx - width / 2), to_zero(cy - height / 2), width, height
-        )
+        return cls.new(to_zero(cx - width / 2), to_zero(cy - height / 2), width, height)
 
     @classmethod
     def from_oi(cls, outer: Size, inner: Size) -> Self:
         """以外部长方形的中心为中心-以及内部尺寸为尺寸+尺寸构建"""
         center = Point(x=outer.width / 2, y=outer.height / 2)
-        return Rect.from_cs(center, inner)
+        return cls.from_cs(center, inner)
 
     def cs(self) -> tuple[Point, Size]:
         """获取中心+尺寸"""
@@ -83,7 +81,7 @@ class Rect(BaseModel):
     @classmethod
     def from_ltrb_list(cls, ll: list) -> Self:
         """长方形-以左上右下两点坐标列表构建，即：[x1, y1, x2, y2]"""
-        return Rect.new(ll[0], ll[1], ll[2] - ll[0], ll[3] - ll[1])
+        return cls.new(ll[0], ll[1], ll[2] - ll[0], ll[3] - ll[1])
 
     @classmethod
     def try_bounding(cls, points: Points) -> Option[Self]:
@@ -97,7 +95,7 @@ class Rect(BaseModel):
             p1.y = min(p1.y, p.y)
             p2.x = max(p2.x, p.x)
             p2.y = max(p2.y, p.y)
-        return Some(Rect.from_ltrb(p1, p2))
+        return Some(cls.from_ltrb(p1, p2))
 
     @classmethod
     def bounding(cls, points: Points) -> Self:
@@ -112,7 +110,7 @@ class Rect(BaseModel):
         """获取中心坐标"""
         return Point(x=self.x + self.width / 2, y=self.y + self.height / 2)
 
-    def center_rect(self, size: Size) -> Self:
+    def center_rect(self, size: Size) -> "Rect":
         """获取同心矩形"""
         return Rect.from_cs(self.center(), size)
 
@@ -211,7 +209,7 @@ class Rect(BaseModel):
         r.absolutize_me(size)
         return r
 
-    def to_origin(self) -> Self:
+    def to_origin(self) -> "Rect":
         """产生新矩形: 左上角移动到原点"""
         return Rect.from_size(self.size())
 
@@ -290,7 +288,7 @@ class Rect(BaseModel):
             return self.contains_rect(v)
         return False
 
-    def intersect(self, r: Self) -> Self:
+    def intersect(self, r: Self) -> "Rect":
         """获取矩形交集矩形"""
         a, b = self.ltrb()
         c, d = r.ltrb()
@@ -301,7 +299,7 @@ class Rect(BaseModel):
 
         return Rect.from_ltrb_list([x1, y1, x2, y2])
 
-    def unite(self, r: Self) -> Self:
+    def unite(self, r: Self) -> "Rect":
         """获取矩形并集矩形"""
         a, b = self.ltrb()
         c, d = r.ltrb()
@@ -324,7 +322,7 @@ class Rect(BaseModel):
         rows: int = 0,
         size: Size = Size(),
         need_round: bool = False,
-    ) -> list[Self]:
+    ) -> list["Rect"]:
         """把长方形切成瓦片"""
         assert (not cols) == (not rows)  # col/row 存在性一致
         assert (not cols) != (not size)  # col/size 存在性不同
@@ -348,7 +346,7 @@ class Rect(BaseModel):
                 rs.append(r)
         return rs
 
-    def to_center_tiles(self, size: Size) -> list[Self]:
+    def to_center_tiles(self, size: Size) -> list["Rect"]:
         """把长方形切成指定尺寸瓦片, 中心对称, 超出边界部分舍弃"""
         assert not self.is_normalized()
         assert not size.is_normalized()
