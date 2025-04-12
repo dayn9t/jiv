@@ -1,6 +1,6 @@
 [project]
 name = "jvi"
-version = "0.3.10"
+version = "0.3.13"
 description = ""
 readme = "README.md"
 authors = [
