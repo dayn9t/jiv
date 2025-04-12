@@ -1,31 +1,31 @@
-[tool.poetry]
+[project]
 name = "jvi"
 version = "0.3.10"
 description = ""
-authors = ["dayn9t <>"]
 readme = "README.md"
+authors = [
+    { name = "dayn9t" }
+]
+requires-python = "~=3.12"
 
-[tool.poetry.dependencies]
-python = "~3.12"
+dependencies = [
+    "rustshed",
+    "pydantic",
+    "typer",
+    "loguru",
+    "arrow",
+    "pre-commit",
 
-rustshed = "*"
-pydantic = "*"
-loguru = "*"
-arrow = "*"
+    "jcx",
+    "dataclasses-json",
+    "numpy",
+    "opencv_contrib_python",
+    "opencv_python",
+    "Pillow",
+    "types-Pillow",
+    "imageio",
+]
 
-jcx = { path = "/home/jiang/py/jcx" }
-
-dataclasses-json = "*"
-
-numpy = "*"
-
-opencv_contrib_python = "*"
-opencv_python = "*"
-Pillow = "*"
-types-Pillow = "*"
-
-imageio = "*"
-typer = "*"
 
 [tool.poetry.group.test.dependencies]
 pytest = "*"
