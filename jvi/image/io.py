@@ -1,9 +1,11 @@
+import types
 from pathlib import Path
-from typing import Optional
 
 import cv2
 import imageio.v2 as iio
 from jcx.sys.fs import StrPath, make_parents, files_in
+from rustshed import Option, Null, Some
+
 from jvi.geo.size2d import Size
 from jvi.image.image_nda import ImageNda, ImageNdas
 from jvi.image.proc import resize
@@ -12,7 +14,7 @@ from jvi.image.trans import bgr_to_pil
 
 # 参考: [PIL Image file formats](https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html)
 
-
+'''
 def _save_images_cv(
     images: ImageNdas, path: StrPath, fps: float, size: Size = Size()
 ) -> None:
@@ -42,6 +44,7 @@ def _save_images_cv(
         writer.write(dst_img.data())
 
     writer.release()
+'''
 
 
 def save_images(
@@ -108,13 +111,38 @@ class Capture:
     def __init__(self, path: StrPath):
         self._capture = cv2.VideoCapture(str(path))
 
-    def at(self, seconds: float) -> Optional[ImageNda]:
-        """获取指定位置(时间)的图像"""
-        ms = int(seconds * 1000)
-        self._capture.set(cv2.CAP_PROP_POS_MSEC, ms)
-        ok, frame = self._capture.read()
-        return ImageNda(data=frame) if ok else None
+    def __enter__(self) -> "Capture":
+        """上下文管理器入口"""
+        return self
 
-    def position(self) -> float:
-        """获取位置, 单位秒"""
-        return self._capture.get(cv2.CAP_PROP_POS_MSEC) / 1000
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_val: BaseException | None,
+        exc_tb: types.TracebackType | None,
+    ) -> None:
+        """上下文管理器退出时释放资源"""
+        if hasattr(self, "_capture") and self._capture is not None:
+            self._capture.release()
+
+    def is_opened(self) -> bool:
+        """是否打开"""
+        return self._capture.isOpened()
+
+    def position(self) -> int:
+        """获取位置(毫秒)"""
+        return int(self._capture.get(cv2.CAP_PROP_POS_MSEC))
+
+    def set_position(self, pos: int) -> None:
+        """设置位置(毫秒)"""
+        self._capture.set(cv2.CAP_PROP_POS_MSEC, pos)
+
+    def read(self) -> Option[ImageNda]:
+        """获取当前帧"""
+        ok, frame = self._capture.read()
+        return Some(ImageNda(data=frame)) if ok else Null
+
+    def at(self, pos: int) -> Option[ImageNda]:
+        """获取指定位置(毫秒)的图像"""
+        self.set_position(pos)
+        return self.read()

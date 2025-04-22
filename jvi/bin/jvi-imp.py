@@ -15,7 +15,7 @@ Examples:
 """
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description="图片处理工具", epilog=epilog)
     parser.add_argument("src", type=Path, help="来源图片")
     parser.add_argument("dst", type=Path, help="目的图片")
