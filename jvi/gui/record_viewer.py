@@ -51,6 +51,11 @@ class RecordViewer(ImageViewer, Generic[IE]):
     def cur_image_file(self) -> Optional[Path]:
         return self._records[self._index].image_file()
 
+    def cur_image_file_unwrap(self) -> Path:
+        r = self.cur_image_file()
+        assert r is not None
+        return r
+
     def image_count(self) -> int:
         """获取图片总数"""
         return len(self._records)

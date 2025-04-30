@@ -1,5 +1,6 @@
 import types
 from pathlib import Path
+from typing import Optional
 
 import cv2
 import imageio.v2 as iio
@@ -117,13 +118,14 @@ class Capture:
 
     def __exit__(
         self,
-        exc_type: type[BaseException] | None,
-        exc_val: BaseException | None,
-        exc_tb: types.TracebackType | None,
+        exc_type: Optional[type[BaseException]],
+        exc_val: Optional[BaseException],
+        exc_tb: Optional[types.TracebackType],
     ) -> None:
         """上下文管理器退出时释放资源"""
-        if hasattr(self, "_capture") and self._capture is not None:
+        if hasattr(self, "_capture"):
             self._capture.release()
+            delattr(self, "_capture")
 
     def is_opened(self) -> bool:
         """是否打开"""
