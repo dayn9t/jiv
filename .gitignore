@@ -1,6 +1,10 @@
+# Python-generated files
 __pycache__/
-.idea/
+*.py[oc]
 build/
 dist/
-*.dist/
-poetry.lock
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
