@@ -29,21 +29,5 @@ def test_trace_image() -> None:
     pass
 
 
-def capture_test() -> None:
-    file = "/data/site-g/film/video/没事偷着乐.rmvb"
-
-    capture = Capture(file)
-    image = capture.at(3000)
-    assert image
-    image.save("a.jpg")
-    image = capture.at(3060)
-    assert image
-    image.save("a.jpg")
-    image = capture.at(3100)
-    assert image
-    image.save("a.jpg")
-    print(image, capture.position())
-
-
 if __name__ == "__main__":
-    capture_test()
+    pass

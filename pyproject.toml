@@ -26,6 +26,12 @@ dependencies = [
     "imageio",
 ]
 
+[dependency-groups]
+dev = [
+    "pytest",
+]
+
+
 [project.scripts]
 #jvi = "jvi:main"
 

@@ -18,7 +18,6 @@ def mouse_callback(event: int, x: int, y: int, flags: int, me: Any) -> None:
 
 
 class ImageWin(ABC):
-
     def __init__(self, title: str, size: Size = SIZE_HD):
         self._title = title
         cv2.namedWindow(self._title)
@@ -132,7 +131,6 @@ class ImageWin(ABC):
 
 
 class PolylinesWin(ImageWin):
-
     def __init__(self, title: str, size: Size):
         super().__init__(title, size)
         self.points: Points = []

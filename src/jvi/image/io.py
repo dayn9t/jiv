@@ -1,17 +1,12 @@
-import types
 from pathlib import Path
-from typing import Optional
 
-import cv2
 import imageio.v2 as iio
 from jcx.sys.fs import StrPath, make_parents, files_in
-from rustshed import Option, Null, Some
 
 from jvi.geo.size2d import Size
 from jvi.image.image_nda import ImageNda, ImageNdas
 from jvi.image.proc import resize
 from jvi.image.trans import bgr_to_pil
-
 
 # 参考: [PIL Image file formats](https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html)
 
@@ -104,47 +99,3 @@ def load_image_pairs_in(
     """加载目录下所有指定图片文件, 返回路径/图片对数组"""
     files = files_in(folder, ext)
     return [(f, ImageNda.load(f)) for f in files]
-
-
-class Capture:
-    """推向捕获器"""
-
-    def __init__(self, path: StrPath):
-        self._capture = cv2.VideoCapture(str(path))
-
-    def __enter__(self) -> "Capture":
-        """上下文管理器入口"""
-        return self
-
-    def __exit__(
-        self,
-        exc_type: Optional[type[BaseException]],
-        exc_val: Optional[BaseException],
-        exc_tb: Optional[types.TracebackType],
-    ) -> None:
-        """上下文管理器退出时释放资源"""
-        if hasattr(self, "_capture"):
-            self._capture.release()
-            delattr(self, "_capture")
-
-    def is_opened(self) -> bool:
-        """是否打开"""
-        return self._capture.isOpened()
-
-    def position(self) -> int:
-        """获取位置(毫秒)"""
-        return int(self._capture.get(cv2.CAP_PROP_POS_MSEC))
-
-    def set_position(self, pos: int) -> None:
-        """设置位置(毫秒)"""
-        self._capture.set(cv2.CAP_PROP_POS_MSEC, pos)
-
-    def read(self) -> Option[ImageNda]:
-        """获取当前帧"""
-        ok, frame = self._capture.read()
-        return Some(ImageNda(data=frame)) if ok else Null
-
-    def at(self, pos: int) -> Option[ImageNda]:
-        """获取指定位置(毫秒)的图像"""
-        self.set_position(pos)
-        return self.read()

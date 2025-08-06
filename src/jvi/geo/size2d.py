@@ -33,9 +33,16 @@ class Size(BaseModel):
         """判定是否存在非零属性"""
         return self != Size()
 
+    def is_int(self) -> bool:
+        """判定是否为整数尺寸"""
+        return self.width.is_integer() and self.height.is_integer()
+
     def brief(self) -> str:
         """获取简要描述"""
-        return "{}x{}".format(self.width, self.height)
+        if self.is_int():
+            return "{}x{}".format(int(self.width), int(self.height))
+        else:
+            return "{}x{}".format(self.width, self.height)
 
     def area(self) -> Real:
         """获取面积"""
