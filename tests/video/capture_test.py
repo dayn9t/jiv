@@ -27,7 +27,7 @@ def test_capture() -> None:
         size.height -= 1
         capture.set_size(size)
         frames.append(frame)
-        frame.data.save("frame_%04d.jpg" % i)
+        # frame.data.save("frame_%04d.jpg" % i)
 
     assert frames[0].number == 0
     assert frames[0].data.size() == Size(width=960, height=540)
@@ -36,22 +36,5 @@ def test_capture() -> None:
     assert frames[5].data.size() == Size(width=955, height=535)
 
 
-def capture_test() -> None:
-    file = VIDEO_PATH / "quyang_street.mp4"
-
-    capture = Capture(file)
-    image = capture.at(3000)
-    assert image
-    image.save("a.jpg")
-    image = capture.at(3060)
-    assert image
-    image.save("a.jpg")
-    image = capture.at(3100)
-    assert image
-    image.save("a.jpg")
-    print(image, capture.position())
-
-
 if __name__ == "__main__":
-    # capture_test()
     test_capture()
