@@ -169,7 +169,7 @@ sdist = { url = "https://files.pythonhosted.org/packages/b3/2d/b337afbd232ea1ea9
 
 [[package]]
 name = "jcx"
-version = "0.5.1"
+version = "0.5.3"
 source = { directory = "../jcx" }
 dependencies = [
     { name = "arrow" },
@@ -211,7 +211,7 @@ dev = [{ name = "pytest" }]
 
 [[package]]
 name = "jvi"
-version = "0.4.2"
+version = "0.4.3"
 source = { editable = "." }
 dependencies = [
     { name = "arrow" },
