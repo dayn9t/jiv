@@ -9,21 +9,20 @@ authors = [
 requires-python = "~=3.12.0"
 dependencies = [
     "jcx @ file:///home/jiang/py/jcx",
-
     "rustshed",
     "pydantic",
     "typer",
     "loguru",
     "arrow",
     "pre-commit",
-
     "dataclasses-json",
     "numpy",
-    "opencv_contrib_python",
+    "opencv-contrib-python",
     "opencv_python",
     "Pillow",
     "types-Pillow",
     "imageio",
+    "dashscope>=1.24.2",
 ]
 
 [dependency-groups]
