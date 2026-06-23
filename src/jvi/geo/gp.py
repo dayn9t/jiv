@@ -1,7 +1,7 @@
 from math import sqrt
 from typing import Protocol, TypeVar, runtime_checkable
 
-from jcx.m.number import Real
+from jvi.number import Real
 
 """
 泛型实验
@@ -43,7 +43,7 @@ def area(s: ISize2D | IHasSize2D) -> Real:
     """获取有二维尺寸对象面积"""
     if isinstance(s, ISize2D):
         return size_area(s)
-    elif isinstance(s, IHasSize2D):
+    if isinstance(s, IHasSize2D):
         return size_area(s.size())
     raise "Invalid type"
 

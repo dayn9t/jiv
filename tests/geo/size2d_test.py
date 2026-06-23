@@ -1,4 +1,5 @@
-from jcx.text.txt_json import to_json, from_json
+from jcx.text.txt_json import from_json, to_json
+
 from jvi.geo.size2d import *
 
 

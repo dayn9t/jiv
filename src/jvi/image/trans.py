@@ -1,6 +1,8 @@
 import cv2
 import numpy as np
-from PIL.Image import Image as PilImage, fromarray
+from PIL.Image import Image as PilImage
+from PIL.Image import fromarray
+
 from jvi.image.image_nda import ImageNda
 
 

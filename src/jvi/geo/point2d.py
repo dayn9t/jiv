@@ -1,15 +1,15 @@
 import math
+from collections.abc import Iterable, Sequence
 from copy import copy
-from typing import Sequence, Iterable, Protocol, Self
+from typing import Protocol, Self
 
 import cv2
 import numpy as np
-from jcx.m import number
-from jcx.m.number import Real1_2D, real_2d
 from pydantic import BaseModel
 
 from jvi.geo import is_normalized
 from jvi.geo.protocol import PSize2D
+from jvi.number import Real1_2D, align_round, real_2d
 
 
 class Point(BaseModel):
@@ -51,8 +51,8 @@ class Point(BaseModel):
 
     def align_round_me(self, align: int) -> None:
         """近似对齐"""
-        self.x = number.align_round(self.x, align)
-        self.y = number.align_round(self.y, align)
+        self.x = align_round(self.x, align)
+        self.y = align_round(self.y, align)
 
     def align_round(self, align: int) -> Self:
         """近似对齐"""

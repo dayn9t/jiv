@@ -1,11 +1,11 @@
 import sys
 from copy import copy
-from dataclasses import field, dataclass
-from typing import Optional, Self
+from dataclasses import field
+from typing import Self
 
 from pydantic import BaseModel
 
-from jvi.geo.line_segment import LineSegments, LineSegment
+from jvi.geo.line_segment import LineSegment, LineSegments
 from jvi.geo.point2d import Point, Points
 from jvi.geo.rectangle import Rect
 from jvi.geo.size2d import Size
@@ -43,7 +43,6 @@ class Polygon(BaseModel):
 
     def insert_best(self, p: Point) -> int:
         """插入一个顶点，保证多边形离原有几点最近，且不自相交，返回插入位置"""
-
         if len(self) < 3:
             self.vertexes.append(p)
             return len(self) - 1
@@ -125,7 +124,7 @@ class Polygon(BaseModel):
         return s
 
 
-def rect_polygon(rect: Rect) -> Optional[Polygon]:
+def rect_polygon(rect: Rect) -> Polygon | None:
     """长方形构造多边形"""
     return Polygon.new(rect.vertexes())
 

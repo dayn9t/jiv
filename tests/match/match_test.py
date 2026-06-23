@@ -9,7 +9,7 @@ def demo2() -> None:
 
     print(files)
 
-    rect = Rect(0.0625, 0.03333333333333333, 0.875, 0.9333333333333333)
+    rect = Rect.new(0.0625, 0.03333333333333333, 0.875, 0.9333333333333333)
     tiles = list(rect.to_tiles(5, 3))
 
     matcher = ImageMatcher()
@@ -32,7 +32,7 @@ def demo2() -> None:
 
 def show_demo3() -> None:
     files = sorted(Path("../../assets/images").glob("*.jpg"))
-    params = ImageMatchParams(256, 10, 0.7, Size(640, 360))
+    params = ImageMatchParams(256, 10, 0.7, Size.new(640, 360))
     matcher = ImageMatcher(params)
 
     for i in range(len(files) - 1):

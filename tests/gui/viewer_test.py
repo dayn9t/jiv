@@ -1,7 +1,6 @@
-from jvi.geo.size2d import Size, SIZE_HD
+from jvi.geo.size2d import SIZE_HD
 from jvi.gui.image_win import PolylinesWin
 from jvi.image.image_nda import ImageNda
-from tests.consts import BLACK_FLOWER_PATH
 
 
 def main() -> None:

@@ -4,10 +4,11 @@ from typing import Any
 import cv2
 from jcx.sys.fs import StrPath
 from jcx.ui.key import Key
+
 from jvi.drawing.color import RED, Color
 from jvi.drawing.shape import polylines
 from jvi.geo.point2d import Point, Points
-from jvi.geo.size2d import Size, SIZE_HD
+from jvi.geo.size2d import SIZE_HD, Size
 from jvi.image.image_nda import ImageNda
 from jvi.image.proc import resize
 
@@ -96,19 +97,15 @@ class ImageWin(ABC):
 
     def on_mouse_move(self, _pos: Point, _flags: int) -> None:
         """设置鼠标移动事件响应"""
-        pass
 
     def on_left_button_down(self, _pos: Point, _flags: int) -> None:
         """设置鼠标左键按下事件响应"""
-        pass
 
     def on_right_button_down(self, _pos: Point, _flags: int) -> None:
         """设置鼠标右键按下事件响应"""
-        pass
 
     def on_draw(self, _canvas: ImageNda, _pos: Point) -> None:
         """设置窗口重绘事件响应"""
-        pass
 
     def on_key(self, key: int) -> int:
         """设置窗口重绘事件响应"""
@@ -127,7 +124,6 @@ class ImageWin(ABC):
 
     def on_idle(self) -> None:
         """但窗口空闲时完成的工作"""
-        pass
 
 
 class PolylinesWin(ImageWin):
@@ -139,7 +135,7 @@ class PolylinesWin(ImageWin):
     def on_key(self, key: int) -> int:
         if key == Key.ESC:
             return 1
-        elif key == Key.BACKSPACE:
+        if key == Key.BACKSPACE:
             if self.points:
                 self.points.pop()
         elif key > 0:
@@ -165,4 +161,4 @@ class PolylinesWin(ImageWin):
     def on_idle(self) -> None:
         self.counter += 1
         if self.counter % 20 == 0:
-            print("#%d idle" % self.counter)
+            print(f"#{self.counter} idle")

@@ -1,11 +1,10 @@
-#!/opt/ias/env/bin/python
+#!/usr/bin/env python3
 
 import argparse
 from pathlib import Path
 
 import cv2
 import numpy as np
-
 from jcx.ui.key import Key
 from jml.iqa.a import estimate_clearness
 

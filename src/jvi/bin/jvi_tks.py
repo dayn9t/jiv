@@ -1,4 +1,4 @@
-#!/opt/ias/env/bin/python
+#!/usr/bin/env python3
 
 import argparse
 import glob
@@ -9,7 +9,6 @@ import cv2
 import matplotlib
 import matplotlib.pyplot as plt
 from interval import Interval
-
 from jcx.ui.key import Key
 
 

@@ -1,4 +1,4 @@
-from jvi.drawing.color import RED, GREEN, BLUE, YELLOW
+from jvi.drawing.color import BLUE, GREEN, RED, YELLOW
 from jvi.image.image_nda import *
 
 

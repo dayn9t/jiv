@@ -1,13 +1,14 @@
-from typing import Optional, TypeAlias
+from typing import TypeAlias
 
 import cv2
 import numpy as np
 from jcx.sys.fs import StrPath
+
 from jvi.image.image_nda import ImageNda
 
 
 def map_color(
-    src: ImageNda, colormap: int | np.ndarray, dst: Optional[ImageNda] = None
+    src: ImageNda, colormap: int | np.ndarray, dst: ImageNda | None = None
 ) -> ImageNda:
     """灰度图转换为彩色图"""
     # 参考: https://docs.opencv.org/4.x/d3/d50/group__imgproc__colormap.html
@@ -39,7 +40,7 @@ def load_palette_hs(path: StrPath) -> PaletteHS:
 
 
 def extract_image_ir(
-    palette: PaletteHS, im_src: ImageNda, im_dst: Optional[ImageNda] = None
+    palette: PaletteHS, im_src: ImageNda, im_dst: ImageNda | None = None
 ) -> ImageNda:
     """利用调色版从伪彩色热图中分类单通道热图"""
     im_dst = im_dst or ImageNda.new_as(im_src, channel=1)  # 同尺寸灰度图
@@ -66,7 +67,7 @@ def extract_image_ir(
     return im_dst
 
 
-def to_color(src: ImageNda, dst: Optional[ImageNda] = None) -> ImageNda:
+def to_color(src: ImageNda, dst: ImageNda | None = None) -> ImageNda:
     """灰度图转换为彩色图"""
     """
     
@@ -83,7 +84,7 @@ def to_color(src: ImageNda, dst: Optional[ImageNda] = None) -> ImageNda:
 
     print(src, dst)
 
-    trace_images([src, dst], 'Infrared', box_size=Size(1920, 540))
+    trace_images([src, dst], 'Infrared', box_size=Size.new(1920, 540))
     close_all_windows()
 
     """

@@ -1,5 +1,5 @@
 from copy import copy
-from dataclasses import field, dataclass
+from dataclasses import dataclass, field
 from typing import Self
 
 from jvi.geo.point2d import Point, Points

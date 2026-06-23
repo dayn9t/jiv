@@ -2,12 +2,12 @@ import itertools
 
 import cv2  # type: ignore
 import numpy as np
+
 from jvi.drawing.color import Color, Colors
-from jvi.geo.point2d import array_is_normalized, array_absolutize, Points, Point
+from jvi.geo.point2d import Point, Points, array_absolutize, array_is_normalized
 from jvi.geo.rectangle import Rect
 from jvi.geo.size2d import Size
 from jvi.image.image_nda import ImageNda
-from typing import Optional
 
 
 def put_text(
@@ -51,7 +51,6 @@ def points_to_contour(points: Points):
 
 def in_polygon(p: Point, polygon: Points) -> float:
     """判定点在多边形内，返回值：正数-在内部，负数-在外部，0-在边界上"""
-
     contour = points_to_contour(polygon)
     d = cv2.pointPolygonTest(contour, (int(p.x), int(p.y)), False)
     return d
@@ -76,7 +75,6 @@ def polylines(
     canvas: ImageNda, points: Points, color: Color, thickness: int = 1
 ) -> None:
     """绘制多边形"""
-
     if array_is_normalized(points):
         points = array_absolutize(points, canvas.size())
 
@@ -91,7 +89,6 @@ def cross(
     canvas: ImageNda, center: Point, radius: int, color: Color, thickness: int = 1
 ) -> None:
     """绘制十字"""
-
     if center.is_normalized():
         center = center.absolutize(canvas.size())
 
@@ -111,12 +108,11 @@ def cross(
 def grid(
     canvas: ImageNda,
     tile_size: Size,
-    color: Optional[Color] = None,
+    color: Color | None = None,
     thickness: int = 1,
-    colors: Optional[Colors] = None,
+    colors: Colors | None = None,
 ) -> None:
     """绘制网格"""
-
     canvas_size = canvas.size()
     if tile_size.is_normalized():
         tile_size = tile_size.absolutize(canvas_size)

@@ -1,8 +1,9 @@
 from collections.abc import Iterable
 
+from rustshed import Err, Ok, Result
+
 from jvi.geo.point2d import Point, Points
 from jvi.geo.size2d import Size
-from rustshed import Result, Err, Ok
 
 
 def to_point(p: Point | Size | list | tuple) -> Result[Point, str]:
@@ -13,13 +14,13 @@ def to_point(p: Point | Size | list | tuple) -> Result[Point, str]:
         return Ok(Point.new(p.width, p.height))
     if (isinstance(p, list) or isinstance(p, tuple)) and len(p) == 2:
         return Ok(Point.new(p[0], p[1]))
-    return Err("[ERR] type %s cannot convert to Point" % type(p))
+    return Err(f"[ERR] type {type(p)} cannot convert to Point")
 
 
 def to_points(points: Iterable) -> Result[Points, str]:
     """转换成点集"""
     if not isinstance(points, Iterable):
-        return Err("[ERR] type %s is not iterable" % type(points))
+        return Err(f"[ERR] type {type(points)} is not iterable")
     ps = []
     for p in points:
         p = to_point(p)
@@ -34,7 +35,7 @@ def to_size(s: Size | Point | list | tuple) -> Result[Size, str]:
     if isinstance(s, Size):
         return Ok(s)
     if isinstance(s, Point):
-        return Ok(Size(s.x, s.y))
+        return Ok(Size.new(s.x, s.y))
     if (isinstance(s, list) or isinstance(s, tuple)) and len(s) == 2:
-        return Ok(Size(s[0], s[1]))
-    return Err("[ERR] type %s cannot convert to Size" % type(s))
+        return Ok(Size.new(s[0], s[1]))
+    return Err(f"[ERR] type {type(s)} cannot convert to Size")

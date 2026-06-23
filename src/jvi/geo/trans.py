@@ -1,4 +1,4 @@
-from typing import Iterable
+from collections.abc import Iterable
 
 from jvi.geo.point2d import Point, Points
 from jvi.geo.rectangle import Rect

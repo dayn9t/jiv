@@ -34,11 +34,9 @@ class VideoViewer(ImageViewer):
     def on_draw(self, canvas: ndarray, pos: Point):
         """设置窗口重绘事件响应"""
         # self.record().draw_on(canvas, pos)
-        pass
 
     def image_at(self, index: int) -> Optional:
         """获取指定索引的图片"""
-
         print("index:", index)
 
         frame = self.__frames.get(index)

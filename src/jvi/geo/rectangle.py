@@ -2,13 +2,13 @@ from copy import copy
 from random import uniform
 from typing import Any, Protocol, Self
 
-from jcx.m.number import align_down, Real
 from pydantic import BaseModel
-from rustshed import Option, Null, Some
+from rustshed import Null, Option, Some
 
 from jvi.geo import to_zero
 from jvi.geo.point2d import Point, Points
 from jvi.geo.size2d import Size
+from jvi.number import Real, align_down
 
 
 class Rect(BaseModel):
@@ -365,7 +365,6 @@ class PHasRect(Protocol):
 
     def rect(self) -> Rect:
         """获取对象Rect"""
-        pass
 
 
 def letterbox(src: Size, dst: Size) -> Rect:
@@ -377,7 +376,6 @@ def letterbox(src: Size, dst: Size) -> Rect:
 
 def center_tile_rect(size: Size, tile_side: int, row: int, col: int) -> Rect:
     """ "计算瓦片所在矩形区域"""
-
     x = (size.width - col * tile_side) / 2
     y = (size.height - row * tile_side) / 2
 

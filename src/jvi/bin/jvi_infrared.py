@@ -1,13 +1,14 @@
-#!/opt/ias/env/bin/python
+#!/usr/bin/env python3
 
 import argparse
 from pathlib import Path
 
 import arrow
 from jcx.sys.fs import files_in, stem_append
-from jvi.common import JVI_ASSERTS
+
+from jvi.common import JVI_ASSETS
 from jvi.drawing.color import *
-from jvi.drawing.shape import polylines, cross, rectangle
+from jvi.drawing.shape import cross, polylines, rectangle
 from jvi.geo.point2d import array_normalize
 from jvi.geo.rectangle import Rect
 from jvi.geo.size2d import Size
@@ -65,7 +66,7 @@ def match_image() -> None:
     im_a = ImageNda.load(a)
     im_b = ImageNda.load(b)
 
-    size_b = Size(1060, 800)
+    size_b = Size.new(1060, 800)
     center_b = im_a.size().center()
     center_b.x += -34
     center_b.y += -0
@@ -88,7 +89,7 @@ def match_image() -> None:
 
 def show_color() -> None:
     """尝试利用彩虹调色板分类热度图"""
-    rainbow_file = JVI_ASSERTS / "infrared/rainbow.jpg"
+    rainbow_file = JVI_ASSETS / "infrared/rainbow.jpg"
     palette = load_palette_hs(rainbow_file)
 
     folder = "/data/site-b/sewage/demo/rainbow/"
@@ -111,7 +112,7 @@ def show_color() -> None:
 
     print(src, dst)
 
-    trace_images([src, dst], 'Infrared', box_size=Size(1920, 540))
+    trace_images([src, dst], 'Infrared', box_size=Size.new(1920, 540))
     close_all_windows()
 """
 

@@ -1,7 +1,7 @@
 from pathlib import Path
 
 import imageio.v2 as iio
-from jcx.sys.fs import StrPath, make_parents, files_in
+from jcx.sys.fs import StrPath, files_in, make_parents
 
 from jvi.geo.size2d import Size
 from jvi.image.image_nda import ImageNda, ImageNdas
@@ -66,7 +66,6 @@ def save_images(
 
 def _save_images_iio(images: ImageNdas, path: Path, fps: float) -> None:
     """保存图片集合成动画/视频文件"""
-
     fourcc_tab = {".mp4": "h264"}  # require libwebp-dev
     codec = fourcc_tab.get(path.suffix)
     assert codec, "不支持的文件格式"

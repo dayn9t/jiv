@@ -1,17 +1,28 @@
-from typing import Optional
 
 import cv2
 import numpy as np
+
 from jvi.drawing.color import Color
-from jvi.geo.point2d import Points, Point
+from jvi.geo.point2d import Point, Points
 from jvi.geo.rectangle import Rect
-from jvi.geo.size2d import absolutize_points, Size
-from jvi.image.image_nda import ImageNda, new_gray, ImageNdas
+from jvi.geo.size2d import Size, absolutize_points
+from jvi.image.image_nda import ImageNda, ImageNdas, new_gray
 
 
 def np_shape(size: Size) -> tuple[int, int]:
     """Size转化成numpy形状"""
     return int(size.height), int(size.width)
+
+
+def ndarray_size(arr: np.ndarray) -> Size:
+    """ndarray 形状 -> Size (width=列数, height=行数)."""
+    rows, cols = arr.shape[:2]
+    return Size.new(cols, rows)
+
+
+def ndarray_rect(arr: np.ndarray, r: Rect) -> np.ndarray:
+    """按 Rect 切片 ndarray."""
+    return arr[int(r.y):int(r.y + r.height), int(r.x):int(r.x + r.width)]
 
 
 def points_to_mat(roi: Points) -> np.ndarray:
@@ -27,7 +38,7 @@ def mat_to_points(mat: np.ndarray) -> Points:
     return [Point.new(p[0], p[1]) for p in mat]
 
 
-def make_mask(size: Size, roi: Points, mask: Optional[ImageNda] = None) -> ImageNda:
+def make_mask(size: Size, roi: Points, mask: ImageNda | None = None) -> ImageNda:
     """制造指定ROI掩码图"""
     shape = (size.height, size.width)
     if (
@@ -60,8 +71,8 @@ def make_roi_surround_color(img: ImageNda, roi: Points, channel: int = 0) -> Non
 def copy_mask(
     src: ImageNda,
     mask: ImageNda,
-    dst: Optional[ImageNda] = None,
-    bg_color: Optional[Color] = None,
+    dst: ImageNda | None = None,
+    bg_color: Color | None = None,
 ) -> ImageNda:
     """根据mask复制"""
     if dst is None or not src.same_shape_type(dst):

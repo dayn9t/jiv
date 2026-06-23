@@ -1,6 +1,4 @@
-'''
-
-FIXME: 想用BaseModel作为几何类型的基类, 尝试失败
+'''FIXME: 想用BaseModel作为几何类型的基类, 尝试失败
 
 from datetime import datetime
 from typing import List, Optional

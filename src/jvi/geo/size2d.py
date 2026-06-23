@@ -1,12 +1,12 @@
 import re
 from copy import copy
-from typing import Optional, Final, Self
+from typing import Final, Self
 
-from jcx.m.number import real_2d, Real1_2D, Real
 from pydantic import BaseModel
 
 from jvi.geo import is_normalized
-from jvi.geo.point2d import Points, Point
+from jvi.geo.point2d import Point, Points
+from jvi.number import Real, Real1_2D, real_2d
 
 
 class Size(BaseModel):
@@ -40,9 +40,8 @@ class Size(BaseModel):
     def brief(self) -> str:
         """获取简要描述"""
         if self.is_int():
-            return "{}x{}".format(int(self.width), int(self.height))
-        else:
-            return "{}x{}".format(self.width, self.height)
+            return f"{int(self.width)}x{int(self.height)}"
+        return f"{self.width}x{self.height}"
 
     def area(self) -> Real:
         """获取面积"""
@@ -228,9 +227,8 @@ resolutions: Final = {
 }
 
 
-def size_parse(s: str) -> Optional[Size]:
+def size_parse(s: str) -> Size | None:
     """解析字符串获取尺寸"""
-
     size = resolutions.get(s)
     if size:
         return size

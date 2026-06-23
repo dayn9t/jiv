@@ -1,9 +1,10 @@
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Optional, TypeAlias
+from typing import TypeAlias
 
 import cv2  # type: ignore
 from jcx.sys.fs import files_in
+
 from jvi.geo.point2d import Point
 from jvi.geo.rectangle import Rect
 from jvi.geo.size2d import Size
@@ -29,7 +30,7 @@ class PanoramaInfo:
 
     size: Size
     """全图尺寸"""
-    background: Optional[str] = None
+    background: str | None = None
     """背景图"""
     tiles: list[TileInfo] = field(default_factory=list)
     """瓦片图列表"""
@@ -40,7 +41,6 @@ class PanoramaInfo:
 
     def load_tiles(self, no_background: bool) -> ImageNda:
         """ "加载图片集合"""
-
         assert self.background
         pano = (
             ImageNda.load(self.background, cv2.IMREAD_UNCHANGED)
@@ -50,7 +50,7 @@ class PanoramaInfo:
         tile_size = None
         print("开始加载图片:")
         for i, tile in enumerate(self.tiles):
-            print("  #%d %s" % (i, tile.file))
+            print(f"  #{i} {tile.file}")
             img = ImageNda.load(tile.file, cv2.IMREAD_UNCHANGED)  # FIXME:
             assert img is not None
 
@@ -80,7 +80,6 @@ def divide_sparse(
     file_name_fmt: str = "%02d-%02d.png",
 ) -> PanoramaInfo:
     """把拼接好的图像分割稀疏块"""
-
     pano_size = image.size()
     pano_info = PanoramaInfo(pano_size, None)
 
@@ -97,7 +96,7 @@ def divide_sparse(
             x = i % cols
             y = i // rows
             file = dst_dir / (file_name_fmt % (x, y))
-            print("  #%d %s" % (i, file))
+            print(f"  #{i} {file}")
             roi = image.roi(rect)
             roi.save(file)
             pano_info.tiles.append(TileInfo(str(file), rect))
@@ -127,13 +126,13 @@ def panorama_from_dir(
         size = img.size()
         if not pano_info:
             tile_size = size
-            pano_size = tile_size * Size(cols, rows)
+            pano_size = tile_size * Size.new(cols, rows)
             pano_info = PanoramaInfo(pano_size, None)
         assert size == tile_size
 
         x = i % cols
         y = i // rows
-        pos = Point(x * size.width, y * size.height)
+        pos = Point.new(x * size.width, y * size.height)
         rect = Rect.from_ps(pos, size)
         pano_info.tiles.append(TileInfo(str(f), rect))
         if verbose:

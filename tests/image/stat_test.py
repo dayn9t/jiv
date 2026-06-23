@@ -55,7 +55,6 @@ def test_dist_vector() -> None:
 
 def demo_hsv() -> None:
     """测试 HSV 中色度变化的影响"""
-
     im0 = ImageNda.load(LENA_PATH)
     ims = []
     for i in range(4):

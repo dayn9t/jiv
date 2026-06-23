@@ -1,7 +1,7 @@
 [project]
 name = "jvi"
 version = "0.4.5"
-description = "Add your description here"
+description = "图像 & 视频基础库 (几何/图像/视频/绘制原语)"
 readme = "README.md"
 authors = [
     { name = "dayn9t" }
@@ -14,25 +14,36 @@ dependencies = [
     "typer",
     "loguru",
     "arrow",
-    "pre-commit",
-    "dataclasses-json",
     "numpy",
     "opencv-contrib-python",
-    "opencv_python",
     "Pillow",
-    "types-Pillow",
     "imageio",
-    "dashscope>=1.24.2",
 ]
 
 [dependency-groups]
 dev = [
+    "coverage[toml]",
+    "pre-commit",
+    "pyright",
     "pytest",
+    "pytest-cov",
+    "types-Pillow",
 ]
 
-
 [project.scripts]
-#jvi = "jvi:main"
+jvi_extract_frames = "jvi.bin.jvi_extract_frames:app"
+jvi_resize = "jvi.bin.jvi_resize:app"
+jvi_cut = "jvi.bin.jvi_cut:app"
+jvi_letterbox = "jvi.bin.jvi_letterbox:app"
+jvi_blur = "jvi.bin.jvi_blur:app"
+jvi_img2video = "jvi.bin.jvi_img2video:app"
+jvi_video2img = "jvi.bin.jvi_video2img:app"
+jvi_superres = "jvi.bin.jvi_superres:app"
+jvi_ff_remux = "jvi.bin.jvi_ff_remux:app"
+jvi_imp = "jvi.bin.jvi_imp:app"
+jvi_tile_dir = "jvi.bin.jvi_tile_dir:app"
+jvi_tile_match = "jvi.bin.jvi_tile_match:app"
+jvi_tile_viewer = "jvi.bin.jvi_tile_viewer:app"
 
 [build-system]
 requires = ["hatchling"]
@@ -40,3 +51,25 @@ build-backend = "hatchling.build"
 
 [tool.hatch.metadata]
 allow-direct-references = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["jvi"]
+branch = true
+omit = [
+    "*/tests/*",
+    "*/__pycache__/*",
+]
+
+[tool.coverage.report]
+show_missing = true
+
+[tool.pyright]
+typeCheckingMode = "basic"
+pythonVersion = "3.12"
+include = ["src"]
+exclude = ["**/__pycache__"]
+reportMissingImports = true
+reportMissingTypeStubs = false

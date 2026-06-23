@@ -1,9 +1,9 @@
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
 
 import numpy as np
 from arrow import Arrow
+
 from jvi.geo.size2d import Size
 from jvi.image.image_nda import ImageNda
 
@@ -14,9 +14,9 @@ class ImageFactory:
 
     origin: ImageNda
     """原始图片"""
-    path: Optional[Path] = None
+    path: Path | None = None
     """图片路径"""
-    gray: Optional[ImageNda] = None
+    gray: ImageNda | None = None
     """对应的灰度图"""
 
     def size(self) -> Size:
@@ -32,7 +32,7 @@ class ImageFactory:
 class ImageFactorySet:
     """图片工厂集合"""
 
-    factories: list[Optional[ImageFactory]]
+    factories: list[ImageFactory | None]
     """图片工厂数组"""
     time: Arrow
 

@@ -1,6 +1,6 @@
-from typing import Optional
 
 import cv2
+
 from jvi.geo.size2d import Size
 from jvi.image.image_nda import ImageNda, ImageNdas
 from jvi.image.proc import tile
@@ -8,9 +8,9 @@ from jvi.image.proc import tile
 
 def trace_image(
     image: ImageNda,
-    title: Optional[str] = None,
+    title: str | None = None,
     delay: int = 0,
-    box_size: Optional[Size] = None,
+    box_size: Size | None = None,
     auto_close: bool = True,
 ) -> tuple[int, ImageNda]:
     """跟踪显示图片，自动缩放"""
@@ -33,7 +33,7 @@ def trace_image(
 
 def trace_images(
     images: ImageNdas,
-    title: Optional[str] = None,
+    title: str | None = None,
     delay: int = 0,
     box_size: Size = Size(),
     auto_close: bool = True,

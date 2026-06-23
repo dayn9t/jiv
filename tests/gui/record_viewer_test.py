@@ -1,4 +1,4 @@
-from jvi.gui.record_viewer import load_dir_records, FileRecord, RecordViewer
+from jvi.gui.record_viewer import FileRecord, RecordViewer, load_dir_records
 
 
 def main() -> None:

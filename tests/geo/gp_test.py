@@ -1,4 +1,4 @@
-from typing import Optional, Generic
+from typing import Generic, Optional
 
 from pydantic import BaseModel
 
@@ -75,8 +75,8 @@ class TreeLike(Protocol):
 class SimpleTree:
     def __init__(self, value: int) -> None:
         self.value = value
-        self.left: Optional["SimpleTree"] = None
-        self.right: Optional["SimpleTree"] = None
+        self.left: SimpleTree | None = None
+        self.right: SimpleTree | None = None
 
 
 def test_tree() -> None:

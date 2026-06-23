@@ -1,11 +1,11 @@
-from typing import Final, Optional
+from typing import Final
 
 import cv2
 import numpy as np
-from PIL import Image as ImagePIL
 from jcx.sys import fs
 from loguru import logger
-from rustshed import Result, Err, Ok
+from PIL import Image as ImagePIL
+from rustshed import Err, Ok, Result
 
 from jvi.image.image import *
 
@@ -45,10 +45,10 @@ class ImageNda(Image):
     def new_as(
         cls,
         image: Image,
-        size: Optional[Size] = None,
+        size: Size | None = None,
         channel: int = 0,
         dtype=None,
-        color: Optional[ImageColor] = None,
+        color: ImageColor | None = None,
     ) -> Self:
         """创建图片，缺省参数与指定图片相同"""
         s = size or image.size()
@@ -80,10 +80,10 @@ class ImageNda(Image):
         self,
         size: Size = Size.zero(),
         channel: int = 3,
-        shape: Optional[tuple] = None,
+        shape: tuple | None = None,
         dtype: DType = DType.U8,
-        data: Optional[np.ndarray] = None,
-        color: Optional[ImageColor] = None,
+        data: np.ndarray | None = None,
+        color: ImageColor | None = None,
     ):
         """构造图像"""
         if data is not None:
@@ -142,7 +142,7 @@ class ImageNda(Image):
         cv2.copyTo(self._data, None, other.data())
 
     def convert_to(self, other: Self) -> None:
-        raise NotImplementedError()
+        raise NotImplementedError
 
     def set_to(self, color: ImageColor) -> None:
         """设置颜色"""

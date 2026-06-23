@@ -1,17 +1,16 @@
-from dataclasses import dataclass
-from pathlib import Path
-from typing import Optional, TypeAlias
+from dataclasses import dataclass, field
+from typing import TypeAlias
 
 import cv2
 import numpy as np
-from jcx.sys.fs import files_in
+from loguru import logger
+
 from jvi.drawing.color import LIME
 from jvi.geo.gp import dist_tuple
 from jvi.geo.rectangle import Rect, Rects
-from jvi.geo.size2d import Size, SIZE_HD
+from jvi.geo.size2d import Size
 from jvi.image.image_nda import ImageNda
 from jvi.image.proc import resize
-from loguru import logger
 
 DMatches: TypeAlias = list[cv2.DMatch]
 """匹配点集"""
@@ -37,7 +36,7 @@ class ImageMatchParams:
     """最少匹配特征数，低于该值表示完全失配"""
     max_top2_ratio: float = 0.7
     """最优/次优匹配点匹配距离比值，越小则最优匹配越可信，该特征越好"""
-    size: Size = Size(224, 224)
+    size: Size = field(default_factory=lambda: Size.new(224, 224))
     """图像尺寸"""
 
 
@@ -59,7 +58,7 @@ class ImageMatcher:
         self.im2 = ImageNda(self.params.size)
 
     def match(
-        self, image1: ImageNda, image2: ImageNda, match_im: Optional[ImageNda] = None
+        self, image1: ImageNda, image2: ImageNda, match_im: ImageNda | None = None
     ) -> float:
         """匹配两幅图像，获取平均匹配距离(相对)"""
         size = self.params.size
@@ -112,7 +111,7 @@ class ImageMatcher:
         cv2.drawMatchesKnn(
             self.im1.data(), kp1, self.im2.data(), kp2, good, img_center.data()
         )
-        label = "matches=%d dist=%d" % (len(good), dist)
+        label = f"matches={len(good)} dist={dist}"
         cv2.putText(match_im.data(), label, (8, 16), 0, 0.5, LIME.bgr())
 
     def match_dist(
@@ -133,7 +132,6 @@ class ImageMatcher:
         self, image1: ImageNda, image2: ImageNda, tiles: Rects
     ) -> list[float]:
         """按瓦片区域分块匹配"""
-
         dists = []
         for r in tiles:
             # print('r:', r)

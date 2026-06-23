@@ -1,4 +1,4 @@
-from jvi.drawing.color import WHITE, RED, BLACK, COLORS7
+from jvi.drawing.color import BLACK, COLORS7, RED, WHITE
 from jvi.geo.point2d import Point
 from jvi.geo.size2d import SIZE_VGA
 from jvi.image.proc import *

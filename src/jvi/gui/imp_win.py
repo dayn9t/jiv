@@ -1,9 +1,10 @@
 import cv2
 from jcx.ui.key import Key
+
 from jvi.drawing.color import RED, YOLO_GRAY
 from jvi.drawing.shape import polylines
 from jvi.geo.point2d import Point
-from jvi.geo.size2d import Size, SIZE_HD
+from jvi.geo.size2d import SIZE_HD, Size
 from jvi.gui.image_win import ImageWin
 from jvi.image.image_nda import ImageNda
 
@@ -18,7 +19,7 @@ class ImpWin(ImageWin):
     def on_key(self, key: int):
         if key == Key.ESC or key & 0xFF == ord("q"):
             return 1
-        elif key == Key.BACKSPACE:
+        if key == Key.BACKSPACE:
             if self.points:
                 self.points.pop()
         elif key > 0:

@@ -1,10 +1,9 @@
 import types
 from dataclasses import dataclass
-from typing import Optional
 
 import cv2
 from jcx.sys.fs import StrPath
-from rustshed import Result, Option, Null, Some, Err, Ok
+from rustshed import Err, Null, Ok, Option, Result, Some
 
 from jvi.geo.size2d import Size
 from jvi.image.image_nda import ImageNda
@@ -65,9 +64,9 @@ class Capture:
 
     def __exit__(
         self,
-        exc_type: Optional[type[BaseException]],
-        exc_val: Optional[BaseException],
-        exc_tb: Optional[types.TracebackType],
+        exc_type: type[BaseException] | None,
+        exc_val: BaseException | None,
+        exc_tb: types.TracebackType | None,
     ) -> None:
         """上下文管理器退出时释放资源"""
         if hasattr(self, "_capture"):

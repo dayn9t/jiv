@@ -1,8 +1,5 @@
-#!/opt/ias/env/bin/python
+#!/usr/bin/env python3
 import argparse
-
-import sh
-
 
 # 参考: http://amoffat.github.io/sh/
 

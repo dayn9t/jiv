@@ -1,13 +1,12 @@
 from dataclasses import dataclass
-from typing import Optional
 
 import numpy as np
+
 from jvi.geo.rectangle import Rect
 from jvi.geo.size2d import Size
 from jvi.image.image_nda import ImageNda, ImageNdas
-from jvi.image.proc import to_gray, merge, split
+from jvi.image.proc import merge, split, to_gray
 from jvi.image.tile_set import TileSet
-
 
 # args = /data/site-a/sources/camera-id-0000 -v
 
@@ -37,7 +36,7 @@ class Sc3cImageFactory:
     def __init__(self):
         self._size = Size()
         self._items: list[ImageItem] = []
-        self._tile3: Optional[TileSet] = None
+        self._tile3: TileSet | None = None
 
     def __len__(self) -> int:
         """获取图片数量"""
@@ -71,7 +70,7 @@ class Sc3cImageFactory:
 
     def sc3c_images(self, rect: Rect = Rect.zero()) -> ImageNdas:
         """获取同色三通道图像:B3,G3,R3,Gray3"""
-        rect = rect if rect else Rect.from_size(self.size())
+        rect = rect or Rect.from_size(self.size())
         assert len(self._items) == CHANNEL_NUM
         images = []
         for i in range(CHANNEL_NUM):
@@ -83,7 +82,7 @@ class Sc3cImageFactory:
 
     def t3_image(self, rect: Rect = Rect.zero()) -> ImageNda:
         """获取3个源图像上指定区域, 合并成1x3(块)图像"""
-        rect = rect if rect else Rect.from_size(self.size())
+        rect = rect or Rect.from_size(self.size())
         assert len(self._items) == CHANNEL_NUM
 
         if self._tile3 is None or self._tile3.tile_size() != rect.size():
@@ -117,11 +116,11 @@ def a_test1():
     fac.push(a3d)
     fac.push(a3d)
     fac.push(a3d)
-    ims = fac.sc3c_images(Rect(0, 0, 2, 1))
+    ims = fac.sc3c_images(Rect.new(0, 0, 2, 1))
 
     for i, im in enumerate(ims):
-        print("sc3cim%d" % i, im.shape, ":\n", im)
-    ts = fac.t3_image(Rect(0, 0, 2, 2))
+        print(f"sc3cim{i}", im.shape, ":\n", im)
+    ts = fac.t3_image(Rect.new(0, 0, 2, 2))
     print("tile1x3", ts.shape, ":\n", ts)
 
     b = 10

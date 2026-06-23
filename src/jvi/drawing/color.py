@@ -24,9 +24,8 @@ class Color(BaseModel):
             g = i % 256
             r = i // 256
             return cls.new(r, g, b)
-        else:
-            name = name.upper().replace(" ", "_")
-            return colors.get(name, None)
+        name = name.upper().replace(" ", "_")
+        return colors.get(name, None)
 
     @classmethod
     def parse(cls, name: str) -> "Color":
@@ -346,7 +345,7 @@ DIM_GRAY: Final = Color.new(105, 105, 105)
 """暗灰色"""
 BLACK: Final = Color.new(0, 0, 0)
 """黑"""
-YOLO_GRAY: Final = Color.new(114, 114, 114)  # /opt/ias/env/lib/yolo5/utils/general.py
+YOLO_GRAY: Final = Color.new(114, 114, 114)  # YOLOv5 默认灰 (ultralytics/yolov5: utils/general.py)
 """YOLO灰色"""
 
 COLORS7: Final = [RED, ORANGE, YELLOW, GREEN, CYAN, BLUE, PURPLE]

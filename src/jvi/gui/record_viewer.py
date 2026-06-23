@@ -1,13 +1,15 @@
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TypeAlias, Protocol, Sequence, TypeVar, Generic, List, Optional
+from typing import Generic, Protocol, TypeAlias, TypeVar
 
 from jcx.sys.fs import StrPath
+from rustshed import Null, Option
+
 from jvi.geo.point2d import Point
-from jvi.geo.size2d import Size, SIZE_HD
+from jvi.geo.size2d import SIZE_HD, Size
 from jvi.gui.image_viewer import ImageViewer
 from jvi.image.image_nda import ImageNda
-from rustshed import Option, Null
 
 
 @dataclass
@@ -16,15 +18,12 @@ class PImageEntry(Protocol):
 
     def get_image(self) -> ImageNda:
         """获取图片"""
-        pass
 
-    def image_file(self) -> Optional[Path]:
+    def image_file(self) -> Path | None:
         """获取图片路径"""
-        pass
 
     def draw_on(self, canvas: ImageNda, pos: Point) -> None:
         """把图片信息绘制在画板上"""
-        pass
 
 
 ImageEntries: TypeAlias = Sequence[PImageEntry]
@@ -38,7 +37,7 @@ class RecordViewer(ImageViewer, Generic[IE]):
 
     def __init__(self, title: str, size: Size = SIZE_HD):
         super().__init__(title, size)
-        self._records: List[IE] = []
+        self._records: list[IE] = []
 
     def on_draw(self, canvas: ImageNda, pos: Point) -> None:
         """设置窗口重绘事件响应"""
@@ -48,7 +47,7 @@ class RecordViewer(ImageViewer, Generic[IE]):
         """获取指定索引的图片"""
         return self._records[index].get_image()
 
-    def cur_image_file(self) -> Optional[Path]:
+    def cur_image_file(self) -> Path | None:
         return self._records[self._index].image_file()
 
     def cur_image_file_unwrap(self) -> Path:
@@ -60,7 +59,7 @@ class RecordViewer(ImageViewer, Generic[IE]):
         """获取图片总数"""
         return len(self._records)
 
-    def set_records(self, records: List[IE]) -> None:
+    def set_records(self, records: list[IE]) -> None:
         """设置记录"""
         # self._records = sorted(records)
         self._records = records
@@ -93,7 +92,6 @@ class FileRecord(PImageEntry):
         """把记录绘制在画板上"""
         # label = self.path.name
         # draw_boxf(canvas, Rect(0.25, 0.25, 0.5, 0.5), GREEN, label, 3)
-        pass
 
 
 FileRecords: TypeAlias = list[FileRecord]

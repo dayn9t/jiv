@@ -21,7 +21,6 @@ def value_map(img_1c: ImageNda) -> dict[int, float]:
 
 def hue_hist(image: ImageNda, bins: int = 256) -> tuple[np.ndarray, np.ndarray]:
     """计算图像色度直方图"""
-
     hsv = cv2.cvtColor(image.data(), cv2.COLOR_BGR2HSV)
     hue = hsv[..., 0]
 
@@ -31,7 +30,6 @@ def hue_hist(image: ImageNda, bins: int = 256) -> tuple[np.ndarray, np.ndarray]:
 
 def hist_vector(image: ImageNda, bins: int = 256) -> np.ndarray:
     """获取图像分布向量"""
-
     hist, edge = np.histogram(image.data(), bins, (0, 255), density=True)
     hist *= edge[1] - edge[0]
     assert hist.shape == (bins,)
@@ -64,5 +62,4 @@ def calc_show_hist(image: ImageNda, bins: int = 128, width_factor: float = 0.7) 
 
 def top_color_3c(_image: ImageNda, _ratio: float = 0.9) -> list[tuple[Color, float]]:
     """获取3通道图像前ratio颜色"""
-
     return []

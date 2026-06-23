@@ -1,14 +1,15 @@
 from dataclasses import dataclass, field
-from typing import Optional, TypeAlias
+from typing import TypeAlias
 
 import cv2
 import numpy as np
+
 from jvi.drawing.color import random_color
 from jvi.drawing.shape import polylines
 from jvi.geo.point2d import Point, Points, array_normalize
 from jvi.geo.size2d import Size
 from jvi.image.image_nda import ImageNda
-from jvi.image.proc import to_gray, threshold_range, erode, resize, dilate, threshold
+from jvi.image.proc import dilate, erode, resize, threshold, threshold_range, to_gray
 from jvi.image.trace import trace_images
 from jvi.image.util import mat_to_points
 
@@ -41,11 +42,10 @@ def find_polygons(
     epsilon: int = 13,
     make_box: bool = False,
 ) -> BoxObjects:
-    """
-    图像中获取目标的外包多边形.
+    """图像中获取目标的外包多边形.
 
     Parameters
-        -------
+    ----------
         mask: 二值化图像.
 
         min_area: 为最小面积.
@@ -55,8 +55,9 @@ def find_polygons(
         epsilon: 多边形拟合步长
 
         make_box: True-拟合长方形, False-拟合多边形
+
     Returns
-        -------
+    -------
         out: 盒子目标集, 未归一化.
 
     """
@@ -81,7 +82,7 @@ def find_polygons(
             assert isinstance(box, np.ndarray)
             box1 = np.int0(box)
             assert isinstance(box1, np.ndarray)
-            polygon = [Point(x, y) for x, y in box1]
+            polygon = [Point.new(x, y) for x, y in box1]
         else:  # 拟合多边形
             approx1 = cv2.approxPolyDP(contour, epsilon, True)  # 拟合精确度
             polygon = mat_to_points(approx1)
@@ -112,9 +113,9 @@ class OscrDetector:
         self._min_area_ratio = params.min_area_ratio
         self._scale = params.scale
 
-        self._im_color: Optional[ImageNda] = None  # 彩色图
-        self._im_gray: Optional[ImageNda] = None  # 灰度图
-        self._im_bin: Optional[ImageNda] = None  # 二值图
+        self._im_color: ImageNda | None = None  # 彩色图
+        self._im_gray: ImageNda | None = None  # 灰度图
+        self._im_bin: ImageNda | None = None  # 二值图
         self._objects: BoxObjects = []  # 检测到的目标
 
     def size(self) -> Size:

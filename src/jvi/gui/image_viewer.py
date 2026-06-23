@@ -1,9 +1,9 @@
 from abc import abstractmethod
 from dataclasses import dataclass
-from typing import Optional
 
 from jcx.ui.key import Key
-from jvi.geo.size2d import Size, SIZE_HD
+
+from jvi.geo.size2d import SIZE_HD, Size
 from jvi.gui.image_win import ImageWin
 from jvi.image.image_nda import ImageNda
 
@@ -13,7 +13,7 @@ class ImageRecord:
     """传感器参数"""
 
     file: str = ""
-    image: Optional[ImageNda] = None
+    image: ImageNda | None = None
 
 
 class ImageViewer(ImageWin):
@@ -38,24 +38,21 @@ class ImageViewer(ImageWin):
     @abstractmethod
     def image_at(self, index: int) -> ImageNda:
         """获取指定索引的图片"""
-        pass
 
     @abstractmethod
     def image_count(self) -> int:
         """获取图片总数"""
-        pass
 
     def on_change_image(self, index: int) -> None:
         """当图片改变时更新数据"""
-        pass
 
     def on_key(self, key: int) -> int:
         """按键处理程序"""
         if key == Key.ESC:
             return 1
-        elif key == -1:
+        if key == -1:
             return 0
-        elif key == Key.F1:
+        if key == Key.F1:
             self.show_help()
         else:
             # print('key:', key)
