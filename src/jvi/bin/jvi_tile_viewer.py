@@ -40,10 +40,7 @@ def main(
 ) -> None:
     """加载 panorama 全景信息并查看/导出瓦片图."""
     _ = verbose
-    # FIXME: PanoramaInfo 为 dataclass 非 pydantic BaseModel, jcx load_json 的泛型
-    # 约束 [BMT: BaseModel] 无法接受它; 运行时靠 msgspec 解析 dataclass 仍可工作.
-    # 此 ignore 为跨库 dataclass/pydantic 边界的静态约束限制, 非类型放水.
-    pano_info = load_json(panorama, PanoramaInfo).unwrap()  # type: ignore[type-var]
+    pano_info = load_json(panorama, PanoramaInfo).unwrap()
     assert pano_info, "瓦片全景信息加载失败"
 
     img_pano = pano_info.load_tiles(no_background)

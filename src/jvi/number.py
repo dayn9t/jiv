@@ -20,10 +20,16 @@ def real_2d(n: Real1_2D) -> tuple[Real, Real]:
 
 
 def align_down(value: Real, alignment: Real) -> Real:
-    """向下对齐到 alignment 的整数倍 (floor)."""
-    return value // alignment * alignment
+    """向下对齐到 alignment 的整数倍.
+
+    还原自 jcx.m.number.align_down: `int(a / b) * b` (浮点截断, 正数 floor).
+    """
+    return int(value / alignment) * alignment
 
 
 def align_round(value: Real, alignment: Real) -> Real:
-    """四舍五入对齐到 alignment 的最近整数倍."""
-    return round(value / alignment) * alignment
+    """向上对齐到 alignment 的整数倍 (ceil-align).
+
+    还原自 jcx.m.number.align_round: `int(n + align_num / 2) // align_num * align_num`.
+    """
+    return int(value + alignment / 2) // alignment * alignment

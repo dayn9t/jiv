@@ -13,7 +13,7 @@ from jvi.image.tile_set import TileSet
 # args = /data/site-a/sources/camera-id-0000 -v
 
 
-@dataclass
+@dataclass(frozen=True, slots=True)
 class ImageItem:
     """图像条目"""
 

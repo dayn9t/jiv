@@ -1,11 +1,11 @@
 from __future__ import annotations
 
-from dataclasses import dataclass, field
 from pathlib import Path
 
 import cv2
 from jcx.sys.fs import files_in
 from loguru import logger
+from pydantic import BaseModel, Field
 
 from jvi.geo.point2d import Point
 from jvi.geo.rectangle import Rect
@@ -13,8 +13,7 @@ from jvi.geo.size2d import Size
 from jvi.image.image_nda import ImageNda
 
 
-@dataclass(frozen=True, slots=True)
-class TileInfo:
+class TileInfo(BaseModel):
     """瓦片信息"""
 
     file: str
@@ -26,15 +25,14 @@ class TileInfo:
 type TileInfos = list[TileInfo]
 
 
-@dataclass(frozen=True, slots=True)
-class PanoramaInfo:
+class PanoramaInfo(BaseModel):
     """全景图信息"""
 
     size: Size
     """全图尺寸"""
     background: str | None = None
     """背景图"""
-    tiles: list[TileInfo] = field(default_factory=list)
+    tiles: list[TileInfo] = Field(default_factory=list)
     """瓦片图列表"""
 
     def tile_size(self) -> Size:
@@ -84,7 +82,7 @@ def divide_sparse(
 ) -> PanoramaInfo:
     """把拼接好的图像分割稀疏块"""
     pano_size = image.size()
-    pano_info = PanoramaInfo(pano_size, None)
+    pano_info = PanoramaInfo(size=pano_size, background=None)
 
     tile_rects = Rect.from_size(pano_size).to_tiles(rows=rows, cols=cols)
     logger.info("开始切分稀疏瓦片图：")
@@ -102,7 +100,7 @@ def divide_sparse(
             logger.info("  #{} {}", i, file)
             roi = image.roi(rect)
             roi.save(file)
-            pano_info.tiles.append(TileInfo(str(file), rect))
+            pano_info.tiles.append(TileInfo(file=str(file), rect=rect))
 
     return pano_info
 
@@ -134,14 +132,14 @@ def panorama_from_dir(
         if not pano_info:
             tile_size = size
             pano_size = tile_size * Size.new(cols, rows)
-            pano_info = PanoramaInfo(pano_size, None)
+            pano_info = PanoramaInfo(size=pano_size, background=None)
         assert size == tile_size
 
         x = i % cols
         y = i // rows
         pos = Point.new(x * size.width, y * size.height)
         rect = Rect.from_ps(pos, size)
-        pano_info.tiles.append(TileInfo(str(f), rect))
+        pano_info.tiles.append(TileInfo(file=str(f), rect=rect))
         if verbose:
             logger.info("{} {}", i, pos)
     assert pano_info is not None

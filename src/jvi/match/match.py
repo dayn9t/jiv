@@ -21,7 +21,7 @@ type DMatchMat = list[DMatches]
 """匹配矩阵, 每个点匹配一个以上候选点, 但前只选择一个候补匹配点"""
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class ImageMatchParams:
     """匹配参数"""
 

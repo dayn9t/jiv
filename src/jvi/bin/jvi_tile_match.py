@@ -46,7 +46,7 @@ def main(
     logger.info("匹配信息输出到：{}", out)
 
     files = files_in(template, ext)
-    pano_info = PanoramaInfo(ndarray_size(img_src.data()), str(src))
+    pano_info = PanoramaInfo(size=ndarray_size(img_src.data()), background=str(src))
 
     for i, f in enumerate(files):
         logger.info("开始搜索: {}", f.name)
@@ -60,7 +60,7 @@ def main(
         logger.info("{} {} {} {}", i, pos, v, msg)
 
         rect = Rect.from_ps(pos1, size)
-        pano_info.tiles.append(TileInfo(str(f), rect))
+        pano_info.tiles.append(TileInfo(file=str(f), rect=rect))
 
         save_json(pano_info, out)
 
