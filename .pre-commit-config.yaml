@@ -13,3 +13,14 @@ repos:
 
       # Formatter - runs ruff format
       - id: ruff-format
+
+  # Mypy - static type checking via uv (resolves local file:// deps like jcx).
+  # Config in pyproject [tool.mypy] (strict=true).
+  - repo: local
+    hooks:
+      - id: mypy
+        name: mypy (strict)
+        entry: uv run mypy --strict src/
+        language: system
+        types: [python]
+        pass_filenames: false
