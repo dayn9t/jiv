@@ -16,7 +16,7 @@ from jcx.ui.key import Key
 from jvi.image.image_nda import ImageNda
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description="图像工具箱")
     parser.add_argument("source", type=str, help="数据源，文件/目录")
     parser.add_argument("--img-size", type=int, default=224, help="输入图像尺寸")
@@ -47,13 +47,15 @@ def main():
 
     ratio_list = []
 
-    for i, f in enumerate(files):
+    for _i, f in enumerate(files):
         img = ImageNda.load(f)  # BGR
         if img is None:
             # print(i, f + '\tERROR')
             continue
 
-        ratio = img.shape[0] / img.shape[1]
+        # FIXME(原bug): img.shape[0] 对方法对象取下标, 运行时必崩; 改为 shape().
+        shape = img.shape()
+        ratio = shape[0] / shape[1]
         if ratio not in radio_range:
             continue
 
@@ -61,7 +63,7 @@ def main():
         print(f)
 
         if opt.verbose:
-            cv2.imshow(opt.source, img)
+            cv2.imshow(opt.source, img.data())
             if cv2.waitKey(0) == Key.ESC.value:
                 break
     if opt.show_hist:

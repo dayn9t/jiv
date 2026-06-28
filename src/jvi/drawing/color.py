@@ -379,11 +379,7 @@ W3C16: Final = [
 def find_mod_colors() -> dict[str, Color]:
     """搜索模块内所有预定义颜色"""
     ns = inspect.getmembers(sys.modules[__name__])
-    cs = {}
-    for k, v in ns:
-        if isinstance(v, Color):
-            cs[k] = v
-    return cs
+    return {k: v for k, v in ns if isinstance(v, Color)}
 
 
 colors = find_mod_colors()

@@ -21,11 +21,11 @@ def test_closest_point() -> None:
     arr = rect_vertexes(0, 0, 10, 10)
 
     p = Point(x=4, y=7)
-    d2, p1 = closest_point(p, arr)
+    _d2, p1 = closest_point(p, arr)
     assert p1 == Point(x=0, y=10)
 
     p = Point(x=6, y=3)
-    d2, p1 = closest_point(p, arr)
+    _d2, p1 = closest_point(p, arr)
     assert p1 == Point(x=10, y=0)
 
 

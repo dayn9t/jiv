@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import cv2
 import numpy as np
+from loguru import logger
 from numpy import uint8
 
 from jvi.geo.point2d import Point
@@ -17,7 +18,7 @@ def find_template(src: np.ndarray, templ: np.ndarray) -> tuple[Point, float]:
     src = src.astype(int)
     templ = templ.astype(int)
 
-    size = ndarray_size(templ)
+    ndarray_size(templ)
 
     h = templ.shape[0]
     w = templ.shape[1]
@@ -26,10 +27,9 @@ def find_template(src: np.ndarray, templ: np.ndarray) -> tuple[Point, float]:
     var_min = float("inf")
     pos = Point.new(0, 0)
     for y in range(h_max + 1):
-        # if y % 100 == 0:
-        print("搜索行：", y)
+        logger.info("搜索行：{}", y)
         for x in range(w_max + 1):
-            print("搜索列：", x, var_min)
+            logger.info("搜索列：{} {}", x, var_min)
             r = Rect.new(x, y, w, h)
             roi = ndarray_rect(src, r)
             v = np.var(roi - templ)
@@ -79,18 +79,18 @@ def find_template_tile(src: np.ndarray, templ: np.ndarray) -> tuple[Point, float
     return pos, var_min
 
 
-def find_template_test():
+def find_template_test() -> None:
     img = np.ones([5, 6, 1], dtype=uint8)
     img[3, 3] = 10
 
     temp = np.ones([2, 2, 1], dtype=uint8)
     temp[1, 1] = 11
 
-    print("img:", img)
-    print("temp:", temp)
+    logger.info("img: {}", img)
+    logger.info("temp: {}", temp)
 
     p, v = find_template2(img, temp)
-    print(p, v)
+    logger.info("{} {}", p, v)
 
 
 if __name__ == "__main__":

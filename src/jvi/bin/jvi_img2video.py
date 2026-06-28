@@ -34,6 +34,7 @@ def main(
 ) -> None:
     """将 src_dir 下图片合成为视频 dst_file."""
     out_size = size_parse(size)
+    assert out_size is not None
 
     fourcc_tab = {
         ".mp4": "mp4v",
@@ -44,7 +45,8 @@ def main(
     if not fourcc:
         logger.error("不支持的文件格式: {}", dst_file.suffix)
         raise typer.Exit(1)
-    fourcc = cv2.VideoWriter_fourcc(*fourcc)
+    # cv2 stub 未导出 VideoWriter_fourcc, 通过 getattr 取得.
+    fourcc = getattr(cv2, "VideoWriter_fourcc")(*fourcc)  # noqa: B009
     writer = cv2.VideoWriter(str(dst_file), fourcc, fps, out_size.to_tuple_int())
 
     files = sorted(src_dir.rglob(pattern))
@@ -63,7 +65,7 @@ def main(
         if verbose:
             logger.info("{} {} OK", i, f.name)
 
-        dst_img = cv2.resize(src_img, out_size.to_tuple_int(), dst_img)
+        dst_img = cv2.resize(src_img.data(), out_size.to_tuple_int(), dst_img)
         for _ in range(repeat):
             writer.write(dst_img)
 

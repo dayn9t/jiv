@@ -41,9 +41,9 @@ def mat_to_points(mat: np.ndarray) -> Points:
 
 def make_mask(size: Size, roi: Points, mask: ImageNda | None = None) -> ImageNda:
     """制造指定ROI掩码图"""
-    shape = (size.height, size.width)
+    shape2 = (int(size.height), int(size.width))
     if (
-        isinstance(mask, ImageNda) and mask.shape() == shape
+        isinstance(mask, ImageNda) and mask.data().shape[:2] == shape2
     ):  # 已经存在尺寸合适mark,则返回
         return mask
 
@@ -52,12 +52,15 @@ def make_mask(size: Size, roi: Points, mask: ImageNda | None = None) -> ImageNda
     roi = absolutize_points(roi, size)
     roi_mat = points_to_mat(roi)
 
-    cv2.fillPoly(mask.data(), roi_mat, 255)
+    cv2.fillPoly(mask.data(), [roi_mat], (255,))
     return mask
 
 
 def make_roi_surround_color(img: ImageNda, roi: Points, channel: int = 0) -> None:
-    """让图像指定ROI之外部分变成单通道颜色, 用以凸显ROI. channel: 0-蓝色, 1-绿色, 2-红色"""
+    """让图像指定ROI之外部分变成单通道颜色, 用以凸显ROI.
+
+    channel: 0-蓝色, 1-绿色, 2-红色.
+    """
     mask = make_mask(img.size(), roi)
     cv2.bitwise_not(mask.data(), mask.data())
     # cv2.imshow("mask", mask)

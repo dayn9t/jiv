@@ -1,11 +1,9 @@
 from __future__ import annotations
 
-from abc import ABC
-from typing import Any
-
 import cv2
 from jcx.sys.fs import StrPath
 from jcx.ui.key import Key
+from loguru import logger
 
 from jvi.drawing.color import RED, Color
 from jvi.drawing.shape import polylines
@@ -15,13 +13,14 @@ from jvi.image.image_nda import ImageNda
 from jvi.image.proc import resize
 
 
-def mouse_callback(event: int, x: int, y: int, flags: int, me: Any) -> None:
-    if me:
-        me.on_mouse(event, Point.new(x, y), flags)
+def mouse_callback(event: int, x: int, y: int, flags: int, me: object) -> None:
+    """cv2 鼠标回调; me 为注册时透传的 ImageWin 实例 (userdata)."""
+    assert isinstance(me, ImageWin)
+    me.on_mouse(event, Point.new(x, y), flags)
 
 
-class ImageWin(ABC):
-    def __init__(self, title: str, size: Size = SIZE_HD):
+class ImageWin:
+    def __init__(self, title: str, size: Size = SIZE_HD) -> None:
         self._title = title
         cv2.namedWindow(self._title)
         cv2.setMouseCallback(self._title, mouse_callback, self)
@@ -70,7 +69,7 @@ class ImageWin(ABC):
         """抓图"""
         assert self
         self._canvas.save(file)
-        print(f"抓图保存: {file}")
+        logger.info("抓图保存: {}", file)
 
     def refresh(self) -> None:
         """刷新窗口"""
@@ -129,7 +128,7 @@ class ImageWin(ABC):
 
 
 class PolylinesWin(ImageWin):
-    def __init__(self, title: str, size: Size):
+    def __init__(self, title: str, size: Size) -> None:
         super().__init__(title, size)
         self.points: Points = []
         self.counter = 0
@@ -141,7 +140,7 @@ class PolylinesWin(ImageWin):
             if self.points:
                 self.points.pop()
         elif key > 0:
-            print("key:", key)
+            logger.info("key: {}", key)
         return 0
 
     def on_draw(self, canvas: ImageNda, _pos: Point) -> None:
@@ -153,14 +152,14 @@ class PolylinesWin(ImageWin):
         # print(flags)
         self.points.append(p)
         if flags & cv2.EVENT_FLAG_CTRLKEY:
-            print("CTRL")
+            logger.info("CTRL")
         if flags & cv2.EVENT_FLAG_ALTKEY:
-            print("ALT")
+            logger.info("ALT")
         if flags & cv2.EVENT_FLAG_SHIFTKEY:
-            print("SHIFT")
+            logger.info("SHIFT")
         # cv2.setWindowTitle()
 
     def on_idle(self) -> None:
         self.counter += 1
         if self.counter % 20 == 0:
-            print(f"#{self.counter} idle")
+            logger.info("#{} idle", self.counter)

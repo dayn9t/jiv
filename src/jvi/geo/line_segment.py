@@ -7,7 +7,7 @@ from typing import Self
 from jvi.geo.point2d import Point, Points
 
 
-@dataclass
+@dataclass(frozen=True, slots=True)
 class LineSegment:
     """线段"""
 
@@ -18,13 +18,13 @@ class LineSegment:
         """克隆对象"""
         return copy(self)
 
-    def cross(self, p: Point):
+    def cross(self, p: Point) -> float:
         """跨立实验"""
         p1 = self.end - self.start
         p2 = p - self.start
         return p1.x * p2.y - p2.x * p1.y
 
-    def intersects(self, other) -> bool:
+    def intersects(self, other: LineSegment) -> bool:
         """判断线段是否与另一相交"""
         c1 = self.cross(other.start) * self.cross(other.end)
         c2 = other.cross(self.start) * other.cross(self.end)
@@ -40,7 +40,7 @@ class LineSegment:
         return False
 
 
-def line_segment(x1, y1, x2, y2) -> LineSegment:
+def line_segment(x1: float, y1: float, x2: float, y2: float) -> LineSegment:
     """从坐标值构造"""
     return LineSegment(Point.new(x1, y1), Point.new(x2, y2))
 

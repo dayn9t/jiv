@@ -5,6 +5,7 @@ from pathlib import Path
 
 import cv2
 from jcx.sys.fs import files_in
+from loguru import logger
 
 from jvi.geo.point2d import Point
 from jvi.geo.rectangle import Rect
@@ -12,7 +13,7 @@ from jvi.geo.size2d import Size
 from jvi.image.image_nda import ImageNda
 
 
-@dataclass
+@dataclass(frozen=True, slots=True)
 class TileInfo:
     """瓦片信息"""
 
@@ -25,7 +26,7 @@ class TileInfo:
 type TileInfos = list[TileInfo]
 
 
-@dataclass
+@dataclass(frozen=True, slots=True)
 class PanoramaInfo:
     """全景图信息"""
 
@@ -41,17 +42,17 @@ class PanoramaInfo:
         return self.tiles[0].rect.size()
 
     def load_tiles(self, no_background: bool) -> ImageNda:
-        """ "加载图片集合"""
+        """加载图片集合"""
         assert self.background
-        pano = (
+        pano: ImageNda | None = (
             ImageNda.load(self.background, cv2.IMREAD_UNCHANGED)
             if not no_background
             else None
         )
         tile_size = None
-        print("开始加载图片:")
+        logger.info("开始加载图片:")
         for i, tile in enumerate(self.tiles):
-            print(f"  #{i} {tile.file}")
+            logger.info("  #{} {}", i, tile.file)
             img = ImageNda.load(tile.file, cv2.IMREAD_UNCHANGED)  # FIXME:
             assert img is not None
 
@@ -67,8 +68,9 @@ class PanoramaInfo:
             assert size == tile.rect.size()
 
             roi = pano.roi(tile.rect)
-            cv2.copyTo(img, None, roi)
+            img.copy_to(roi)
 
+        assert pano is not None
         return pano
 
 
@@ -85,7 +87,7 @@ def divide_sparse(
     pano_info = PanoramaInfo(pano_size, None)
 
     tile_rects = Rect.from_size(pano_size).to_tiles(rows=rows, cols=cols)
-    print("开始切分稀疏瓦片图：")
+    logger.info("开始切分稀疏瓦片图：")
     for i, rect in enumerate(tile_rects):
         ok = False
         for t in tile_infos:
@@ -97,7 +99,7 @@ def divide_sparse(
             x = i % cols
             y = i // rows
             file = dst_dir / (file_name_fmt % (x, y))
-            print(f"  #{i} {file}")
+            logger.info("  #{} {}", i, file)
             roi = image.roi(rect)
             roi.save(file)
             pano_info.tiles.append(TileInfo(str(file), rect))
@@ -106,7 +108,11 @@ def divide_sparse(
 
 
 def panorama_from_dir(
-    src_dir: Path, cols: int, rows: int = 0, ext: str = ".png", verbose=False
+    src_dir: Path,
+    cols: int,
+    rows: int = 0,
+    ext: str = ".png",
+    verbose: bool = False,
 ) -> PanoramaInfo:
     """从目录文件建立全景信息"""
     assert cols > 0
@@ -117,7 +123,7 @@ def panorama_from_dir(
     rows = rows or (len(files) + cols - 1) // cols
     assert rows > 0
 
-    pano_info = None
+    pano_info: PanoramaInfo | None = None
     tile_size = None
 
     for i, f in enumerate(files):
@@ -137,5 +143,6 @@ def panorama_from_dir(
         rect = Rect.from_ps(pos, size)
         pano_info.tiles.append(TileInfo(str(f), rect))
         if verbose:
-            print(i, pos)
+            logger.info("{} {}", i, pos)
+    assert pano_info is not None
     return pano_info

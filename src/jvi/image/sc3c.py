@@ -35,7 +35,7 @@ CHANNEL_NUM = 3
 class Sc3cImageFactory:
     """同色三通道图像工厂"""
 
-    def __init__(self):
+    def __init__(self) -> None:
         self._size = Size()
         self._items: list[ImageItem] = []
         self._tile3: TileSet | None = None
@@ -44,10 +44,10 @@ class Sc3cImageFactory:
         """获取图片数量"""
         return len(self._items)
 
-    def empty(self):
+    def empty(self) -> bool:
         return len(self) == 0
 
-    def ready(self):
+    def ready(self) -> bool:
         return len(self) >= CHANNEL_NUM
 
     def size(self) -> Size:
@@ -57,7 +57,7 @@ class Sc3cImageFactory:
         """获取全部图片"""
         return [item.image for item in self._items]
 
-    def push(self, image: ImageNda):
+    def push(self, image: ImageNda) -> None:
         """压入图片, 图片超过3张, 第一张丢弃"""
         image = image.clone()
         item = ImageItem(image, to_gray(image))
@@ -95,8 +95,11 @@ class Sc3cImageFactory:
         return self._tile3.image()
 
 
-def a_test():
-    f = "/data/site-a/samples_i3/0/camera-id-0000_003_2022-11-15_11-05-51.943.jpg"
+def a_test() -> None:
+    f = (
+        "/data/site-a/samples_i3/0/"
+        "camera-id-0000_003_2022-11-15_11-05-51.943.jpg"
+    )
     im = ImageNda.load(f)
     cs = split(im)
     print(im.shape(), cs[0].shape())
@@ -105,7 +108,7 @@ def a_test():
     print(im.data()[..., 1].shape)
 
 
-def a_test1():
+def a_test1() -> None:
     a3d = np.array(
         [[[10, 20, 30], [10, 20, 30]], [[10, 20, 30], [10, 20, 30]]], dtype=np.uint8
     )
@@ -115,9 +118,10 @@ def a_test1():
     print("c0:", a3d[..., 1])
 
     fac = Sc3cImageFactory()
-    fac.push(a3d)
-    fac.push(a3d)
-    fac.push(a3d)
+    im3d = ImageNda(data=a3d)
+    fac.push(im3d)
+    fac.push(im3d)
+    fac.push(im3d)
     ims = fac.sc3c_images(Rect.new(0, 0, 2, 1))
 
     for i, im in enumerate(ims):

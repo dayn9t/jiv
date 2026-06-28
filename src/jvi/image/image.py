@@ -46,7 +46,8 @@ class Image(Protocol):
     def __str__(self) -> str:
         """图像描述信息"""
         s = self.size()
-        return f"{self.__class__.__name__}({s.width}x{s.height}x{self.channel_num()},{self.dtype()})"
+        name = self.__class__.__name__
+        return f"{name}({s.width}x{s.height}x{self.channel_num()},{self.dtype()})"
 
     @abstractmethod
     def __bool__(self) -> bool:
@@ -77,8 +78,8 @@ class Image(Protocol):
         """获取图像所有通道"""
 
     @abstractmethod
-    def shape(self) -> Shape3D:
-        """获取图像形状: (高, 宽, 通道)"""
+    def shape(self) -> ImageShape:
+        """获取图像形状: (高, 宽) 或 (高, 宽, 通道)"""
         s = self.size()
         return s.to_shape3d_i(self.channel_num())
 

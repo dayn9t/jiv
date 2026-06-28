@@ -32,19 +32,19 @@ def resize_file(
         logger.error("load image fail: {}", src)
         return
     logger.info("upsample source image ...")
-    img_dst = model.upsample(img_src)
+    img_dst = model.upsample(img_src.data())
     logger.info("imwrite image to: {}", dst)
     cv2.imwrite(str(dst), img_dst)
 
     if verbose:
         img_linear = cv2.resize(
-            img_src, None, fx=scale, fy=scale, interpolation=cv2.INTER_LINEAR
+            img_src.data(), None, fx=scale, fy=scale, interpolation=cv2.INTER_LINEAR
         )
         img_bicubic = cv2.resize(
-            img_src, None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC
+            img_src.data(), None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC
         )
 
-        cv2.imshow("img_src", img_src)
+        cv2.imshow("img_src", img_src.data())
         cv2.imshow("img_dst", img_dst)
         cv2.imshow("img_linear", img_linear)
         cv2.imshow("img_bicubic", img_bicubic)
@@ -74,7 +74,8 @@ def main(
         logger.error("无效放大倍数: {}", scale)
         raise typer.Exit(2)
 
-    model = cv2.dnn_superres.DnnSuperResImpl_create()
+    # cv2 stub 未导出 DnnSuperResImpl_create, 通过 getattr 取得.
+    model = getattr(cv2.dnn_superres, "DnnSuperResImpl_create")()  # noqa: B009
     model_file = model_dir / models[scale]
     logger.info("load model: {}", model_file)
     model.readModel(str(model_file))

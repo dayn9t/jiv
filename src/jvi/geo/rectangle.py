@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from copy import copy
 from random import uniform
-from typing import Any, Protocol, Self
+from typing import Protocol, Self
 
 from pydantic import BaseModel
 from rustshed import Null, Option, Some
@@ -81,7 +81,7 @@ class Rect(BaseModel):
         ]
 
     @classmethod
-    def from_ltrb_list(cls, ll: list) -> Self:
+    def from_ltrb_list(cls, ll: list[float]) -> Self:
         """长方形-以左上右下两点坐标列表构建，即：[x1, y1, x2, y2]"""
         return cls.new(ll[0], ll[1], ll[2] - ll[0], ll[3] - ll[1])
 
@@ -282,7 +282,7 @@ class Rect(BaseModel):
             and self.y <= p.y <= rb.y
         )
 
-    def contains(self, v: Any) -> bool:
+    def contains(self, v: Point | Rect) -> bool:
         """判定矩形是否包含对象"""
         if isinstance(v, Point):
             return self.contains_point(v)
@@ -377,7 +377,7 @@ def letterbox(src: Size, dst: Size) -> Rect:
 
 
 def center_tile_rect(size: Size, tile_side: int, row: int, col: int) -> Rect:
-    """ "计算瓦片所在矩形区域"""
+    """计算瓦片所在矩形区域"""
     x = (size.width - col * tile_side) / 2
     y = (size.height - row * tile_side) / 2
 
@@ -403,7 +403,7 @@ def random_point(range_: Size | Rect) -> Point:
     elif isinstance(range_, Rect):
         r = range_
     else:
-        raise "Invalid range type"
+        raise TypeError("Invalid range type")
     x = uniform(r.x, r.right())
     y = uniform(r.y, r.bottom())
     return Point(x=x, y=y)

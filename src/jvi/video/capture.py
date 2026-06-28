@@ -12,7 +12,7 @@ from jvi.image.image_nda import ImageNda
 from jvi.image.proc import resize
 
 
-@dataclass
+@dataclass(frozen=True, slots=True)
 class Frame:
     """视频帧数据"""
 
@@ -52,13 +52,16 @@ def _video_size(capture: cv2.VideoCapture) -> Size:
 class Capture:
     """推向捕获器"""
 
-    def __init__(self, path: StrPath):
+    _capture: cv2.VideoCapture
+
+    def __init__(self, path: StrPath) -> None:
         self._capture = cv2.VideoCapture(str(path))
         self._fps = _video_fps(self._capture)
         self._size = self.video_size()
         self._interval = 1000 / self._fps
         self._max_diff = self._interval / 2  # 最大允许误差值，默认等于原始帧间隔的一半
-        self._next_pos = 0
+        self._next_pos: float = 0
+        self._released = False
 
     def __enter__(self) -> Capture:
         """上下文管理器入口"""
@@ -71,9 +74,9 @@ class Capture:
         exc_tb: types.TracebackType | None,
     ) -> None:
         """上下文管理器退出时释放资源"""
-        if hasattr(self, "_capture"):
+        if not self._released:
             self._capture.release()
-            delattr(self, "_capture")
+            self._released = True
 
     def is_opened(self) -> bool:
         """是否打开"""

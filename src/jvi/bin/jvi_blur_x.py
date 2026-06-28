@@ -13,14 +13,14 @@ from jml.iqa.a import estimate_clearness
 from jvi.image.image_nda import ImageNda
 
 
-def trans(src):
+def trans(src: np.ndarray) -> np.ndarray:
     gray = cv2.cvtColor(src, cv2.COLOR_BGR2GRAY)
     print(gray.dtype)
     edge = cv2.Sobel(gray, -1, 1, 1, ksize=3)
     print("edge:", edge.shape, edge.dtype)
     hist = cv2.calcHist([edge], [0], None, [256], [0, 256])
     # edge = cv2.Canny(gray, 100, 200)
-    hist *= 255 / np.sum(hist)
+    hist = hist * (255 / np.sum(hist))
     hist = hist.astype(np.uint8)
     hist = hist[:224]
     print("hist:", hist.shape, np.sum(hist))
@@ -33,7 +33,7 @@ def trans(src):
     return hist
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description="图片模糊度评估工具")
     parser.add_argument("src_dir", type=Path, help="来源图片目录")
     parser.add_argument("dst_dir", type=Path, help="目的图片目录")
@@ -62,11 +62,11 @@ def main():
         # print('#%d' % i, color)
 
         if opt.verbose and color == 0:
-            cv2.imshow("src", src)
+            cv2.imshow("src", src.data())
             if cv2.waitKey(0) == Key.ESC:
                 break
 
-    print("range: [%d, %d] mean: %d" % (min(colors), max(colors), np.mean(colors)))
+    print(f"range: [{min(colors)}, {max(colors)}] mean: {np.mean(colors)}")
     cv2.destroyAllWindows()
 
 

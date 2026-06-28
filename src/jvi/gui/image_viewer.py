@@ -4,13 +4,14 @@ from abc import abstractmethod
 from dataclasses import dataclass
 
 from jcx.ui.key import Key
+from loguru import logger
 
 from jvi.geo.size2d import SIZE_HD, Size
 from jvi.gui.image_win import ImageWin
 from jvi.image.image_nda import ImageNda
 
 
-@dataclass
+@dataclass(frozen=True, slots=True)
 class ImageRecord:
     """传感器参数"""
 
@@ -21,7 +22,7 @@ class ImageRecord:
 class ImageViewer(ImageWin):
     """图像查看窗口"""
 
-    def __init__(self, title: str, size: Size = SIZE_HD):
+    def __init__(self, title: str, size: Size = SIZE_HD) -> None:
         super().__init__(title, size)
         self.key_tab = {ord("a"): -1, ord("d"): 1, ord("w"): 10, ord("s"): -10}
         self._src_dir = None  # 派生类使用
@@ -82,7 +83,7 @@ class ImageViewer(ImageWin):
     def show_help(self) -> None:
         """显示当前帮助"""
         for s in self.help_msgs:
-            print(s)
+            logger.info("{}", s)
 
     def on_idle(self) -> None:
         self._preload_index += self._preload_step

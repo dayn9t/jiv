@@ -187,7 +187,7 @@ def process_video(
 
 
 @app.command()
-def main(  # noqa: PLR0913
+def main(
     src_dir: Annotated[Path, typer.Argument(help="视频根目录(递归搜索)")],
     dst_dir: Annotated[Path, typer.Argument(help="输出图像目录")],
     interval: Annotated[int, typer.Option(help="采样间隔(秒)")] = 30,
@@ -239,7 +239,9 @@ def main(  # noqa: PLR0913
                     ok, tgt = fut.result()
                     total_ok += ok
                     total_tgt += tgt
-                except Exception as e:  # noqa: BLE001
+                except (OSError, subprocess.CalledProcessError, ValueError) as e:
+                    # CLI 批处理编排: 单视频失败 (ffprobe/ffmpeg 调用失败、路径/元数据
+                    # 解析错误) 不应中断整个批次, 记录后继续处理其余视频.
                     logger.error("视频处理异常 {}: {}", futures[fut].name, e)
 
     logger.info("完成! 共 {}/{} 帧 -> {}", total_ok, total_tgt, dst_dir)

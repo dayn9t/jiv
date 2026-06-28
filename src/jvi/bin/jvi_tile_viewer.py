@@ -40,11 +40,14 @@ def main(
 ) -> None:
     """加载 panorama 全景信息并查看/导出瓦片图."""
     _ = verbose
-    pano_info = load_json(panorama, PanoramaInfo)
+    # FIXME: PanoramaInfo 为 dataclass 非 pydantic BaseModel, jcx load_json 的泛型
+    # 约束 [BMT: BaseModel] 无法接受它; 运行时靠 msgspec 解析 dataclass 仍可工作.
+    # 此 ignore 为跨库 dataclass/pydantic 边界的静态约束限制, 非类型放水.
+    pano_info = load_json(panorama, PanoramaInfo).unwrap()  # type: ignore[type-var]
     assert pano_info, "瓦片全景信息加载失败"
 
     img_pano = pano_info.load_tiles(no_background)
-    logger.info("pano shape: {}", img_pano.shape)
+    logger.info("pano shape: {}", img_pano.shape())
     if grid_thickness:
         grid(img_pano, pano_info.tile_size(), colors=COLORS7, thickness=grid_thickness)
     trace_image(img_pano)
@@ -54,11 +57,20 @@ def main(
         img_pano.save(output)
         if divide_size:
             size = size_parse(divide_size)
+            assert size is not None
             out_dir = Path(output.stem)
             sparse_info = divide_sparse(
-                img_pano, pano_info.tiles, out_dir, size.width, size.height
+                img_pano,
+                pano_info.tiles,
+                out_dir,
+                int(size.width),
+                int(size.height),
             )
-            sparse_info.background = str(output)
+            sparse_info = PanoramaInfo(
+                size=sparse_info.size,
+                background=str(output),
+                tiles=sparse_info.tiles,
+            )
             out_file = out_dir.with_suffix(".json")
             logger.info("稀疏全景信息保存到：{}", out_file)
             save_json(sparse_info, out_file)

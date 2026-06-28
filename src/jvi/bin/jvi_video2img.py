@@ -12,11 +12,11 @@ import typer
 from arrow import Arrow
 from jcx.sys.fs import make_parents, time_to_file
 from jcx.ui.key import Key
-from numpy import ndarray
 
 from jvi.geo.point2d import Point
 from jvi.geo.size2d import Size, size_parse
 from jvi.gui.video_viewer import VideoViewer
+from jvi.image.image_nda import ImageNda
 
 TITLE = "video2image"
 
@@ -43,21 +43,18 @@ class ImageCapture(VideoViewer):
             return super().on_key(key)
         return 0
 
-    def on_draw(self, canvas: ndarray, pos: Point) -> None:
+    def on_draw(self, canvas: ImageNda, pos: Point) -> None:
         """设置窗口重绘事件响应."""
 
     def __save_image(self) -> None:
         """保存图片."""
         image = self.image_at(self._index)
-        if image is None:
-            print("[ERROR] image is none")
-            return
 
         interval = self._index * 1000000 / 25
         time = self.__start_time.shift(microseconds=interval)
         file = self.__dst_dir / time_to_file(time, ".jpg")
         make_parents(file)
-        cv2.imwrite(str(file), image)
+        cv2.imwrite(str(file), image.data())
         print("save to:", file)
 
 
@@ -74,6 +71,7 @@ def main(
 ) -> None:
     """打开 src_url 视频, 空格键抓取当前帧到 dst_dir."""
     out_size = size_parse(size)
+    assert out_size is not None
     win = ImageCapture(str(src_url), dst_dir, size=out_size)
     if not win.is_opened():
         print("[ERROR] cannot open url:", src_url)

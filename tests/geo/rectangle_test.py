@@ -109,7 +109,7 @@ def test_point_trans() -> None:
 def test_random_point() -> None:
     s = Size.new(1000, 1000)
     r = Rect.from_size(s)
-    for i in range(100):
+    for _i in range(100):
         p1 = random_point(s)
         p2 = random_point(r)
         assert p1 != p2  # TODO: 存在相等可能

@@ -34,17 +34,21 @@ def resize(
 
     if dst:
         assert dst.same_channel_num(src)
-    dst = cv2.resize(src.data(), size.round().to_tuple_int(), dst and dst.data())
-    assert isinstance(dst, np.ndarray)
-    return ImageNda(data=dst)
+    dst_data = cv2.resize(
+        src.data(), size.round().to_tuple_int(), dst.data() if dst is not None else None
+    )
+    assert isinstance(dst_data, np.ndarray)
+    return ImageNda(data=dst_data)
 
 
 def resize_roi(
     src: ImageNda, rect: Rect, size: Size | None, dst: ImageNda | None
 ) -> ImageNda:
     """获取图像区域并缩放到指定尺寸"""
-    size = size or (dst and dst.size())
+    if size is None:
+        size = dst.size() if dst is not None else None
     roi: ImageNda = src.roi(rect)
+    assert size is not None
     return resize(roi, dst, size)
 
 
@@ -69,7 +73,7 @@ def tile(src_images: ImageNdas, cols: int = 0, box_size: Size = Size()) -> Image
     dst_image = ImageNda(box_size)
     tiles = dst_image.to_tiles(cols, rows)
 
-    for src, dst in zip(src_images, tiles):
+    for src, dst in zip(src_images, tiles, strict=False):
         if src.channel_num() == 1:
             src = to_color(src)  # 灰度图转彩色
         resize_to_box(src, dst)
@@ -93,7 +97,9 @@ def to_gray(src: ImageNda, dst: ImageNda | None = None) -> ImageNda:
     """彩色图片抓换成灰度图"""
     assert src.channel_num() == 3
 
-    dst_data = cv2.cvtColor(src.data(), cv2.COLOR_BGR2GRAY, dst and dst.data())
+    dst_data = cv2.cvtColor(
+        src.data(), cv2.COLOR_BGR2GRAY, dst.data() if dst is not None else None
+    )
     return ImageNda(data=dst_data)
 
 
@@ -101,7 +107,9 @@ def to_color(src: ImageNda, dst: ImageNda | None = None) -> ImageNda:
     """灰度图转为彩色图片"""
     assert src.channel_num() == 1
 
-    dst_data = cv2.cvtColor(src.data(), cv2.COLOR_GRAY2BGR, dst and dst.data())
+    dst_data = cv2.cvtColor(
+        src.data(), cv2.COLOR_GRAY2BGR, dst.data() if dst is not None else None
+    )
     return ImageNda(data=dst_data)
 
 
@@ -135,11 +143,11 @@ def blur(
     """图像模糊"""
     if dst is not None:
         assert src.same_shape_type(dst)
-        dst = cv2.blur(src.data(), ksize, dst.data())
+        dst_data = cv2.blur(src.data(), ksize, dst.data())
     else:
-        dst = cv2.blur(src.data(), ksize)
-    assert isinstance(dst, np.ndarray)
-    return ImageNda(data=dst)
+        dst_data = cv2.blur(src.data(), ksize)
+    assert isinstance(dst_data, np.ndarray)
+    return ImageNda(data=dst_data)
 
 
 def erode(
@@ -149,11 +157,11 @@ def erode(
     kernel = np.ones(ksize, np.uint8)
     if dst is not None:
         assert src.same_shape_type(dst)
-        dst = cv2.erode(src.data(), kernel, dst.data())
+        dst_data = cv2.erode(src.data(), kernel, dst.data())
     else:
-        dst = cv2.erode(src.data(), kernel)
-    assert isinstance(dst, np.ndarray)
-    return ImageNda(data=dst)
+        dst_data = cv2.erode(src.data(), kernel)
+    assert isinstance(dst_data, np.ndarray)
+    return ImageNda(data=dst_data)
 
 
 def dilate(
@@ -163,11 +171,11 @@ def dilate(
     kernel = np.ones(ksize, np.uint8)
     if dst is not None:
         assert src.same_shape_type(dst)
-        dst = cv2.dilate(src.data(), kernel, dst.data())
+        dst_data = cv2.dilate(src.data(), kernel, dst.data())
     else:
-        dst = cv2.dilate(src.data(), kernel)
-    assert isinstance(dst, np.ndarray)
-    return ImageNda(data=dst)
+        dst_data = cv2.dilate(src.data(), kernel)
+    assert isinstance(dst_data, np.ndarray)
+    return ImageNda(data=dst_data)
 
 
 def threshold(
@@ -180,11 +188,13 @@ def threshold(
     """图像二值化, x > thresh"""
     if dst is not None:
         assert src.same_shape_type(dst)
-        r, dst = cv2.threshold(src.data(), thresh, max_value, thr_type, dst.data())
+        _r, dst_data = cv2.threshold(
+            src.data(), thresh, max_value, thr_type, dst.data()
+        )
     else:
-        r, dst = cv2.threshold(src.data(), thresh, max_value, thr_type)
-    assert isinstance(dst, np.ndarray)
-    return ImageNda(data=dst)
+        _r, dst_data = cv2.threshold(src.data(), thresh, max_value, thr_type)
+    assert isinstance(dst_data, np.ndarray)
+    return ImageNda(data=dst_data)
 
 
 def threshold_range(
@@ -247,7 +257,9 @@ def canny(
     elif src.channel_num() == 1:
         gray = src
     else:
-        raise Exception("not implemented")
+        raise RuntimeError("not implemented")
 
-    dst_data = cv2.Canny(gray.data(), thr1, thr2, dst and dst.data())
+    dst_data = cv2.Canny(
+        gray.data(), thr1, thr2, dst.data() if dst is not None else None
+    )
     return ImageNda(data=dst_data)

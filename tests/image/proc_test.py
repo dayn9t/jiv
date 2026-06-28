@@ -56,7 +56,7 @@ def test_combine() -> None:
     dst = tile(ims1)
     # trace_image(dst)
     ims2 = dst.to_tiles(len(ims1), 1)
-    for im1, im2 in zip(ims1, ims2):
+    for im1, im2 in zip(ims1, ims2, strict=False):
         assert im1 == im2
     # TODO: 测试不同尺寸的
 

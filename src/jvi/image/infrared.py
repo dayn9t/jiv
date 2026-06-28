@@ -15,7 +15,11 @@ def map_color(
     # assert src.channel_num() == 1, '输入图像必须为灰度图'
     if dst:
         assert dst.same_size(src), "输出图片必须与输入图片尺寸相同"
-    dd = cv2.applyColorMap(src.data(), colormap, dst and dst.data())
+    dst_data = dst.data() if dst is not None else None
+    if isinstance(colormap, int):
+        dd = cv2.applyColorMap(src.data(), colormap, dst_data)
+    else:
+        dd = cv2.applyColorMap(src.data(), colormap, dst_data)
     assert isinstance(dd, np.ndarray)
     return ImageNda(data=dd)
 
@@ -36,7 +40,7 @@ def load_palette_hs(path: StrPath) -> PaletteHS:
 
     palette = hs_col.reshape(-1, 2)  # 变为(h, s)对数组, 温度:高->低
     palette = palette[::-1]  # 逆序, 温度:低->高
-    return [(h, s) for h, s in palette.tolist()]
+    return [(int(h), int(s)) for h, s in palette.tolist()]
 
 
 def extract_image_ir(
@@ -70,7 +74,7 @@ def extract_image_ir(
 def to_color(src: ImageNda, dst: ImageNda | None = None) -> ImageNda:
     """灰度图转换为彩色图"""
     """
-    
+
     rainbow_file = JIV_STATIC / 'infrared/rainbow.jpg'
     rainbow = ImageNda.load(rainbow_file)
     m = rainbow.data()

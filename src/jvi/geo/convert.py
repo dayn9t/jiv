@@ -8,7 +8,7 @@ from jvi.geo.point2d import Point, Points
 from jvi.geo.size2d import Size
 
 
-def to_point(p: Point | Size | list | tuple) -> Result[Point, str]:
+def to_point(p: Point | Size | list[float] | tuple[float, float]) -> Result[Point, str]:
     """类型转换成Point，接受类型"""
     if isinstance(p, Point):
         return Ok(p)
@@ -19,20 +19,22 @@ def to_point(p: Point | Size | list | tuple) -> Result[Point, str]:
     return Err(f"[ERR] type {type(p)} cannot convert to Point")
 
 
-def to_points(points: Iterable) -> Result[Points, str]:
-    """转换成点集"""
+def to_points(
+    points: Iterable[Point | Size | list[float] | tuple[float, float]],
+) -> Result[Points, str]:
+    """转换成点集, 非可迭代对象返回 Err"""
     if not isinstance(points, Iterable):
         return Err(f"[ERR] type {type(points)} is not iterable")
-    ps = []
+    ps: Points = []
     for p in points:
-        p = to_point(p)
-        if p.is_err():
-            return p
-        ps.append(p.unwrap())
+        r = to_point(p)
+        if r.is_err():
+            return Err(r.unwrap_err())
+        ps.append(r.unwrap())
     return Ok(ps)
 
 
-def to_size(s: Size | Point | list | tuple) -> Result[Size, str]:
+def to_size(s: Size | Point | list[float] | tuple[float, float]) -> Result[Size, str]:
     """类型转换成Point，接受类型"""
     if isinstance(s, Size):
         return Ok(s)

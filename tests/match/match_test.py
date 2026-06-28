@@ -18,7 +18,7 @@ def demo2() -> None:
         im1 = ImageNda.load(str(files[i]))
         im2 = ImageNda.load(str(files[i + 1]))
 
-        print("#%d" % i, str(files[i]), str(files[i + 1]))
+        print(f"#{i}", str(files[i]), str(files[i + 1]))
         # print('match_img:', match_img.shape)
         dists = matcher.match_tiles(im1, im2, tiles)
         dists = sorted(dists)
@@ -39,7 +39,7 @@ def show_demo3() -> None:
         im1 = ImageNda.load(files[i])
         im2 = ImageNda.load(files[i + 1])
 
-        print("#%d" % i, str(files[i]), str(files[i + 1]))
+        print(f"#{i}", str(files[i]), str(files[i + 1]))
         im_match = ImageNda.new_as(im2)
         d = matcher.match(im1, im2, im_match)
         print("  d:", d)

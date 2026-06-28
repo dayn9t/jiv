@@ -10,7 +10,7 @@ from jvi.geo.size2d import Size
 from jvi.image.image_nda import ImageNda
 
 
-@dataclass
+@dataclass(frozen=True, slots=True)
 class ImageFactory:
     """抓图配置"""
 
@@ -30,7 +30,7 @@ class ImageFactory:
         return self.origin.data()[:, :, ::-1]  # BGR => RGB
 
 
-@dataclass
+@dataclass(frozen=True, slots=True)
 class ImageFactorySet:
     """图片工厂集合"""
 

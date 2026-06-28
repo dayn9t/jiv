@@ -5,7 +5,7 @@ import itertools
 import cv2
 import numpy as np
 
-from jvi.drawing.color import Color, Colors
+from jvi.drawing.color import WHITE, Color, Colors
 from jvi.geo.point2d import Point, Points, array_absolutize, array_is_normalized
 from jvi.geo.rectangle import Rect
 from jvi.geo.size2d import Size
@@ -42,11 +42,9 @@ def rectangle(canvas: ImageNda, rect: Rect, color: Color, thickness: int = 1) ->
     cv2.rectangle(canvas.data(), p1, p2, color.bgr(), thickness)
 
 
-def points_to_contour(points: Points):
+def points_to_contour(points: Points) -> np.ndarray:
     """点集转轮廓"""
-    pts = []
-    for p in points:
-        pts.append([p.x, p.y])
+    pts = [[p.x, p.y] for p in points]
     contours = np.array(pts, np.int32)
     return contours.reshape((-1, 1, 2))
 
@@ -118,14 +116,15 @@ def grid(
     if tile_size.is_normalized():
         tile_size = tile_size.absolutize(canvas_size)
 
-    colors1 = itertools.cycle([color] if color else colors)
+    palette: Colors = [color] if color else (colors or [WHITE])
+    colors1 = itertools.cycle(palette)
     for x in range(0, int(canvas_size.width), int(tile_size.width)):
         color1 = next(colors1)
         p1 = Point.new(x, 0)
         p2 = Point.new(x, canvas_size.height)
         line(canvas, p1, p2, color1, thickness)
 
-    colors1 = itertools.cycle([color] if color else colors)
+    colors1 = itertools.cycle(palette)
     for y in range(0, int(canvas_size.height), int(tile_size.height)):
         color1 = next(colors1)
         p1 = Point.new(0, y)

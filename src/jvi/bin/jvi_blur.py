@@ -42,7 +42,7 @@ def main(
             continue
         if verbose:
             logger.info("{} {} OK", i, f.name)
-        dst = cv2.blur(src, ksize)
+        dst = cv2.blur(src.data(), ksize)
 
         name = f.stem + tail + str(level) + f.suffix
         out = dst_dir / name

@@ -17,40 +17,38 @@ T = TypeVar("T", int, float)
 
 
 @runtime_checkable
-class ISize2D(Protocol):
+class ISize2D(Protocol[T]):
     """二维尺寸类型协议"""
 
     width: T
     height: T
 
 
-def size_equal(s1: ISize2D, s2: ISize2D) -> bool:
+def size_equal[T: (int, float)](s1: ISize2D[T], s2: ISize2D[T]) -> bool:
     return s1.width == s2.width and s1.height == s2.height
 
 
-def size_area(s: ISize2D) -> Real:
+def size_area[T: (int, float)](s: ISize2D[T]) -> T:
     """获取有二维尺寸对象面积"""
     return s.width * s.height
 
 
 @runtime_checkable
-class IHasSize2D(Protocol):
+class IHasSize2D(Protocol[T]):
     """二维尺寸类型协议"""
 
-    def size(self) -> ISize2D:
+    def size(self) -> ISize2D[T]:
         pass
 
 
-def area(s: ISize2D | IHasSize2D) -> Real:
+def area[T: (int, float)](s: ISize2D[T] | IHasSize2D[T]) -> T:
     """获取有二维尺寸对象面积"""
-    if isinstance(s, ISize2D):
-        return size_area(s)
     if isinstance(s, IHasSize2D):
         return size_area(s.size())
-    raise "Invalid type"
+    return size_area(s)
 
 
-def same_size(s1: IHasSize2D, s2: IHasSize2D) -> bool:
+def same_size[T: (int, float)](s1: IHasSize2D[T], s2: IHasSize2D[T]) -> bool:
     """对象二维尺寸相等"""
     return size_equal(s1.size(), s2.size())
 

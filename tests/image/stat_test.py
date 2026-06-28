@@ -44,7 +44,7 @@ def test_dist_vector() -> None:
 
     bins = 4
     v1 = hist_vector(im, bins)
-    for a, b in zip(v1, [2 / 3, 0, 0, 1 / 3]):
+    for a, b in zip(v1, [2 / 3, 0, 0, 1 / 3], strict=False):
         assert isclose(a, b)
 
     c0 = im.channel_at(0)

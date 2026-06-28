@@ -46,15 +46,15 @@ def main(
     logger.info("匹配信息输出到：{}", out)
 
     files = files_in(template, ext)
-    pano_info = PanoramaInfo(ndarray_size(img_src), str(src))
+    pano_info = PanoramaInfo(ndarray_size(img_src.data()), str(src))
 
     for i, f in enumerate(files):
         logger.info("开始搜索: {}", f.name)
         img_templ = ImageNda.load(str(f))
         assert img_templ is not None
-        size = ndarray_size(img_templ)
+        size = ndarray_size(img_templ.data())
 
-        pos, v = find_template_tile(img_src, img_templ)
+        pos, v = find_template_tile(img_src.data(), img_templ.data())
         pos1 = pos.align_round(align)
         msg = "" if pos == pos1 else "\talign"
         logger.info("{} {} {} {}", i, pos, v, msg)

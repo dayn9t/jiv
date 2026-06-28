@@ -131,7 +131,10 @@ class Point(BaseModel):
         return Point(x=self.x * p.x, y=self.y * p.y)
 
     def dist_polygon(self, polygon: Sequence[Self]) -> float:
-        """点到多边形距离, 返回值: 正数-点在多边形**内部**, 0-点在多边形边上, 负数-点在多边形**外部**"""
+        """点到多边形距离.
+
+        返回值: 正数-点在多边形内部, 0-点在多边形边上, 负数-点在多边形外部.
+        """
         ps = [p.to_tuple() for p in polygon]
         ps1 = np.asarray(ps, dtype=np.float32)
         d = cv2.pointPolygonTest(ps1, self.to_tuple(), True)

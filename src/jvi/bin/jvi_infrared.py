@@ -30,7 +30,7 @@ epilog = """
 Examples:
 
     jvi-infrared src.png
-    
+
 """
 
 
@@ -75,9 +75,6 @@ def match_image() -> None:
     center_b = im_a.size().center()
     center_b.x += -34
     center_b.y += -0
-
-    rx = 0.828125
-    ry = 1.111111
 
     r = Rect.from_cs(center_b, size_b)
     print("roi:", r)

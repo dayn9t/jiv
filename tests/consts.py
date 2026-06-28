@@ -1,5 +1,8 @@
+from datetime import datetime
 from pathlib import Path
 from typing import Final
+
+from pydantic import BaseModel, Field
 
 from jvi.geo.size2d import Size
 
@@ -9,11 +12,6 @@ VIDEO_PATH: Final = ASSETS_DIR / "video"
 BLACK_FLOWER_PATH: Final = ASSETS_DIR / "black_flower.jpg"
 LENA_PATH: Final = ASSETS_DIR / "lena.jpg"
 LENA_SIZE: Final = Size(width=240, height=224)
-
-
-from datetime import datetime
-
-from pydantic import BaseModel, Field
 
 
 class DemoModel(BaseModel):

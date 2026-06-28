@@ -4,6 +4,7 @@ from math import isclose
 
 import cv2
 import numpy as np
+from loguru import logger
 
 from jvi.drawing.color import Color
 from jvi.image.image_nda import ImageNda
@@ -15,7 +16,7 @@ def value_map(img_1c: ImageNda) -> dict[int, float]:
     # https://numpy.org/doc/stable/reference/generated/numpy.histogram.html
     # 参见：[Python numpy.histogram函数方法的使用](https://www.cjavapy.com/article/1103/)
     hist, edge = np.histogram(img_1c.data(), 256, (0, 255), density=True)
-    print("hist1.shape:", hist.shape, edge.shape)
+    logger.info("hist1.shape: {} {}", hist.shape, edge.shape)
 
     return {i: v for i, v in enumerate(hist) if v > 0}
 

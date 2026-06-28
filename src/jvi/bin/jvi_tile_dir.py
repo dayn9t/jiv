@@ -34,7 +34,9 @@ def main(
     out = panorama or src_dir.with_suffix(".json")
     logger.info("匹配信息输出到：{}", out)
 
-    info = panorama_from_dir(src_dir, cols=cols, rows=rows, ext=ext, verbose=verbose)
+    info = panorama_from_dir(
+        src_dir, cols=cols, rows=rows or 0, ext=ext, verbose=verbose
+    )
     save_json(info, out)
 
 

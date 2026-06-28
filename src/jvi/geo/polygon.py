@@ -21,11 +21,12 @@ class Polygon(BaseModel):
     @classmethod
     def new(cls, vertexes: Points) -> Self:
         """创建多边形"""
-        return Polygon(vertexes=vertexes)
+        return cls(vertexes=vertexes)
 
     @classmethod
-    def by(cls, shape: Rect):
-        pass
+    def by(cls, shape: Rect) -> Self:
+        """以矩形构造多边形 (待实现)"""
+        raise NotImplementedError
 
     def __len__(self) -> int:
         """获取节点数"""
@@ -38,10 +39,7 @@ class Polygon(BaseModel):
 
     def borders(self) -> LineSegments:
         """获取边界线段集"""
-        ss = []
-        for i in range(len(self)):
-            ss.append(LineSegment(self.at(i), self.at(i + 1)))
-        return ss
+        return [LineSegment(self.at(i), self.at(i + 1)) for i in range(len(self))]
 
     def insert_best(self, p: Point) -> int:
         """插入一个顶点，保证多边形离原有几点最近，且不自相交，返回插入位置"""
@@ -79,10 +77,7 @@ class Polygon(BaseModel):
 
     def polyline(self, start: int, size: int) -> Points:
         """从多边形上截取一段折线"""
-        polygon = []
-        for i in range(size):
-            polygon.append(self.at(i + start))
-        return polygon
+        return [self.at(i + start) for i in range(size)]
 
     def is_normalized(self) -> bool:
         """判断坐标是否被归一化"""

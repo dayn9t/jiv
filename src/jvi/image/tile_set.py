@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from jvi.drawing.color import COLORS7
 from jvi.geo.rectangle import Rect
 from jvi.geo.size2d import SIZE_HD, Size
 from jvi.image.image_nda import ImageNda, ImageNdas
@@ -16,13 +17,16 @@ class TileSet:
         cols: int = 0,
         size: Size = Size(),
         image: ImageNda | None = None,
-    ):
+    ) -> None:
         """构造瓦片集合"""
         if tile_size and rows * cols:
             size = Size.new(tile_size.width * cols, tile_size.height * rows)
-        size = size or image.size()
+        if not size:
+            assert image is not None
+            size = image.size()
         tile_size = tile_size or Size.new(size.width / cols, size.height / rows)
-        assert tile_size and size
+        assert tile_size
+        assert size
 
         self._image: ImageNda = image or ImageNda(size)
         rs = Rect.from_size(size).to_tiles(size=tile_size)
@@ -49,9 +53,7 @@ class TileSet:
         return self._tiles
 
 
-def show_tile():
-    from jvi.drawing.color import COLORS7
-
+def show_tile() -> None:
     size = Size.new(30, 20)
     tile_size = Size.new(10, 10)
 

@@ -15,7 +15,7 @@ from jvi.image.trace import trace_images
 from jvi.image.util import mat_to_points
 
 
-@dataclass
+@dataclass(frozen=True, slots=True)
 class BoxObject:
     """盒子目标, TODO"""
 
@@ -26,10 +26,13 @@ class BoxObject:
     area: float = 0
     """目标面积"""
 
-    def normalize_me(self, size: Size) -> None:
-        """归一化自身坐标 & 面积"""
-        self.polygon = array_normalize(self.polygon, size)
-        self.area = self.area / size.area()
+    def normalize(self, size: Size) -> BoxObject:
+        """归一化坐标 & 面积, 返回新实例 (不可变)"""
+        return BoxObject(
+            id=self.id,
+            polygon=array_normalize(self.polygon, size),
+            area=self.area / size.area(),
+        )
 
 
 type BoxObjects = list[BoxObject]
@@ -69,7 +72,7 @@ def find_polygons(
     assert min_area >= 1
     # print('min_area:', min_area)
 
-    contours, hierarchy = cv2.findContours(
+    contours, _hierarchy = cv2.findContours(
         mask.data(), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
     )
     objects: BoxObjects = []
@@ -81,7 +84,7 @@ def find_polygons(
             rect = cv2.minAreaRect(contour)  # 输出浮点坐标
             box = cv2.boxPoints(rect)
             assert isinstance(box, np.ndarray)
-            box1 = np.int0(box)
+            box1 = np.round(box).astype(np.intp)
             assert isinstance(box1, np.ndarray)
             polygon = [Point.new(x, y) for x, y in box1]
         else:  # 拟合多边形
@@ -91,7 +94,7 @@ def find_polygons(
     return objects
 
 
-@dataclass
+@dataclass(frozen=True, slots=True)
 class OscrParams:
     """多边形"""
 
@@ -108,7 +111,7 @@ class OscrParams:
 class OscrDetector:
     """特定颜色范围目标检测器(Objects with a Specific Color Range)"""
 
-    def __init__(self, params: OscrParams = OscrParams()):
+    def __init__(self, params: OscrParams = OscrParams()) -> None:
         self._color_range = params.color_range
         self._ksize = params.ksize
         self._min_area_ratio = params.min_area_ratio
@@ -144,14 +147,15 @@ class OscrDetector:
         dilate(self._im_bin, self._im_bin, self._ksize)
 
         objects = find_polygons(self._im_bin, min_area_ratio=self._min_area_ratio)
-        for ob in objects:
-            ob.normalize_me(self._im_bin.size())
+        objects = [ob.normalize(self._im_bin.size()) for ob in objects]
         self._objects = objects
         return self._objects
 
     def debug_images(self) -> None:
         """显示内部图片, 用于调试"""
-        assert self._im_color and self._im_gray and self._im_bin
+        assert self._im_color
+        assert self._im_gray
+        assert self._im_bin
         for ob in self._objects:
             polylines(self._im_color, ob.polygon, random_color())
         trace_images([self._im_color, self._im_gray, self._im_bin], "Infrared")

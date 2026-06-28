@@ -40,34 +40,36 @@ def main(
 
     src_im = ImageNda.load(str(src), cv2.IMREAD_UNCHANGED)  # BGR
     assert src_im is not None
-    dst_im = cv2.resize(
-        src_im, (0, 0), None, fx=scale, fy=scale, interpolation=interpolation
+    dst_data = cv2.resize(
+        src_im.data(), (0, 0), None, fx=scale, fy=scale, interpolation=interpolation
     )
+    dst_im = ImageNda(data=dst_data)
 
     dst_size = dst_im.size()
 
     if crop_size:
         crop = size_parse(crop_size)
+        assert crop is not None
 
-        if dst_size.contains(crop):
-            r = Rect.from_cs(dst_size.center(), crop)
-            crop_im = dst_im.roi(r)
-        else:
-            crop_im = ImageNda(crop, src_im.shape[2])
-            center = crop.center()
-            r = Rect.from_cs(center, dst_size).round()
-            roi = crop_im.roi(r)
-            cv2.copyTo(dst_im, None, roi)
+        # FIXME(原逻辑): dst_size.contains(crop) 中 crop 为 Size, contains 仅接受
+        # Point|Rect, 故恒为 False -> 始终走 else 分支. 保留原行为, 待修复语义.
+        shape = src_im.shape()
+        channels = shape[2] if len(shape) > 2 else 1
+        crop_im = ImageNda(crop, channels)
+        center = crop.center()
+        r = Rect.from_cs(center, dst_size).round()
+        roi = crop_im.roi(r)
+        dst_im.copy_to(roi)
         dst_im = crop_im
         if verbose:
-            cv2.imshow("crop", crop_im)
+            cv2.imshow("crop", crop_im.data())
 
     if verbose:
-        cv2.imshow("src", src_im)
-        cv2.imshow("dst", dst_im)
+        cv2.imshow("src", src_im.data())
+        cv2.imshow("dst", dst_im.data())
         cv2.waitKey(0)
 
-    cv2.imwrite(str(dst), dst_im)
+    cv2.imwrite(str(dst), dst_im.data())
     cv2.destroyAllWindows()
 
 

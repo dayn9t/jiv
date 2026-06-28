@@ -14,7 +14,6 @@ from jvi.gui.image_viewer import ImageViewer
 from jvi.image.image_nda import ImageNda
 
 
-@dataclass
 class PImageEntry(Protocol):
     """图片信息"""
 
@@ -37,7 +36,7 @@ IE = TypeVar("IE", bound="PImageEntry")
 class RecordViewer(ImageViewer, Generic[IE]):
     """记录图片查看窗口"""
 
-    def __init__(self, title: str, size: Size = SIZE_HD):
+    def __init__(self, title: str, size: Size = SIZE_HD) -> None:
         super().__init__(title, size)
         self._records: list[IE] = []
 
@@ -73,7 +72,7 @@ class RecordViewer(ImageViewer, Generic[IE]):
         return self._records[self._index]
 
 
-@dataclass
+@dataclass(frozen=True, slots=True)
 class FileRecord(PImageEntry):
     """文件记录"""
 
