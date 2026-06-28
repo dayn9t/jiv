@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 from abc import abstractmethod
 from enum import IntEnum
-from typing import Protocol, Self, TypeAlias
+from typing import Protocol, Self
 
 from jcx.sys.fs import StrPath
 
@@ -9,12 +11,12 @@ from jvi.geo.rectangle import Rect
 from jvi.geo.size2d import Size
 from jvi.number import Real
 
-Shape2D: TypeAlias = tuple[int, int]
+type Shape2D = tuple[int, int]
 """二维形状"""
-Shape3D: TypeAlias = tuple[int, int, int]
+type Shape3D = tuple[int, int, int]
 """三维形状"""
 
-ImageShape: TypeAlias = Shape3D | Shape2D
+type ImageShape = Shape3D | Shape2D
 
 
 class DType(IntEnum):
@@ -34,7 +36,7 @@ class DType(IntEnum):
     F64 = 28
 
 
-ImageColor: TypeAlias = Real | tuple[Real, ...] | Color
+type ImageColor = Real | tuple[Real, ...] | Color
 """Image可用颜色类型"""
 
 

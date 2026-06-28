@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 import itertools
 
-import cv2  # type: ignore
+import cv2
 import numpy as np
 
 from jvi.drawing.color import Color, Colors
@@ -52,8 +54,7 @@ def points_to_contour(points: Points):
 def in_polygon(p: Point, polygon: Points) -> float:
     """判定点在多边形内，返回值：正数-在内部，负数-在外部，0-在边界上"""
     contour = points_to_contour(polygon)
-    d = cv2.pointPolygonTest(contour, (int(p.x), int(p.y)), False)
-    return d
+    return cv2.pointPolygonTest(contour, (int(p.x), int(p.y)), False)
 
 
 def line(

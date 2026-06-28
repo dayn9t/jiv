@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """图片缩放工具."""
 
+from __future__ import annotations
+
 from pathlib import Path
 from typing import Annotated
 
@@ -25,9 +27,13 @@ def main(
     scale: Annotated[float, typer.Option("--scale", "-s", help="图片缩放比例")] = 1.0,
     interpolation: Annotated[
         int,
-        typer.Option("--interpolation", "-i", help="插值方法: 1=INTER_LINEAR, 2=INTER_CUBIC"),
+        typer.Option(
+            "--interpolation", "-i", help="插值方法: 1=INTER_LINEAR, 2=INTER_CUBIC"
+        ),
     ] = 1,
-    verbose: Annotated[bool, typer.Option("--verbose", "-v", help="显示详细信息")] = False,
+    verbose: Annotated[
+        bool, typer.Option("--verbose", "-v", help="显示详细信息")
+    ] = False,
 ) -> None:
     """缩放图片 src 到 dst, 可选中心裁切到 crop_size."""
     assert interpolation in (1, 2)

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """视频转图片工具 (交互式: 空格抓帧)."""
 
+from __future__ import annotations
+
 from pathlib import Path
 from typing import Annotated
 
@@ -33,7 +35,7 @@ class ImageCapture(VideoViewer):
         self.__dst_dir = dst_dir
         self.__start_time = start_time if start_time is not None else arrow.now()
 
-    def on_key(self, key: int) -> int:  # noqa: ANN401
+    def on_key(self, key: int) -> int:
         """按键响应."""
         if key == Key.BLANK:
             self.__save_image()
@@ -41,7 +43,7 @@ class ImageCapture(VideoViewer):
             return super().on_key(key)
         return 0
 
-    def on_draw(self, canvas: ndarray, pos: Point) -> None:  # noqa: ARG002
+    def on_draw(self, canvas: ndarray, pos: Point) -> None:
         """设置窗口重绘事件响应."""
 
     def __save_image(self) -> None:
@@ -66,7 +68,9 @@ app = typer.Typer(help="视频转图片工具")
 def main(
     src_url: Annotated[Path, typer.Argument(help="来源视频URL")],
     dst_dir: Annotated[Path, typer.Argument(help="目的图片所在目录")],
-    size: Annotated[str, typer.Option("--size", "-s", help="显示尺寸, 如 HD 或 1280x720")] = "HD",
+    size: Annotated[
+        str, typer.Option("--size", "-s", help="显示尺寸, 如 HD 或 1280x720")
+    ] = "HD",
 ) -> None:
     """打开 src_url 视频, 空格键抓取当前帧到 dst_dir."""
     out_size = size_parse(size)

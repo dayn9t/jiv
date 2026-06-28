@@ -1,3 +1,4 @@
+from __future__ import annotations
 
 import cv2
 import numpy as np
@@ -44,8 +45,7 @@ def resize_roi(
     """获取图像区域并缩放到指定尺寸"""
     size = size or (dst and dst.size())
     roi: ImageNda = src.roi(rect)
-    dst = resize(roi, dst, size)
-    return dst
+    return resize(roi, dst, size)
 
 
 def resize_to_box(src: ImageNda, dst_box: ImageNda) -> ImageNda:
@@ -198,8 +198,7 @@ def threshold_range(
     dst = threshold(
         src, thr_range[1], dst, 0, cv2.THRESH_TOZERO_INV
     )  # 高过阈值的部分设置为0
-    dst = threshold(dst, thr_range[0], dst, max_value, cv2.THRESH_BINARY)
-    return dst
+    return threshold(dst, thr_range[0], dst, max_value, cv2.THRESH_BINARY)
 
 
 def equalize_hist(src: ImageNda, dst: ImageNda | None = None) -> ImageNda:

@@ -1,4 +1,4 @@
-from typing import TypeAlias
+from __future__ import annotations
 
 import cv2
 import numpy as np
@@ -20,7 +20,7 @@ def map_color(
     return ImageNda(data=dd)
 
 
-PaletteHS: TypeAlias = list[tuple[int, int]]
+type PaletteHS = list[tuple[int, int]]
 """调色板类型定义"""
 
 

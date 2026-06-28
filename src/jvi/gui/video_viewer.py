@@ -1,6 +1,6 @@
-from typing import Optional
+from __future__ import annotations
 
-import cv2  # type: ignore
+import cv2
 from numpy import ndarray
 
 from jvi.geo.point2d import Point
@@ -35,7 +35,7 @@ class VideoViewer(ImageViewer):
         """设置窗口重绘事件响应"""
         # self.record().draw_on(canvas, pos)
 
-    def image_at(self, index: int) -> Optional:
+    def image_at(self, index: int) -> ndarray | None:
         """获取指定索引的图片"""
         print("index:", index)
 

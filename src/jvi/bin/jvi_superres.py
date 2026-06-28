@@ -4,6 +4,8 @@
 不适合同 resize 工具合并: 分辨率受模型限制, 仅支持 2/3/4 倍.
 """
 
+from __future__ import annotations
+
 from pathlib import Path
 from typing import Annotated
 
@@ -17,7 +19,13 @@ from jvi.image.image_nda import ImageNda
 app = typer.Typer(help="图片超分辨率工具")
 
 
-def resize_file(model: cv2.dnn_superres.DnnSuperResImpl, src: Path, dst: Path, scale: int, verbose: bool) -> None:
+def resize_file(
+    model: cv2.dnn_superres.DnnSuperResImpl,
+    src: Path,
+    dst: Path,
+    scale: int,
+    verbose: bool,
+) -> None:
     """对单张图片做超分辨率重建并保存."""
     img_src = ImageNda.load(str(src))
     if img_src is None:
@@ -29,8 +37,12 @@ def resize_file(model: cv2.dnn_superres.DnnSuperResImpl, src: Path, dst: Path, s
     cv2.imwrite(str(dst), img_dst)
 
     if verbose:
-        img_linear = cv2.resize(img_src, None, fx=scale, fy=scale, interpolation=cv2.INTER_LINEAR)
-        img_bicubic = cv2.resize(img_src, None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC)
+        img_linear = cv2.resize(
+            img_src, None, fx=scale, fy=scale, interpolation=cv2.INTER_LINEAR
+        )
+        img_bicubic = cv2.resize(
+            img_src, None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC
+        )
 
         cv2.imshow("img_src", img_src)
         cv2.imshow("img_dst", img_dst)
@@ -44,9 +56,15 @@ def main(
     src: Annotated[Path, typer.Argument(help="来源图片文件/目录")],
     dst: Annotated[Path, typer.Argument(help="目的图片文件/目录")],
     scale: Annotated[int, typer.Option("--scale", "-s", help="放大倍数: 2,3,4")] = 2,
-    ext: Annotated[str | None, typer.Option("--ext", "-e", help="目录内待转换文件扩展名")] = None,
-    algorithm: Annotated[str, typer.Option("--algorithm", "-a", help="放缩算法")] = "edsr",
-    verbose: Annotated[bool, typer.Option("--verbose", "-v", help="显示详细信息")] = False,
+    ext: Annotated[
+        str | None, typer.Option("--ext", "-e", help="目录内待转换文件扩展名")
+    ] = None,
+    algorithm: Annotated[
+        str, typer.Option("--algorithm", "-a", help="放缩算法")
+    ] = "edsr",
+    verbose: Annotated[
+        bool, typer.Option("--verbose", "-v", help="显示详细信息")
+    ] = False,
 ) -> None:
     """对 src (文件或目录) 做 scale 倍超分辨率重建."""
     model_dir = real_exe_path().parent.parent / "model/superres"

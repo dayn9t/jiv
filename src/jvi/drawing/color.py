@@ -1,7 +1,9 @@
+from __future__ import annotations
+
 import inspect
 import sys
 from random import randint
-from typing import Final, Optional
+from typing import Final
 
 from pydantic import BaseModel
 
@@ -14,7 +16,7 @@ class Color(BaseModel):
     b: int = 0
 
     @classmethod
-    def try_parse(cls, name: str) -> Optional["Color"]:
+    def try_parse(cls, name: str) -> Color | None:
         """从颜色名称或者#RGB建立颜色"""
         if name.startswith("#"):
             s = name.replace("#", "0x")
@@ -28,14 +30,14 @@ class Color(BaseModel):
         return colors.get(name, None)
 
     @classmethod
-    def parse(cls, name: str) -> "Color":
+    def parse(cls, name: str) -> Color:
         """从颜色名称或者#RGB建立颜色"""
         c = cls.try_parse(name)
         assert c, f"Invalid color: {name}"
         return c
 
     @classmethod
-    def new(cls, r: int, g: int, b: int) -> "Color":
+    def new(cls, r: int, g: int, b: int) -> Color:
         """从RGB建立颜色"""
         return Color(r=r, g=g, b=b)
 
@@ -47,7 +49,7 @@ class Color(BaseModel):
         """获取BGR"""
         return self.b, self.g, self.r
 
-    def inverse(self) -> "Color":
+    def inverse(self) -> Color:
         """获取反色"""
         return Color(r=255 - self.r, g=255 - self.g, b=255 - self.b)
 
@@ -56,7 +58,7 @@ class Color(BaseModel):
         return self.r << 16 | self.g << 8 | self.b
 
     def __str__(self) -> str:
-        return "#%02X%02X%02X" % (self.r, self.g, self.b)
+        return f"#{self.r:02X}{self.g:02X}{self.b:02X}"
 
     def __len__(self) -> int:
         return 3
@@ -345,7 +347,9 @@ DIM_GRAY: Final = Color.new(105, 105, 105)
 """暗灰色"""
 BLACK: Final = Color.new(0, 0, 0)
 """黑"""
-YOLO_GRAY: Final = Color.new(114, 114, 114)  # YOLOv5 默认灰 (ultralytics/yolov5: utils/general.py)
+YOLO_GRAY: Final = Color.new(
+    114, 114, 114
+)  # YOLOv5 默认灰 (ultralytics/yolov5: utils/general.py)
 """YOLO灰色"""
 
 COLORS7: Final = [RED, ORANGE, YELLOW, GREEN, CYAN, BLUE, PURPLE]

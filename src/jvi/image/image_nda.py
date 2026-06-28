@@ -1,13 +1,20 @@
-from typing import Final
+from __future__ import annotations
+
+from typing import Final, Self, TypeAlias
 
 import cv2
 import numpy as np
 from jcx.sys import fs
+from jcx.sys.fs import StrPath
 from loguru import logger
 from PIL import Image as ImagePIL
 from rustshed import Err, Ok, Result
 
+from jvi.drawing.color import Color
+from jvi.geo.rectangle import Rect
+from jvi.geo.size2d import Size
 from jvi.image.image import *
+from jvi.number import Real
 
 type_map: Final = {
     DType.U8: np.uint8,

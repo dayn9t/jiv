@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import math
 from collections.abc import Iterable, Sequence
 from copy import copy
@@ -116,15 +118,15 @@ class Point(BaseModel):
         """获取点到点距离"""
         return math.sqrt(self.dist2(p))
 
-    def __add__(self, p: Self) -> "Point":
+    def __add__(self, p: Self) -> Point:
         """点相加"""
         return Point(x=self.x + p.x, y=self.y + p.y)
 
-    def __sub__(self, p: Self) -> "Point":
+    def __sub__(self, p: Self) -> Point:
         """点相减"""
         return Point(x=self.x - p.x, y=self.y - p.y)
 
-    def __mul__(self, p: Self) -> "Point":
+    def __mul__(self, p: Self) -> Point:
         """点相乘"""
         return Point(x=self.x * p.x, y=self.y * p.y)
 

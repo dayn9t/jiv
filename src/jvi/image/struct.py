@@ -1,5 +1,6 @@
+from __future__ import annotations
+
 from dataclasses import dataclass, field
-from typing import TypeAlias
 
 import cv2
 import numpy as np
@@ -31,7 +32,7 @@ class BoxObject:
         self.area = self.area / size.area()
 
 
-BoxObjects: TypeAlias = list[BoxObject]
+type BoxObjects = list[BoxObject]
 """盒子目标集定义"""
 
 

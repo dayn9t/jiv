@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """图片模糊工具."""
 
+from __future__ import annotations
+
 from pathlib import Path
 from typing import Annotated
 
@@ -18,9 +20,13 @@ def main(
     src_dir: Annotated[Path, typer.Argument(help="来源图片目录")],
     dst_dir: Annotated[Path, typer.Argument(help="目的图片目录")],
     level: Annotated[int, typer.Argument(help="模糊级别")],
-    pattern: Annotated[str, typer.Option("--pattern", "-p", help="图片文件模式")] = "*.jpg",
+    pattern: Annotated[
+        str, typer.Option("--pattern", "-p", help="图片文件模式")
+    ] = "*.jpg",
     tail: Annotated[str, typer.Option("--tail", "-t", help="输出文件名后缀")] = "_b",
-    verbose: Annotated[bool, typer.Option("--verbose", "-v", help="显示详细信息")] = False,
+    verbose: Annotated[
+        bool, typer.Option("--verbose", "-v", help="显示详细信息")
+    ] = False,
 ) -> None:
     """对 src_dir 下图片做 level 级模糊输出到 dst_dir."""
     files = src_dir.rglob(pattern)

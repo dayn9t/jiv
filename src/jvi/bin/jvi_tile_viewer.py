@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """瓦片全景查看工具."""
 
+from __future__ import annotations
+
 from pathlib import Path
 from typing import Annotated
 
 import typer
-from loguru import logger
-
 from jcx.text.txt_json import load_json, save_json
+from loguru import logger
 
 from jvi.drawing.color import COLORS7
 from jvi.drawing.shape import grid
@@ -21,11 +22,21 @@ app = typer.Typer(help="瓦片全景查看工具")
 @app.command()
 def main(
     panorama: Annotated[Path, typer.Argument(help="匹配全景文件")],
-    no_background: Annotated[bool, typer.Option("--no-background", "-n", help="禁用背景图片")] = False,
-    divide_size: Annotated[str | None, typer.Option("--divide-size", "-d", help="切分尺寸, 如 4x4")] = None,
-    output: Annotated[Path | None, typer.Option("--output", "-o", help="图输出文件/目录")] = None,
-    grid_thickness: Annotated[int | None, typer.Option("--grid-thickness", "-g", help="绘制网格的线宽")] = None,
-    verbose: Annotated[bool, typer.Option("--verbose", "-v", help="显示详细信息")] = False,
+    no_background: Annotated[
+        bool, typer.Option("--no-background", "-n", help="禁用背景图片")
+    ] = False,
+    divide_size: Annotated[
+        str | None, typer.Option("--divide-size", "-d", help="切分尺寸, 如 4x4")
+    ] = None,
+    output: Annotated[
+        Path | None, typer.Option("--output", "-o", help="图输出文件/目录")
+    ] = None,
+    grid_thickness: Annotated[
+        int | None, typer.Option("--grid-thickness", "-g", help="绘制网格的线宽")
+    ] = None,
+    verbose: Annotated[
+        bool, typer.Option("--verbose", "-v", help="显示详细信息")
+    ] = False,
 ) -> None:
     """加载 panorama 全景信息并查看/导出瓦片图."""
     _ = verbose

@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """图片切分工具."""
 
+from __future__ import annotations
+
 from pathlib import Path
 from typing import Annotated
 
 import typer
-from loguru import logger
-
 from jcx.sys.fs import files_in, stem_append
+from loguru import logger
 
 from jvi.geo.rectangle import Rect
 from jvi.geo.size2d import Size
@@ -39,8 +40,12 @@ def main(
     src_dir: Annotated[Path, typer.Argument(help="来源图片目录")],
     dst_dir: Annotated[Path, typer.Argument(help="目的图片目录")],
     ext: Annotated[str, typer.Option("--ext", "-e", help="图片文件扩展名")] = ".jpg",
-    aspect: Annotated[float, typer.Option("--aspect", "-a", help="纵横比(保留选项)")] = 1.0,
-    verbose: Annotated[bool, typer.Option("--verbose", "-v", help="显示详细信息")] = False,
+    aspect: Annotated[
+        float, typer.Option("--aspect", "-a", help="纵横比(保留选项)")
+    ] = 1.0,
+    verbose: Annotated[
+        bool, typer.Option("--verbose", "-v", help="显示详细信息")
+    ] = False,
 ) -> None:
     """将 src_dir 下图片按最短边切分为正方形瓦片到 dst_dir."""
     _ = aspect, verbose  # 保留历史选项, 暂未启用

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """图片嵌入(letterbox)工具."""
 
+from __future__ import annotations
+
 from pathlib import Path
 from typing import Annotated
 
 import typer
-
 from jcx.sys.fs import files_in
 
 from jvi.drawing.color import YOLO_GRAY
@@ -24,7 +25,9 @@ def main(
     dst_size: Annotated[
         str, typer.Option("--dst-size", "-S", help="目标尺寸, 如 256x256 或 HD")
     ] = "HD",
-    verbose: Annotated[bool, typer.Option("--verbose", "-v", help="显示详细信息")] = False,
+    verbose: Annotated[
+        bool, typer.Option("--verbose", "-v", help="显示详细信息")
+    ] = False,
 ) -> None:
     """将 src_dir 下图片居中嵌入灰色画布 dst_size 输出到 dst_dir."""
     _ = verbose

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 
+from __future__ import annotations
+
 import argparse
 import glob
 import os
@@ -10,6 +12,8 @@ import matplotlib
 import matplotlib.pyplot as plt
 from interval import Interval
 from jcx.ui.key import Key
+
+from jvi.image.image_nda import ImageNda
 
 
 def main():

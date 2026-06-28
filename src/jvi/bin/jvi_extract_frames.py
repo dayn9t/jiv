@@ -48,9 +48,7 @@ def parse_video_meta(rel_path: Path) -> tuple[str, datetime]:
 
     date_str = parts[date_idx]
     prefix = "_".join(parts[:date_idx])
-    start_dt = datetime.strptime(
-        f"{date_str} {rel_path.stem}", "%Y-%m-%d %H-%M-%S.%f"
-    )
+    start_dt = datetime.strptime(f"{date_str} {rel_path.stem}", "%Y-%m-%d %H-%M-%S.%f")
     return prefix, start_dt
 
 
@@ -74,9 +72,14 @@ def probe_duration(mkv: Path, ffprobe: str) -> float:
     """获取视频时长(秒)."""
     cp = run(
         [
-            ffprobe, "-loglevel", "error",
-            "-show_entries", "format=duration",
-            "-of", "csv=p=0", str(mkv),
+            ffprobe,
+            "-loglevel",
+            "error",
+            "-show_entries",
+            "format=duration",
+            "-of",
+            "csv=p=0",
+            str(mkv),
         ]
     )
     return float(cp.stdout.strip())
@@ -86,9 +89,18 @@ def probe_keyframes(mkv: Path, ffprobe: str) -> list[float]:
     """提取所有关键帧 PTS(秒), skip_frame nokey 低 CPU."""
     cp = run(
         [
-            ffprobe, "-loglevel", "error",
-            "-select_streams", "v:0", "-skip_frame", "nokey",
-            "-show_entries", "frame=pts_time", "-of", "csv=p=0", str(mkv),
+            ffprobe,
+            "-loglevel",
+            "error",
+            "-select_streams",
+            "v:0",
+            "-skip_frame",
+            "nokey",
+            "-show_entries",
+            "frame=pts_time",
+            "-of",
+            "csv=p=0",
+            str(mkv),
         ]
     )
     pts_list: list[float] = []
@@ -111,9 +123,19 @@ def extract_frame(mkv: Path, pts: float, dst: Path, q: int, ffmpeg: str) -> None
     """fast-seek 到关键帧 PTS, 只抽取 1 帧为 JPEG."""
     run(
         [
-            ffmpeg, "-loglevel", "error",
-            "-ss", f"{pts:.6f}", "-i", str(mkv),
-            "-frames:v", "1", "-q:v", str(q), "-y", str(dst),
+            ffmpeg,
+            "-loglevel",
+            "error",
+            "-ss",
+            f"{pts:.6f}",
+            "-i",
+            str(mkv),
+            "-frames:v",
+            "1",
+            "-q:v",
+            str(q),
+            "-y",
+            str(dst),
         ]
     )
 
@@ -191,7 +213,11 @@ def main(  # noqa: PLR0913
 
     logger.info(
         "视频: {}, 间隔: {}s, 质量: q{}, 并行: {}, 输出: {}",
-        len(videos), interval, quality, jobs, dst_dir,
+        len(videos),
+        interval,
+        quality,
+        jobs,
+        dst_dir,
     )
 
     def proc(m: Path) -> tuple[int, int]:

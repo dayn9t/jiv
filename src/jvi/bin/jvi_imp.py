@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """图片信息工具 (形状 + 像素值直方图)."""
 
+from __future__ import annotations
+
 from pathlib import Path
 from typing import Annotated
 
@@ -17,7 +19,9 @@ app = typer.Typer(help="图片信息工具")
 @app.command()
 def main(
     src: Annotated[Path, typer.Argument(help="来源图片")],
-    verbose: Annotated[bool, typer.Option("--verbose", "-v", help="显示详细信息")] = False,
+    verbose: Annotated[
+        bool, typer.Option("--verbose", "-v", help="显示详细信息")
+    ] = False,
 ) -> None:
     """打印 src 形状并输出像素值直方图."""
     _ = verbose

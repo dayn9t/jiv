@@ -23,8 +23,8 @@ dependencies = [
 [dependency-groups]
 dev = [
     "coverage[toml]",
+    "mypy",
     "pre-commit",
-    "pyright",
     "pytest",
     "pytest-cov",
     "types-Pillow",
@@ -66,10 +66,54 @@ omit = [
 [tool.coverage.report]
 show_missing = true
 
-[tool.pyright]
-typeCheckingMode = "basic"
-pythonVersion = "3.12"
-include = ["src"]
-exclude = ["**/__pycache__"]
-reportMissingImports = true
-reportMissingTypeStubs = false
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+
+# rustshed / jcx 均 ship py.typed（已 typed），mypy 能查类型，无需 ignore_missing_imports。
+# 仅对真正无 stub 的三方库 per-module 放行（import 层放行，非类型放水）。
+[[tool.mypy.overrides]]
+module = ["imageio.*", "cv2.*"]
+ignore_missing_imports = true
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "F403",    # __init__ wildcard re-export
+    "F405",    # __init__ wildcard may be undefined
+    "D203",    # docstring 格式冲突（与 D211 互斥）
+    "D213",    # docstring 格式冲突（与 D212 互斥）
+    "COM812",  # 与 ruff formatter 冲突
+    # 中文项目噪音治理——非类型放水：
+    "D100",    # 缺 module docstring
+    "D101",    # 缺 class docstring
+    "D102",    # 缺 method docstring
+    "D103",    # 缺 function docstring
+    "D104",    # 缺 package docstring
+    "D105",    # 缺 magic method docstring
+    "D107",    # 缺 __init__ docstring
+    "D400",    # 中文 docstring 句号规则不适配
+    "D415",    # 中文 docstring 标点规则不适配
+    "RUF001",  # 中文全角标点 ambiguous（中文项目误报）
+    "RUF002",  # 中文全角标点 ambiguous
+    "RUF003",  # 中文全角标点 ambiguous
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "PLR2004"]  # assert / 测试魔法值允许
+"src/jvi/bin/*" = ["T201"]       # CLI bin 保留 print（约束 5）
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false

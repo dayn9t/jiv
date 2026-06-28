@@ -1,8 +1,9 @@
+from __future__ import annotations
+
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import TypeAlias
 
-import cv2  # type: ignore
+import cv2
 from jcx.sys.fs import files_in
 
 from jvi.geo.point2d import Point
@@ -21,7 +22,7 @@ class TileInfo:
     """瓦片所在位置"""
 
 
-TileInfos: TypeAlias = list[TileInfo]
+type TileInfos = list[TileInfo]
 
 
 @dataclass

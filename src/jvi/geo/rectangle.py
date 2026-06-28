@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from copy import copy
 from random import uniform
 from typing import Any, Protocol, Self
@@ -110,7 +112,7 @@ class Rect(BaseModel):
         """获取中心坐标"""
         return Point(x=self.x + self.width / 2, y=self.y + self.height / 2)
 
-    def center_rect(self, size: Size) -> "Rect":
+    def center_rect(self, size: Size) -> Rect:
         """获取同心矩形"""
         return Rect.from_cs(self.center(), size)
 
@@ -209,7 +211,7 @@ class Rect(BaseModel):
         r.absolutize_me(size)
         return r
 
-    def to_origin(self) -> "Rect":
+    def to_origin(self) -> Rect:
         """产生新矩形: 左上角移动到原点"""
         return Rect.from_size(self.size())
 
@@ -288,7 +290,7 @@ class Rect(BaseModel):
             return self.contains_rect(v)
         return False
 
-    def intersect(self, r: Self) -> "Rect":
+    def intersect(self, r: Self) -> Rect:
         """获取矩形交集矩形"""
         a, b = self.ltrb()
         c, d = r.ltrb()
@@ -299,7 +301,7 @@ class Rect(BaseModel):
 
         return Rect.from_ltrb_list([x1, y1, x2, y2])
 
-    def unite(self, r: Self) -> "Rect":
+    def unite(self, r: Self) -> Rect:
         """获取矩形并集矩形"""
         a, b = self.ltrb()
         c, d = r.ltrb()
@@ -322,7 +324,7 @@ class Rect(BaseModel):
         rows: int = 0,
         size: Size = Size(),
         need_round: bool = False,
-    ) -> list["Rect"]:
+    ) -> list[Rect]:
         """把长方形切成瓦片"""
         assert (not cols) == (not rows)  # col/row 存在性一致
         assert (not cols) != (not size)  # col/size 存在性不同
@@ -346,7 +348,7 @@ class Rect(BaseModel):
                 rs.append(r)
         return rs
 
-    def to_center_tiles(self, size: Size) -> list["Rect"]:
+    def to_center_tiles(self, size: Size) -> list[Rect]:
         """把长方形切成指定尺寸瓦片, 中心对称, 超出边界部分舍弃"""
         assert not self.is_normalized()
         assert not size.is_normalized()

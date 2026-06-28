@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 
+from __future__ import annotations
+
 import argparse
 from pathlib import Path
+from typing import Final
 
 import arrow
+import cv2
 from jcx.sys.fs import files_in, stem_append
 
 from jvi.common import JVI_ASSETS
@@ -13,6 +17,7 @@ from jvi.geo.point2d import array_normalize
 from jvi.geo.rectangle import Rect
 from jvi.geo.size2d import Size
 from jvi.geo.trans import points_cs_trans_in_rect
+from jvi.image.image_nda import ImageNda
 from jvi.image.infrared import *
 from jvi.image.proc import resize
 from jvi.image.struct import OscrDetector, OscrParams

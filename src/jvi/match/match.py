@@ -1,5 +1,6 @@
+from __future__ import annotations
+
 from dataclasses import dataclass, field
-from typing import TypeAlias
 
 import cv2
 import numpy as np
@@ -12,17 +13,17 @@ from jvi.geo.size2d import Size
 from jvi.image.image_nda import ImageNda
 from jvi.image.proc import resize
 
-DMatches: TypeAlias = list[cv2.DMatch]
+type DMatches = list[cv2.DMatch]
 """匹配点集"""
-DMatchMat: TypeAlias = list[DMatches]
+type DMatchMat = list[DMatches]
 """匹配矩阵, 每个点匹配一个以上候选点, 但前只选择一个候补匹配点"""
 
-KeyPoints: TypeAlias = tuple[cv2.KeyPoint, ...]
+type KeyPoints = tuple[cv2.KeyPoint, ...]
 """关键点集"""
-DMatchPair: TypeAlias = tuple[cv2.DMatch, cv2.DMatch]
+type DMatchPair = tuple[cv2.DMatch, cv2.DMatch]
 """匹配点对"""
 
-DMatchPairs: TypeAlias = tuple[DMatchPair, ...]
+type DMatchPairs = tuple[DMatchPair, ...]
 """匹配点集合, 这里是257维"""
 
 
@@ -49,8 +50,8 @@ class ImageMatcher:
         # self.detector = cv2.ORB_create(nfeatures=params.nfeatures)
 
         flann_index_kdtree = 0
-        index_params = dict(algorithm=flann_index_kdtree, trees=5)
-        search_params = dict(checks=50)
+        index_params = {"algorithm": flann_index_kdtree, "trees": 5}
+        search_params = {"checks": 50}
 
         self.flann = cv2.FlannBasedMatcher(index_params, search_params)
 

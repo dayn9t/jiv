@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import types
 from dataclasses import dataclass
 
@@ -58,7 +60,7 @@ class Capture:
         self._max_diff = self._interval / 2  # 最大允许误差值，默认等于原始帧间隔的一半
         self._next_pos = 0
 
-    def __enter__(self) -> "Capture":
+    def __enter__(self) -> Capture:
         """上下文管理器入口"""
         return self
 

@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import re
 from copy import copy
 from typing import Final, Self
@@ -150,23 +152,23 @@ class Size(BaseModel):
         """判断坐标是否被归一化"""
         return is_normalized(self.width) and is_normalized(self.height)
 
-    def __mul__(self, s: Self) -> "Size":
+    def __mul__(self, s: Self) -> Size:
         """尺寸相乘"""
         return Size(width=self.width * s.width, height=self.height * s.height)
 
-    def __truediv__(self, s: Self) -> "Size":
+    def __truediv__(self, s: Self) -> Size:
         """尺寸相除"""
         return Size(width=self.width / s.width, height=self.height / s.height)
 
-    def __or__(self, s: Self) -> "Size":
+    def __or__(self, s: Self) -> Size:
         """尺寸并集"""
         return Size(width=max(self.width, s.width), height=max(self.height, s.height))
 
-    def __and__(self, s: Self) -> "Size":
+    def __and__(self, s: Self) -> Size:
         """尺寸并集"""
         return Size(width=min(self.width, s.width), height=min(self.height, s.height))
 
-    def scale_in(self, box_size: Self) -> "Size":
+    def scale_in(self, box_size: Self) -> Size:
         """保证宽高比缩放到指定尺寸以内"""
         rx = box_size.width / self.width
         ry = box_size.height / self.height
@@ -179,8 +181,7 @@ class Size(BaseModel):
 
 def absolutize_points(points: Points, size: Size) -> Points:
     """点集归一化坐标绝对化"""
-    arr = [p.absolutize(size) for p in points]
-    return arr
+    return [p.absolutize(size) for p in points]
 
 
 # 参考：https://zh.wikipedia.org/wiki/%E6%98%BE%E7%A4%BA%E5%88%86%E8%BE%A8%E7%8E%87%E5%88%97%E8%A1%A8

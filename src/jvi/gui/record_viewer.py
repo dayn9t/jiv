@@ -1,7 +1,9 @@
+from __future__ import annotations
+
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Generic, Protocol, TypeAlias, TypeVar
+from typing import Generic, Protocol, TypeVar
 
 from jcx.sys.fs import StrPath
 from rustshed import Null, Option
@@ -26,7 +28,7 @@ class PImageEntry(Protocol):
         """把图片信息绘制在画板上"""
 
 
-ImageEntries: TypeAlias = Sequence[PImageEntry]
+type ImageEntries = Sequence[PImageEntry]
 """图片信息集合"""
 
 IE = TypeVar("IE", bound="PImageEntry")
@@ -94,7 +96,7 @@ class FileRecord(PImageEntry):
         # draw_boxf(canvas, Rect(0.25, 0.25, 0.5, 0.5), GREEN, label, 3)
 
 
-FileRecords: TypeAlias = list[FileRecord]
+type FileRecords = list[FileRecord]
 """文件记录列表"""
 
 
@@ -104,5 +106,4 @@ def load_dir_records(src_dir: StrPath) -> FileRecords:
     # print(src_dir)
     files = sorted(src_dir.rglob("*.jpg"))
 
-    rs = [FileRecord(f) for f in files]
-    return rs
+    return [FileRecord(f) for f in files]

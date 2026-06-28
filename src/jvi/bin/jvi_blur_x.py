@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 
+from __future__ import annotations
+
 import argparse
 from pathlib import Path
 
@@ -7,6 +9,8 @@ import cv2
 import numpy as np
 from jcx.ui.key import Key
 from jml.iqa.a import estimate_clearness
+
+from jvi.image.image_nda import ImageNda
 
 
 def trans(src):
@@ -41,7 +45,7 @@ def main():
     opt = parser.parse_args()
 
     files = opt.src_dir.rglob(opt.pattern)
-    print("源图片目录：%s" % opt.src_dir)
+    print(f"源图片目录：{opt.src_dir}")
 
     colors = []
 

@@ -3,12 +3,12 @@
 jcx 重构移除了 `jcx.m.number` 模块, 这些通用数值原语本地化于此后由 jvi 独占维护.
 """
 
-from typing import TypeAlias
+from __future__ import annotations
 
-Real: TypeAlias = int | float
+type Real = int | float
 """实数: 整数或浮点."""
 
-Real1_2D: TypeAlias = Real | tuple[Real, Real]
+type Real1_2D = Real | tuple[Real, Real]
 """标量或二元组 (标量在 real_2d 中广播为二元)."""
 
 

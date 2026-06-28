@@ -1,3 +1,4 @@
+from __future__ import annotations
 
 import cv2
 import numpy as np
@@ -15,14 +16,14 @@ def np_shape(size: Size) -> tuple[int, int]:
 
 
 def ndarray_size(arr: np.ndarray) -> Size:
-    """ndarray 形状 -> Size (width=列数, height=行数)."""
+    """Ndarray 形状 -> Size (width=列数, height=行数)."""
     rows, cols = arr.shape[:2]
     return Size.new(cols, rows)
 
 
 def ndarray_rect(arr: np.ndarray, r: Rect) -> np.ndarray:
     """按 Rect 切片 ndarray."""
-    return arr[int(r.y):int(r.y + r.height), int(r.x):int(r.x + r.width)]
+    return arr[int(r.y) : int(r.y + r.height), int(r.x) : int(r.x + r.width)]
 
 
 def points_to_mat(roi: Points) -> np.ndarray:

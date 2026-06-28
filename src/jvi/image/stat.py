@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from math import isclose
 
 import cv2
@@ -15,8 +17,7 @@ def value_map(img_1c: ImageNda) -> dict[int, float]:
     hist, edge = np.histogram(img_1c.data(), 256, (0, 255), density=True)
     print("hist1.shape:", hist.shape, edge.shape)
 
-    m = {i: v for i, v in enumerate(hist) if v > 0}
-    return m
+    return {i: v for i, v in enumerate(hist) if v > 0}
 
 
 def hue_hist(image: ImageNda, bins: int = 256) -> tuple[np.ndarray, np.ndarray]:

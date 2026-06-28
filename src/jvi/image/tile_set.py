@@ -1,3 +1,4 @@
+from __future__ import annotations
 
 from jvi.geo.rectangle import Rect
 from jvi.geo.size2d import SIZE_HD, Size
