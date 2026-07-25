@@ -294,7 +294,7 @@ wheels = [
 [[package]]
 name = "jcx"
 version = "0.5.6"
-source = { directory = "/home/jiang/py/jcx" }
+source = { directory = "/home/jiang/cc/py/jcx" }
 dependencies = [
     { name = "arrow" },
     { name = "cattrs" },
@@ -417,7 +417,7 @@ dev = [
 requires-dist = [
     { name = "arrow" },
     { name = "imageio" },
-    { name = "jcx", directory = "/home/jiang/py/jcx" },
+    { name = "jcx", directory = "/home/jiang/cc/py/jcx" },
     { name = "loguru" },
     { name = "numpy" },
     { name = "opencv-contrib-python" },
