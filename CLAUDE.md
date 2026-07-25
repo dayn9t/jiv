@@ -6,7 +6,7 @@
 
 - Python `~=3.12.0`，包管理 `uv`，构建 `hatchling`
 - lint/format `ruff`（`select=ALL`），类型检查 `pyright`（basic），测试 `pytest`
-- 配置对齐兄弟库 [`jcx`](file:///home/jiang/py/jcx)（`ruff.toml` / `.pre-commit-config.yaml` / pyproject 工具段一致）
+- 配置对齐兄弟库 [`jcx`](file:///home/jiang/cc/py/jcx)（`ruff.toml` / `.pre-commit-config.yaml` / pyproject 工具段一致）
 
 ## 模块布局
 

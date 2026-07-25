@@ -6,7 +6,7 @@
 
 - Python `~=3.12.0`
 - 核心库：`numpy`、`opencv-contrib-python`、`Pillow`、`pydantic`、`rustshed`、`typer`、`loguru`、`arrow`、`imageio`
-- 兄弟库：[`jcx`](file:///home/jiang/py/jcx)（本地路径依赖，通用基础工具）
+- 兄弟库：[`jcx`](file:///home/jiang/cc/py/jcx)（本地路径依赖，通用基础工具）
 
 ## 安装
 
