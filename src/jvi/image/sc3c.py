@@ -96,10 +96,7 @@ class Sc3cImageFactory:
 
 
 def a_test() -> None:
-    f = (
-        "/data/site-a/samples_i3/0/"
-        "camera-id-0000_003_2022-11-15_11-05-51.943.jpg"
-    )
+    f = "/data/site-a/samples_i3/0/camera-id-0000_003_2022-11-15_11-05-51.943.jpg"
     im = ImageNda.load(f)
     cs = split(im)
     print(im.shape(), cs[0].shape())
