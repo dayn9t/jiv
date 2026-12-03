@@ -73,23 +73,4 @@ def extract_image_ir(
 
 def to_color(src: ImageNda, dst: ImageNda | None = None) -> ImageNda:
     """灰度图转换为彩色图"""
-    """
-
-    rainbow_file = JIV_STATIC / 'infrared/rainbow.jpg'
-    rainbow = ImageNda.load(rainbow_file)
-    m = rainbow.data()
-    rainbow_color = np.ascontiguousarray(m[:, 1:2])
-    print(m.shape, rainbow_color.shape)
-
-    src_file = JIV_STATIC / 'infrared/wh1.jpg'
-    src = ImageNda.load(src_file)
-    src_1c = to_gray(src)
-    dst = map_color(src_1c, rainbow_color) # 彩虹调色板
-
-    print(src, dst)
-
-    trace_images([src, dst], 'Infrared', box_size=Size.new(1920, 540))
-    close_all_windows()
-
-    """
     return map_color(src, cv2.COLORMAP_JET, dst)

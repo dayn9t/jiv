@@ -106,18 +106,6 @@ def show_color() -> None:
         im_dst.save(stem_append(file, "dst"))
 
 
-"""
-    src_file = JIV_STATIC / 'infrared/wh1.jpg'
-    src = ImageNda.load(src_file)
-    src_1c = to_gray(src)
-    dst = map_color(src_1c, rainbow_color) # 彩虹调色板
-
-    print(src, dst)
-
-    trace_images([src, dst], 'Infrared', box_size=Size.new(1920, 540))
-    close_all_windows()
-"""
-
 if __name__ == "__main__":
     # main()
     # match_image()
