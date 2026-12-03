@@ -4,7 +4,9 @@ from tests.consts import VIDEO_PATH
 
 
 def test_capture() -> None:
-    file = VIDEO_PATH / "quyang-street.mp4"
+    # 只依赖三件事实：能打开、原始尺寸 960×540、时长够按 0.2 帧/秒取到 6 帧。
+    # 真实录像不进仓（仓在 GitHub 上是公开的），见 assets/video/README.md
+    file = VIDEO_PATH / "testsrc2-960x540-25fps-30s.mp4"
 
     capture = Capture(file)
     print(file)
