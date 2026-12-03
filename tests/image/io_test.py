@@ -11,11 +11,12 @@ def test_load_image() -> None:
     print(image.size())
 
 
-def test_save_images() -> None:
+def test_save_images(tmp_path: Path) -> None:
     images = [ImageNda(Size.new(352, 288), color=c) for c in COLORS7]
     # exts = ['.mp4', '.gif', '.png', '.webp']
     exts = [".gif", ".png", ".webp"]
-    file = Path("/data/scratch/test_save_images")
+    # 写到临时目录；原先写死的是主目录下的一个个人路径
+    file = tmp_path / "test_save_images"
 
     for ext in exts:
         file = file.with_suffix(ext)
